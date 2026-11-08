@@ -11,6 +11,10 @@
 #   printf '%s' "$GEMINI_API_KEY" | gcloud secrets create gemini-key --data-file=-
 #   # later key rotations:  printf '%s' "$NEW_KEY" | gcloud secrets versions add gemini-key --data-file=-
 #
+# Optional, the open fine-tuned reader on Tinker's endpoint (no sidecar):
+#   printf '%s' "$TINKER_API_KEY" | gcloud secrets create tinker-key --data-file=-
+#   TINKER_MODEL=tinker://<run>/sampler_weights/<step> ... scripts/deploy_cloudrun.sh
+#
 # The Cloud Run service account needs to read the secret; the script grants it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -32,6 +36,8 @@ PROJECT_NUMBER=$(gcloud projects describe "$PROJECT" --format='value(projectNumb
 RUNTIME_SA="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
 gcloud secrets add-iam-policy-binding gemini-key --project "$PROJECT" \
   --member "serviceAccount:${RUNTIME_SA}" --role roles/secretmanager.secretAccessor --quiet >/dev/null
+[ -n "${TINKER_MODEL:-}" ] && gcloud secrets add-iam-policy-binding tinker-key --project "$PROJECT" \
+  --member "serviceAccount:${RUNTIME_SA}" --role roles/secretmanager.secretAccessor --quiet >/dev/null
 
 gcloud run deploy "$SERVICE" \
   --project "$PROJECT" \
@@ -44,8 +50,8 @@ gcloud run deploy "$SERVICE" \
   --memory 1Gi \
   --timeout 300 \
   --no-cpu-throttling \
-  --set-secrets "GEMINI_API_KEY=gemini-key:latest" \
-  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}${TEACHIFY_UI:+,TEACHIFY_UI=${TEACHIFY_UI},DEMO_TOKEN=${DEMO_TOKEN}}"
+  --set-secrets "GEMINI_API_KEY=gemini-key:latest${TINKER_MODEL:+,TINKER_API_KEY=tinker-key:latest}" \
+  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}${TEACHIFY_UI:+,TEACHIFY_UI=${TEACHIFY_UI},DEMO_TOKEN=${DEMO_TOKEN}}${TINKER_MODEL:+,TINKER_MODEL=${TINKER_MODEL}}"
 
 URL=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format 'value(status.url)')
 echo

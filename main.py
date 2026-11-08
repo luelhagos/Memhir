@@ -314,6 +314,39 @@ def local_hints(line: dict, raw: dict, hint_lang) -> None:
 
 READER_URL = os.environ.get("MEMHIR_READER_URL", "").strip().rstrip("/")
 READER_TIMEOUT_S = 20
+# Without a sidecar, the fine-tuned reader can be called straight on Tinker's OpenAI-style
+# endpoint: TINKER_API_KEY + TINKER_MODEL (a tinker://.../sampler_weights/... path).
+TINKER_API_KEY = os.environ.get("TINKER_API_KEY", "").strip()
+TINKER_MODEL = os.environ.get("TINKER_MODEL", "").strip()
+TINKER_BASE_URL = os.environ.get("TINKER_BASE_URL", "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1").rstrip("/")
+READER_PROMPT = "Read this handwritten math line and write it as plain keyboard text, exactly as written. Reply with the text only."
+
+
+def reader_available() -> bool:
+    return bool(READER_URL or (TINKER_API_KEY and TINKER_MODEL))
+
+
+def read_with_tinker(crops: list[bytes | None]) -> list[str | None]:
+    """One chat completion per line crop against the fine-tuned sampler, in parallel."""
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(crop: bytes) -> str:
+        body = json.dumps({
+            "model": TINKER_MODEL, "max_tokens": 64, "temperature": 0,
+            "messages": [{"role": "user", "content": [
+                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(crop).decode()}},
+                {"type": "text", "text": READER_PROMPT}]}],
+        }).encode()
+        request = urllib.request.Request(TINKER_BASE_URL + "/chat/completions", data=body,
+                                         headers={"Content-Type": "application/json", "Authorization": f"Bearer {TINKER_API_KEY}"})
+        with urllib.request.urlopen(request, timeout=READER_TIMEOUT_S) as response:
+            text = json.load(response)["choices"][0]["message"]["content"] or ""
+        return text.strip().splitlines()[0] if text.strip() else ""
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        out = list(pool.map(lambda c: one(c) if c else None, crops))
+    return out
 
 
 def squash_text(text: str) -> str:
@@ -353,11 +386,12 @@ def read_with_sidecar(crops: list[bytes | None]) -> list[str | None]:
 def second_reading(jpeg: bytes, result: dict, hint_lang: str) -> dict:
     """Re-read every line with the sidecar; re-judge from its text where it differs. Never raises."""
     lines = result.get("lines") or []
-    if not READER_URL or not lines:
+    if not reader_available() or not lines:
         return result
     started = time.perf_counter()
     try:
-        texts = read_with_sidecar(line_crops(jpeg, lines))
+        crops = line_crops(jpeg, lines)
+        texts = read_with_sidecar(crops) if READER_URL else read_with_tinker(crops)
     except Exception as exc:
         print(f"second reader unavailable ({exc}); keeping the model's reading")
         result["reader"] = {"status": "unavailable", "detail": str(exc)[:120]}
@@ -761,7 +795,7 @@ def snapshot() -> dict:
             "unresolved": sum(1 for a in alerts.values() if a["status"] != "resolved"),
             "settings": dict(class_settings), "models": MODEL_CHOICES, "token_required": bool(DEMO_TOKEN),
             "ai": {"gemini": {"configured": bool(os.getenv("GEMINI_API_KEY")), "model": MODEL, "last_ok": True},
-                   "reader": {"configured": bool(READER_URL), "wanted": class_settings["reader"]}}}
+                   "reader": {"configured": reader_available(), "wanted": class_settings["reader"]}}}
 
 
 def publish() -> None:
@@ -1113,7 +1147,7 @@ def healthz() -> dict:
 @app.get("/source")
 def frame_source() -> dict:
     """The default frame source and whether a desk camera is configured / sending frames."""
-    return {"source": FRAME_SOURCE, "reader": READER_URL or None, "teachify": TEACHIFY_UI,
+    return {"source": FRAME_SOURCE, "reader": (READER_URL or ("tinker" if TINKER_API_KEY and TINKER_MODEL else None)), "teachify": TEACHIFY_UI,
             "model": MODEL, "models": MODEL_CHOICES,
             "rtsp": {"configured": camera is not None, "connected": bool(camera and camera.frames),
                      "crop": list(camera.crop) if camera and camera.crop else None,
@@ -1147,7 +1181,7 @@ def check(req: CheckRequest, simulated: bool = False) -> dict:
         result["mode"] = "step" if step_mode else "global"
         want_reader = req.reader == "on" or (req.reader == "auto" and class_settings["reader"])
         if step_mode and want_reader:
-            result = second_reading(jpeg, result, langs) if READER_URL else dict(result, reader={"status": "not configured", "detail": "no reader sidecar on this server"})
+            result = second_reading(jpeg, result, langs) if reader_available() else dict(result, reader={"status": "not configured", "detail": "no reader on this server (MEMHIR_READER_URL or TINKER_API_KEY + TINKER_MODEL)"})
         remember_result(key, result)
     except HTTPException as exc:
         result = recall_result(key)
