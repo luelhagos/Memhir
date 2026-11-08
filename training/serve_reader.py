@@ -84,8 +84,9 @@ class Handler(BaseHTTPRequestHandler):
             if not images:
                 return self.send_json(400, {"detail": "image or images missing"})
             started = time.perf_counter()
-            texts = asyncio.run_coroutine_threadsafe(
-                asyncio.gather(*(state["read"](b64_bytes(img)) for img in images)), loop).result(timeout=60)
+            async def read_all(blobs):   # built on the loop's own thread: gather needs a running loop
+                return await asyncio.gather(*(state["read"](b) for b in blobs))
+            texts = asyncio.run_coroutine_threadsafe(read_all([b64_bytes(img) for img in images]), loop).result(timeout=60)
             state["reads"] += len(texts)
             ms = round((time.perf_counter() - started) * 1000)
             self.send_json(200, {"text": texts[0], "ms": ms} if "image" in body and "images" not in body else {"texts": texts, "ms": ms})
