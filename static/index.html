@@ -436,22 +436,24 @@
     // when its sidecar is configured. Sent with every check; remembered on this phone.
     function modelChoice() {
       const v = modelPick.value || "";
-      if (v.endsWith("+reader")) return { model: v.replace("+reader", ""), reader: "auto" };
-      return { model: v || null, reader: "off" };
+      if (!v) return {};   // nothing chosen on this phone: the class setting applies
+      if (v.endsWith("+reader")) return { model: v.replace("+reader", ""), reader: "on" };
+      return { model: v, reader: "off" };
     }
     function fillModels(info) {
       const choices = info.models || {};
       const opts = [];
       for (const [id, name] of Object.entries(choices)) {
         opts.push(`<option value="${id}">${name} (closed)</option>`);
-        if (info.reader) opts.push(`<option value="${id}+reader">${name} + Memhir fine-tuned reader (open)</option>`);
+        opts.push(`<option value="${id}+reader">${name} + Memhir fine-tuned reader (open${info.reader ? "" : ", not connected here"})</option>`);
       }
       modelPick.innerHTML = opts.join("");
       modelLabel.hidden = !opts.length;
       let saved = null;
       try { saved = localStorage.getItem("memhir-model"); } catch (err) { /* storage unavailable */ }
-      const preferred = saved || ((info.model || "") + (info.reader ? "+reader" : ""));
-      modelPick.value = [...modelPick.options].some(o => o.value === preferred) ? preferred : (info.model || "");
+      modelPick.insertAdjacentHTML("afterbegin", `<option value="">Class setting</option>`);
+      const preferred = saved || "";
+      modelPick.value = [...modelPick.options].some(o => o.value === preferred) ? preferred : "";
       modelPick.addEventListener("change", () => { try { localStorage.setItem("memhir-model", modelPick.value); } catch (err) { /* ignore */ } });
     }
 

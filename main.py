@@ -427,7 +427,7 @@ class CheckRequest(BaseModel):
     hint_lang: str = "en"  # "en" or "ti": the language of the student-facing hint text only
     desk: str = "1"  # which desk (classroom mode: ?desk=N on the page); "1" at home
     model: str | None = None  # a closed model from MODEL_CHOICES; None = the server default
-    reader: str = "auto"  # "auto": use the fine-tuned (open) reader when configured; "off": never
+    reader: str = "auto"  # "on": re-read with the fine-tuned (open) reader; "off": never; "auto": follow the class setting
 
 
 class AskRequest(BaseModel):
@@ -632,7 +632,7 @@ MISTAKE_INFO = {   # our mistake categories -> label, what to say, and a 2-minut
 
 alerts: dict[int, dict] = {}
 alert_seq = {"next": 1}
-class_settings = {"lang": "en", "model": None}   # the teacher's language for the dashboard, and the class-wide model (a phone can override)
+class_settings = {"lang": "en", "model": None, "reader": False}   # the teacher's language, the class-wide model, and whether the fine-tuned reader is wanted
 devices: dict[str, dict] = {}        # "desk-07" -> {"id", "desk", "led", "resolved_at", "last_seen", "last_source"}
 class_stats = {"self_corrected": 0}
 subscribers: list[asyncio.Queue] = []
@@ -761,7 +761,7 @@ def snapshot() -> dict:
             "unresolved": sum(1 for a in alerts.values() if a["status"] != "resolved"),
             "settings": dict(class_settings), "models": MODEL_CHOICES, "token_required": bool(DEMO_TOKEN),
             "ai": {"gemini": {"configured": bool(os.getenv("GEMINI_API_KEY")), "model": MODEL, "last_ok": True},
-                   "reader": {"configured": bool(READER_URL)}}}
+                   "reader": {"configured": bool(READER_URL), "wanted": class_settings["reader"]}}}
 
 
 def publish() -> None:
@@ -1145,8 +1145,9 @@ def check(req: CheckRequest, simulated: bool = False) -> dict:
         raw = generate_with_fallback([types.Part.from_bytes(data=jpeg, mime_type="image/jpeg"), prompt], schema_for(langs), model=req.model or class_settings["model"])
         result = clean_result(raw, second_opinion_on=step_mode, hint_lang=langs)
         result["mode"] = "step" if step_mode else "global"
-        if step_mode and req.reader != "off":
-            result = second_reading(jpeg, result, langs)
+        want_reader = req.reader == "on" or (req.reader == "auto" and class_settings["reader"])
+        if step_mode and want_reader:
+            result = second_reading(jpeg, result, langs) if READER_URL else dict(result, reader={"status": "not configured", "detail": "no reader sidecar on this server"})
         remember_result(key, result)
     except HTTPException as exc:
         result = recall_result(key)
@@ -1237,6 +1238,7 @@ class FeedbackBody(BaseModel):
 class ClassSettings(BaseModel):
     lang: str | None = None     # "en", "es" or "ti": the teacher's language
     model: str | None = None    # a key of MODEL_CHOICES, or "" for the server default
+    reader: bool | None = None  # re-read every line with the fine-tuned (open) reader, where its sidecar runs
 
 
 @app.get("/api/class/settings")
@@ -1253,6 +1255,8 @@ def api_set_settings(body: ClassSettings, token: str | None = None) -> dict:
         class_settings["lang"] = body.lang if body.lang in LANGUAGE_NAMES else "en"
     if body.model is not None:
         class_settings["model"] = body.model if body.model in MODEL_CHOICES else None
+    if body.reader is not None:
+        class_settings["reader"] = bool(body.reader)
     publish()
     return dict(class_settings)
 
