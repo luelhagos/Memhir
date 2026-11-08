@@ -185,6 +185,8 @@ def main():
         r = json.load(urllib.request.urlopen(urllib.request.Request(base + "/check", data=body, headers={"Content-Type": "application/json", "X-Token": "t3st"}), timeout=120))
         check(c1 == 403 and r.get("lines") is not None, f"token set: /check refused without the code ({c1}), answers with X-Token")
         check(json.loads(get(base + "/source")[2]).get("token_required") is True, "token set: /source tells the page a code is required")
+        check(code("/access", "GET") == 403 and code("/access?token=stale", "GET") == 403 and code("/access?token=t3st", "GET") == 200,
+              "token set: /access says no without the code or with a stale one, yes with the code (free, no model call)")
     finally:
         locked.terminate(); locked.wait()
     print(f"\n{len(FAILS)} failure(s)" if FAILS else "\nall checks passed")

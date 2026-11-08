@@ -1157,6 +1157,13 @@ def healthz() -> dict:
     return {"ok": True, "source": FRAME_SOURCE, "model": MODEL, "teachify": TEACHIFY_UI}
 
 
+@app.get("/access")
+def access_check(request: Request) -> dict:
+    """Free check of a class code: 200 when it is right (or none is needed), 403 otherwise. No model call."""
+    require_access(request)
+    return {"ok": True, "token_required": bool(ACCESS_TOKEN)}
+
+
 @app.get("/source")
 def frame_source() -> dict:
     """The default frame source and whether a desk camera is configured / sending frames."""

@@ -483,7 +483,7 @@
       }
       const desk = Boolean(info.rtsp && info.rtsp.configured);
       TEACHIFY = Boolean(info.teachify);
-      if (info.token_required && !ACCESS) askForCode("");
+      if (info.token_required) await verifyCode(ACCESS ? "" : null);
       fillModels(info);
       camLabel.hidden = !desk;
       let kind = "phone";
@@ -496,11 +496,21 @@
       await useSource(kind);
     }
 
-    $("gateBtn").addEventListener("click", () => {
+    async function verifyCode(message) {
+      // Ask the server (free, no model call) whether the saved code is still the class code.
+      if (message === null) { askForCode(""); return false; }
+      try {
+        const res = await fetch("/access", { headers: authHeaders(), cache: "no-store" });
+        if (res.status === 403) { askForCode(message || "That code is no longer valid. Ask your teacher for the class code."); return false; }
+      } catch (err) { /* offline: let the next call decide */ }
+      $("gate").hidden = true;
+      return true;
+    }
+    $("gateBtn").addEventListener("click", async () => {
       ACCESS = $("gateInput").value.trim();
       try { localStorage.setItem("teachify-token", ACCESS); } catch (err) { /* ignore */ }
-      $("gate").hidden = !ACCESS;
-      setStatus(ACCESS ? "Code saved. Press Start session." : "Enter the class code to start.");
+      if (!ACCESS) { setStatus("Enter the class code to start."); return; }
+      if (await verifyCode("That code was not accepted. Ask your teacher for the class code.")) setStatus("Code accepted. Press Start session.");
     });
     $("gateInput").addEventListener("keydown", e => { if (e.key === "Enter") $("gateBtn").click(); });
 
