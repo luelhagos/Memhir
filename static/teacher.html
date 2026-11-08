@@ -17,6 +17,7 @@
     .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .pill { font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 4px 12px; color: var(--muted); }
     .pill.on { color: var(--go); border-color: var(--go); background: var(--go-soft); }
+    #classControls select { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink); }
     .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
     .stat b { display: block; font: 700 52px/1 var(--serif); white-space: nowrap; }
     .stat span { font-size: 16px; color: var(--muted); }
@@ -74,46 +75,80 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><span class="brand">Mem<i>hir</i></span> · Live class <small title="Deployment: a camera on every desk; cues private to the student">Classroom</small></h1>
+    <h1><span class="brand">Mem<i>hir</i></span> · <span data-t="Live class">Live class</span> <small title="Deployment: a camera on every desk; cues private to the student">Classroom</small></h1>
     <div class="pills" id="pills"></div>
+    <div class="pills" id="classControls">
+      <label class="pill"><span data-t="Language">Language</span> <select id="teacherLang"><option value="en">English</option><option value="es">Español</option><option value="ti">ትግርኛ</option></select></label>
+      <label class="pill"><span data-t="Model">Model</span> <select id="classModel"></select></label>
+    </div>
   </header>
 
   <section class="stats" id="stats"></section>
 
-  <h2 class="sec">Desks</h2>
+  <h2 class="sec" data-t="Desks">Desks</h2>
   <section class="seats" id="seats" aria-label="Seating chart" hidden></section>
-  <section class="grid" id="grid"><div class="card empty">No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.</div></section>
+  <section class="grid" id="grid"><div class="card empty" data-t="No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.">No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.</div></section>
 
-  <h2 class="sec">Who's stuck</h2>
+  <h2 class="sec" data-t="Who's stuck">Who's stuck</h2>
   <div id="clusters"></div>
-  <section class="card stuck" id="alerts" aria-live="polite"><div class="empty">No one is stuck right now.</div></section>
+  <section class="card stuck" id="alerts" aria-live="polite"><div class="empty" data-t="No one is stuck right now.">No one is stuck right now.</div></section>
 
-  <h2 class="sec">Where the class slipped <small>confirmed errors by problem and kind of mistake, this lesson</small></h2>
-  <section class="card slipped" id="heat"><div class="empty">No confirmed errors yet.</div></section>
+  <h2 class="sec"><span data-t="Where the class slipped">Where the class slipped</span> <small data-t="confirmed errors by problem and kind of mistake, this lesson">confirmed errors by problem and kind of mistake, this lesson</small></h2>
+  <section class="card slipped" id="heat"><div class="empty" data-t="No confirmed errors yet.">No confirmed errors yet.</div></section>
 
   <footer class="foot">
-    <div>Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.
-      · Export: <a href="/api/export/lesson.csv">this lesson (CSV)</a> · <a href="/api/export/reteach.csv">what to reteach (CSV)</a> · <a href="/api/export/lesson.json">everything (JSON)</a></div>
-    <div class="demo"><span>Demo controls:</span><button class="btn quiet" id="sim">Simulate class</button><button class="btn quiet" id="reset">New lesson</button><span id="simNote"></span></div>
+    <div><span data-t="Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.">Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.</span>
+      · <span data-t="Export">Export</span>: <a href="/api/export/lesson.csv" data-t="this lesson (CSV)">this lesson (CSV)</a> · <a href="/api/export/reteach.csv" data-t="what to reteach (CSV)">what to reteach (CSV)</a> · <a href="/api/export/lesson.json" data-t="everything (JSON)">everything (JSON)</a></div>
+    <div class="demo"><span data-t="Demo controls:">Demo controls:</span><button class="btn quiet" id="sim" data-t="Simulate class">Simulate class</button><button class="btn quiet" id="reset" data-t="New lesson">New lesson</button><span id="simNote"></span></div>
   </footer>
 </div>
 <script>
   const $ = id => document.getElementById(id);
+  const T = {
+    en: {},
+    es: { "Live class": "Clase en vivo", "need attention": "necesitan atención", "on track": "van bien", "fixed it themselves": "lo arreglaron solos",
+          "median time to fix": "tiempo medio para arreglar", "checks this lesson": "revisiones esta clase", "Desks": "Mesas", "Who's stuck": "Quién está atascado",
+          "Where the class slipped": "Dónde se equivocó la clase", "confirmed errors by problem and kind of mistake, this lesson": "errores confirmados por problema y tipo de error, esta clase",
+          "No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.": "Aún no hay mesas. Abre la página del estudiante con ?desk=N en cada teléfono, o pulsa Simular clase.",
+          "No one is stuck right now.": "Nadie está atascado ahora.", "No confirmed errors yet.": "Aún no hay errores confirmados.",
+          "needs a visit": "necesita una visita", "fixed it": "lo arregló", "writing": "escribiendo", "On my way": "Voy", "Resolved": "Resuelto",
+          "Helpful": "Útil", "Off target": "Desacertado", "What happened": "Qué pasó", "Say to the student": "Dile al estudiante", "In the student's language": "En el idioma del estudiante",
+          "Asked for help": "Pidió ayuda", "Desk button": "Botón de la mesa", "Simulated": "Simulado", "Fixed it themselves": "Lo arreglaron solos", "resolved": "resuelto", "on my way": "voy",
+          "desks have the same issue": "mesas tienen el mismo problema", "Pause for a 2-minute reteach.": "Pausa para reexplicar 2 minutos.",
+          "Demo controls:": "Controles de demo:", "Simulate class": "Simular clase", "New lesson": "Nueva clase", "Language": "Idioma", "Model": "Modelo", "Desk": "Mesa", "default": "predeterminado",
+          "line": "línea", "lines": "líneas", "ago": "hace", "no checks yet": "sin revisiones aún", "Export": "Exportar", "this lesson (CSV)": "esta clase (CSV)", "what to reteach (CSV)": "qué reexplicar (CSV)", "everything (JSON)": "todo (JSON)",
+          "Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.": "Hecho con las líneas transcritas y los veredictos, nunca con fotos. Los registros ayudan a calificar; el profesor decide." },
+    ti: { "Live class": "ህያው ክፍሊ", "need attention": "ቆላሕታ የድልዮም", "on track": "ጽቡቕ ይኸዱ", "fixed it themselves": "ባዕሎም ኣዐርዮሞ",
+          "median time to fix": "ማእከላይ ግዜ ምዕራይ", "checks this lesson": "ምርመራታት ኣብዚ ትምህርቲ", "Desks": "ጠረጴዛታት", "Who's stuck": "መን ተዓጊቱ",
+          "Where the class slipped": "ክፍሊ ኣበይ ተጋግዩ", "confirmed errors by problem and kind of mistake, this lesson": "ዝተረጋገጹ ጌጋታት ብሕቶን ብዓይነት ጌጋን፣ ኣብዚ ትምህርቲ",
+          "No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.": "ገና ጠረጴዛ የለን። ኣብ ነፍሲ ወከፍ ተሌፎን ናይ ተማሃራይ ገጽ ብ ?desk=N ክፈት፣ ወይ ክፍሊ ኣምስል ጠውቕ።",
+          "No one is stuck right now.": "ሕጂ ዝተዓግተ የለን።", "No confirmed errors yet.": "ገና ዝተረጋገጸ ጌጋ የለን።",
+          "needs a visit": "ምብጻሕ የድልዮ", "fixed it": "ኣዐርይዎ", "writing": "ይጽሕፍ ኣሎ", "On my way": "ይመጽእ ኣለኹ", "Resolved": "ተፈቲሑ",
+          "Helpful": "ሓጋዚ", "Off target": "ዘይምልከት", "What happened": "እንታይ ተፈጺሙ", "Say to the student": "ንተማሃራይ በሎ", "In the student's language": "ብቋንቋ ተማሃራይ",
+          "Asked for help": "ሓገዝ ሓቲቱ", "Desk button": "መልጎም ጠረጴዛ", "Simulated": "ዝተመሰለ", "Fixed it themselves": "ባዕሎም ኣዐርዮሞ", "resolved": "ተፈቲሑ", "on my way": "ይመጽእ ኣለኹ",
+          "desks have the same issue": "ጠረጴዛታት ተመሳሳሊ ጸገም ኣለወን", "Pause for a 2-minute reteach.": "ን2 ደቒቕ ደው ኢልካ ደጊምካ ምሃር።",
+          "Demo controls:": "መቆጻጸሪ ዴሞ:", "Simulate class": "ክፍሊ ኣምስል", "New lesson": "ሓድሽ ትምህርቲ", "Language": "ቋንቋ", "Model": "ሞዴል", "Desk": "ጠረጴዛ", "default": "ነባሪ",
+          "line": "መስመር", "lines": "መስመራት", "ago": "ይገብር", "no checks yet": "ገና ምርመራ የለን", "Export": "ኣውጽእ", "this lesson (CSV)": "እዚ ትምህርቲ (CSV)", "what to reteach (CSV)": "እንታይ ደጊምካ ክትምህር (CSV)", "everything (JSON)": "ኩሉ (JSON)",
+          "Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.": "ካብ ዝተጻሕፉ መስመራትን ፍርድታትን ዝተሰርሐ፣ ብስእሊ ኣይኮነን። መዛግብቲ ንምዕራይ ይሕግዙ፤ መምህር ይውስን።" },
+  };
+  let LANG = "en";
+  const t = k => (T[LANG] && T[LANG][k]) || k;
   const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
+  const refresh = () => fetch("/api/state", { cache: "no-store" }).then(r => r.json()).then(render).catch(() => {});
   const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
   const ago = s => s < 60 ? Math.round(s) + " s" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h";
 
   function tileState(x) {
-    if (x.desk_status === "error") return ["visit", "needs a visit"];
-    if (x.desk_status === "fine") return x.fixed ? ["fixed", "fixed it"] : ["ontrack", "on track"];
-    return ["writing", "writing"];
+    if (x.desk_status === "error") return ["visit", t("needs a visit")];
+    if (x.desk_status === "fine") return x.fixed ? ["fixed", t("fixed it")] : ["ontrack", t("on track")];
+    return ["writing", t("writing")];
   }
   function tileHtml(x, now) {
     const [cls, label] = tileState(x);
     return `<div class="card tile ${cls}">
       <div class="num"><span>${esc(String(x.seat || x.id))}</span><span class="badge ${cls}">${label}</span></div>
       <div class="line">${esc(x.last_line || x.problem || "")}</div>
-      <div class="ago">${x.last_seen ? ago(now - x.last_seen) + " ago" : "no checks yet"}${x.lines_done ? " · " + x.lines_done + " line" + (x.lines_done === 1 ? "" : "s") : ""}</div>
+      <div class="ago">${x.last_seen ? ago(now - x.last_seen) + " " + t("ago") : t("no checks yet")}${x.lines_done ? " · " + x.lines_done + " " + (x.lines_done === 1 ? t("line") : t("lines")) : ""}</div>
     </div>`;
   }
   function workHtml(rows) {
@@ -121,56 +156,73 @@
   }
   function alertHtml(a, now) {
     const tags = [];
-    if (a.help_requested) tags.push(`<span class="tag hw">${a.source === "hardware" ? "Desk button" : "Asked for help"}</span>`);
+    if (a.help_requested) tags.push(`<span class="tag hw">${a.source === "hardware" ? t("Desk button") : t("Asked for help")}</span>`);
     if (a.misconception) tags.push(`<span class="tag">${esc(a.label)}</span>`);
-    if (a.status !== "resolved") tags.push(`<span class="tag since">${a.status === "coming" ? "on my way · " : ""}${ago(now - a.created)}</span>`);
-    if (a.simulated) tags.push('<span class="tag sim">Simulated</span>');
-    if (a.status === "resolved" && a.resolved_by === "student") tags.push(`<span class="tag fixed">Fixed it themselves${a.resolved_at ? " · " + ago(a.resolved_at - a.created) : ""}</span>`);
-    else if (a.status === "resolved" && a.resolved_at) tags.push(`<span class="tag since">resolved · ${ago(a.resolved_at - a.created)}</span>`);
+    if (a.status !== "resolved") tags.push(`<span class="tag since">${a.status === "coming" ? t("on my way") + " · " : ""}${ago(now - a.created)}</span>`);
+    if (a.simulated) tags.push(`<span class="tag sim">${t("Simulated")}</span>`);
+    if (a.status === "resolved" && a.resolved_by === "student") tags.push(`<span class="tag fixed">${t("Fixed it themselves")}${a.resolved_at ? " · " + ago(a.resolved_at - a.created) : ""}</span>`);
+    else if (a.status === "resolved" && a.resolved_at) tags.push(`<span class="tag since">${t("resolved")} · ${ago(a.resolved_at - a.created)}</span>`);
     const acts = a.status === "resolved" ? "" : `
       <div class="acts">
-        ${a.status === "open" ? `<button class="btn primary" data-act="ack" data-id="${a.id}">On my way</button>` : ""}
-        <button class="btn" data-act="resolve" data-id="${a.id}">Resolved</button>
+        ${a.status === "open" ? `<button class="btn primary" data-act="ack" data-id="${a.id}">${t("On my way")}</button>` : ""}
+        <button class="btn" data-act="resolve" data-id="${a.id}">${t("Resolved")}</button>
         <span class="right">
-          <button class="btn quiet" aria-pressed="${a.feedback === true}" data-act="yes" data-id="${a.id}">Helpful</button>
-          <button class="btn quiet" aria-pressed="${a.feedback === false}" data-act="no" data-id="${a.id}">Off target</button>
+          <button class="btn quiet" aria-pressed="${a.feedback === true}" data-act="yes" data-id="${a.id}">${t("Helpful")}</button>
+          <button class="btn quiet" aria-pressed="${a.feedback === false}" data-act="no" data-id="${a.id}">${t("Off target")}</button>
         </span>
       </div>`;
     return `<article class="alert ${a.status}">
-      <header><h3>${esc(a.student)}</h3><div>${tags.join("")}</div></header>
+      <header><h3>${t("Desk")} ${esc(a.desk)}</h3><div>${tags.join("")}</div></header>
       <div class="prob">${esc(a.problem || "(no problem read yet)")}</div>
       ${a.rows.length ? workHtml(a.rows) : ""}
       <div class="brief">
-        <p><b>What happened:</b> ${esc(a.brief.diagnosis)}</p>
-        <p><b>Say to the student:</b> ${esc(a.brief.say)}</p>
-        ${a.brief.say_local ? `<p class="local"><b>In their language:</b> ${esc(a.brief.say_local)}</p>` : ""}
+        <p><b>${t("What happened")}:</b> ${esc(LANG !== "en" && a.brief.diagnosis_local ? a.brief.diagnosis_local : a.brief.diagnosis)}</p>
+        <p><b>${t("Say to the student")}:</b> ${esc(LANG !== "en" && a.brief.say_local ? a.brief.say_local : a.brief.say)}</p>
+        ${LANG === "en" && a.brief.say_local ? `<p class="local"><b>${t("In the student's language")}:</b> ${esc(a.brief.say_local)}</p>` : ""}
       </div>${acts}
     </article>`;
   }
   function slippedHtml(hm) {
-    if (!hm.problems.length) return '<div class="empty">No confirmed errors yet.</div>';
+    if (!hm.problems.length) return `<div class="empty">${t("No confirmed errors yet.")}</div>`;
     return "<ul>" + hm.problems.map(row => `<li><span class="p">${esc(row.problem)}</span>` +
       `<span class="kinds">${hm.kinds.filter(k => row.counts[k]).map(k => `${esc(k)} <b>×${row.counts[k]}</b>`).join(" · ")}</span>` +
       `<span class="total">${row.total}</span></li>`).join("") + "</ul>";
   }
+  function applyLang(code) {
+    LANG = T[code] ? code : "en";
+    document.documentElement.lang = LANG;
+    for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
+  }
+  function syncSettings(s) {
+    if (s.settings && s.settings.lang !== LANG) applyLang(s.settings.lang);
+    const sel = $("classModel");
+    const want = Object.entries(s.models || {}).map(([id, name]) => `<option value="${id}">${esc(name)}</option>`).join("") + `<option value="">${esc(t("default"))}</option>`;
+    if (sel.innerHTML !== want) sel.innerHTML = want;
+    const current = (s.settings && s.settings.model) || "";
+    if (sel.value !== current && document.activeElement !== sel) sel.value = current;
+    if ($("teacherLang").value !== LANG && document.activeElement !== $("teacherLang")) $("teacherLang").value = LANG;
+  }
+  $("teacherLang").addEventListener("change", () => { applyLang($("teacherLang").value); post("/api/class/settings", { lang: $("teacherLang").value }).then(refresh); });
+  $("classModel").addEventListener("change", () => post("/api/class/settings", { model: $("classModel").value }).then(refresh));
   function render(s) {
+    syncSettings(s);
     const open = s.alerts.filter(a => a.status !== "resolved");
     const online = Object.values(s.devices).filter(d => d.hardware_online).length;
     $("pills").innerHTML = `<span class="pill on">Gemini: ${esc(s.ai.gemini.model)}</span>` +
       (s.ai.reader.configured ? `<span class="pill on">Fine-tuned reader: on</span>` : "") +
       `<span class="pill ${online ? "on" : ""}">Desk nodes online: ${online}</span>`;
     $("stats").innerHTML =
-      `<div class="card stat ${open.length ? "amber" : ""}"><b>${open.length}</b><span>need attention</span></div>` +
-      `<div class="card stat"><b>${s.students.filter(x => x.desk_status === "fine").length}</b><span>on track</span></div>` +
-      `<div class="card stat"><b>${s.self_corrected}</b><span>fixed it themselves</span></div>` +
-      `<div class="card stat"><b>${s.median_fix_s == null ? "–" : ago(s.median_fix_s)}</b><span>median time to fix</span></div>` +
-      `<div class="card stat"><b>${s.heatmap.checks}</b><span>checks this lesson</span></div>`;
+      `<div class="card stat ${open.length ? "amber" : ""}"><b>${open.length}</b><span>${t("need attention")}</span></div>` +
+      `<div class="card stat"><b>${s.students.filter(x => x.desk_status === "fine").length}</b><span>${t("on track")}</span></div>` +
+      `<div class="card stat"><b>${s.self_corrected}</b><span>${t("fixed it themselves")}</span></div>` +
+      `<div class="card stat"><b>${s.median_fix_s == null ? "-" : ago(s.median_fix_s)}</b><span>${t("median time to fix")}</span></div>` +
+      `<div class="card stat"><b>${s.heatmap.checks}</b><span>${t("checks this lesson")}</span></div>`;
     $("seats").hidden = s.students.length < 2;
     $("seats").innerHTML = s.students.map(x => `<div class="seat ${x.status}" title="${esc(x.problem)}">${esc(String(x.seat || x.id))}</div>`).join("");
     $("grid").innerHTML = s.students.length ? s.students.map(x => tileHtml(x, s.now)).join("")
-      : '<div class="card empty">No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.</div>';
-    $("clusters").innerHTML = s.clusters.map(c => `<div class="banner"><h3>${c.count} desks have the same issue: ${esc(c.label)}</h3><div>Pause for a 2-minute reteach. ${esc(c.reteach)}</div></div>`).join("");
-    $("alerts").innerHTML = s.alerts.length ? s.alerts.slice(0, 20).map(a => alertHtml(a, s.now)).join("") : '<div class="empty">No one is stuck right now.</div>';
+      : `<div class="card empty">${t("No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.")}</div>`;
+    $("clusters").innerHTML = s.clusters.map(c => `<div class="banner"><h3>${c.count} ${t("desks have the same issue")}: ${esc(c.label)}</h3><div>${t("Pause for a 2-minute reteach.")} ${esc(c.reteach)}</div></div>`).join("");
+    $("alerts").innerHTML = s.alerts.length ? s.alerts.slice(0, 20).map(a => alertHtml(a, s.now)).join("") : `<div class="empty">${t("No one is stuck right now.")}</div>`;
     $("heat").innerHTML = slippedHtml(s.heatmap);
   }
   document.addEventListener("click", e => {
@@ -192,7 +244,6 @@
   $("reset").onclick = () => { if (confirm("Start a new lesson? Every desk, alert and the heatmap are cleared.")) post(demoUrl("/api/demo/reset")); };
 
   // Polling is the source of truth (works behind any proxy); the event stream only makes updates instant.
-  const refresh = () => fetch("/api/state", { cache: "no-store" }).then(r => r.json()).then(render).catch(() => {});
   refresh();
   setInterval(refresh, 2000);
   try {

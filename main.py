@@ -262,42 +262,47 @@ PRACTICE_SCHEMA = {
 # the English path are untouched. For "en" the prompt and schema are exactly
 # the originals.
 
-HINT_LANG_NOTES = {
-    "ti": "\n".join(["", 'Also fill "hint_ti" and "hint2_ti": the same two hints written to the student',
-                     "in Tigrinya (Ge'ez script). Keep math expressions unchanged. Do not reveal the",
-                     'answer. Leave them "" for lines that have no hint.', ""]),
-    "es": "\n".join(["", 'Also fill "hint_es" and "hint2_es": the same two hints written to the student',
-                     "in Spanish. Keep math expressions unchanged. Do not reveal the answer.",
-                     'Leave them "" for lines that have no hint.', ""]),
-}
+LANGUAGE_NAMES = {"ti": "Tigrinya (Ge'ez script)", "es": "Spanish"}
+HINT_LANG_NOTES = {code: "\n".join(["", f'Also fill "hint_{code}", "hint2_{code}" and "reason_{code}": the same two hints and the',
+                                      f'reason written in {name}. Keep math expressions unchanged. Do not reveal the',
+                                      f'answer. Leave the hints "" for lines that have no hint.', ""])
+                   for code, name in LANGUAGE_NAMES.items()}
 
 
-def prompt_for(prompt: str, hint_lang: str) -> str:
-    return prompt + HINT_LANG_NOTES.get(hint_lang, "")
+def langs_of(hint_lang) -> list[str]:
+    """One code or a list of codes -> the supported non-English ones, in order, no repeats."""
+    codes = [hint_lang] if isinstance(hint_lang, str) else list(hint_lang or [])
+    return [c for c in dict.fromkeys(codes) if c in HINT_LANG_NOTES]
 
 
-def schema_for(hint_lang: str) -> dict:
-    """The check schema, plus the extra hint fields when a second language is wanted."""
-    if hint_lang not in HINT_LANG_NOTES:
+def prompt_for(prompt: str, hint_lang) -> str:
+    return prompt + "".join(HINT_LANG_NOTES[c] for c in langs_of(hint_lang))
+
+
+def schema_for(hint_lang) -> dict:
+    """The check schema, plus the extra fields for each wanted language."""
+    langs = langs_of(hint_lang)
+    if not langs:
         return CHECK_SCHEMA
     schema = copy.deepcopy(CHECK_SCHEMA)
     line = schema["properties"]["lines"]["items"]
-    for field in (f"hint_{hint_lang}", f"hint2_{hint_lang}"):
-        line["properties"][field] = STRING
-        line["required"].append(field)
-        line["propertyOrdering"].append(field)
+    for code in langs:
+        for field in (f"hint_{code}", f"hint2_{code}", f"reason_{code}"):
+            line["properties"][field] = STRING
+            line["required"].append(field)
+            line["propertyOrdering"].append(field)
     return schema
 
 
-def local_hints(line: dict, raw: dict, hint_lang: str) -> None:
-    """Attach the student-language hints; fall back to English silently if missing."""
-    if hint_lang not in HINT_LANG_NOTES:
-        return
-    for field in ("hint", "hint2"):
-        text = str(raw.get(f"{field}_{hint_lang}", "") or "").strip()
-        if line[field] and not text:
-            print(f"{hint_lang} {field} missing for line {line['index'] + 1}; using English")
-        line[f"{field}_{hint_lang}"] = text if line[field] else ""
+def local_hints(line: dict, raw: dict, hint_lang) -> None:
+    """Attach the hints and reason in each wanted language; fall back to English silently if missing."""
+    for code in langs_of(hint_lang):
+        for field in ("hint", "hint2"):
+            text = str(raw.get(f"{field}_{code}", "") or "").strip()
+            if line[field] and not text:
+                print(f"{code} {field} missing for line {line['index'] + 1}; using English")
+            line[f"{field}_{code}"] = text if line[field] else ""
+        line[f"reason_{code}"] = str(raw.get(f"reason_{code}", "") or "").strip()
 
 # ---------------------------------------------------------------- requests
 
@@ -627,6 +632,7 @@ MISTAKE_INFO = {   # our mistake categories -> label, what to say, and a 2-minut
 
 alerts: dict[int, dict] = {}
 alert_seq = {"next": 1}
+class_settings = {"lang": "en", "model": None}   # the teacher's language for the dashboard, and the class-wide model (a phone can override)
 devices: dict[str, dict] = {}        # "desk-07" -> {"id", "desk", "led", "resolved_at", "last_seen", "last_source"}
 class_stats = {"self_corrected": 0}
 subscribers: list[asyncio.Queue] = []
@@ -684,7 +690,9 @@ def new_alert(desk: str, entry: dict, status: dict, kind: str, source: str) -> d
 def build_alert(desk: str, entry: dict, status: dict, kind: str, source: str, alert_id: int) -> dict:
     lines = (entry.get("result") or {}).get("lines") or []
     error = next((l for l in lines if l["index"] + 1 == status.get("error_line")), None) if status.get("error_line") else None
-    local = next((error[k] for k in ("hint2_es", "hint_es", "hint2_ti", "hint_ti") if error and error.get(k)), "") if error else ""
+    tl = class_settings["lang"]
+    local = next((error[k] for k in (f"hint2_{tl}", f"hint_{tl}", "hint2_es", "hint_es", "hint2_ti", "hint_ti") if error and error.get(k)), "") if error else ""
+    diagnosis_local = (error or {}).get(f"reason_{tl}", "") if error else ""
     kind_key = (error or {}).get("mistake") or "other"
     label, say, _ = MISTAKE_INFO.get(kind_key, MISTAKE_INFO["other"])
     hint = (error or {}).get("hint2") or (error or {}).get("hint") or ""
@@ -695,7 +703,7 @@ def build_alert(desk: str, entry: dict, status: dict, kind: str, source: str, al
         "rows": rows_for(entry.get("result")), "misconception": kind_key if error else None,
         "label": label if error else "Asked for help",
         "brief": {"diagnosis": (error or {}).get("reason") or "Asked for help. No invalid line has been detected yet.",
-                  "say": hint or say, "say_local": local, "practice": None, "provider": "", "latency_ms": None},
+                  "say": hint or say, "say_local": local, "diagnosis_local": diagnosis_local, "practice": None, "provider": "", "latency_ms": None},
         "status": "open", "created": time.time(), "resolved_at": None, "simulated": bool(entry.get("simulated")), "feedback": None,
     }
     return alert
@@ -751,6 +759,7 @@ def snapshot() -> dict:
     return {"now": now, "students": students, "alerts": ordered, "clusters": clusters(),
             "self_corrected": class_stats["self_corrected"], "median_fix_s": median_fix, "devices": devs, "heatmap": heatmap(verdicts),
             "unresolved": sum(1 for a in alerts.values() if a["status"] != "resolved"),
+            "settings": dict(class_settings), "models": MODEL_CHOICES,
             "ai": {"gemini": {"configured": bool(os.getenv("GEMINI_API_KEY")), "model": MODEL, "last_ok": True},
                    "reader": {"configured": bool(READER_URL)}}}
 
@@ -1128,15 +1137,16 @@ def frame_jpg() -> Response:
 def check(req: CheckRequest, simulated: bool = False) -> dict:
     started = time.perf_counter()
     step_mode = req.mode != "global"
-    prompt = prompt_for(CHECK_PROMPT if step_mode else GLOBAL_PROMPT, req.hint_lang)
+    langs = [req.hint_lang, class_settings["lang"]]   # the student's language and the teacher's, where they are not English
+    prompt = prompt_for(CHECK_PROMPT if step_mode else GLOBAL_PROMPT, langs)
     jpeg = decode_image(req.image)
-    key = cache_key(jpeg, req.mode, req.hint_lang)
+    key = cache_key(jpeg, req.mode, "+".join(langs_of(langs)) or "en")
     try:
-        raw = generate_with_fallback([types.Part.from_bytes(data=jpeg, mime_type="image/jpeg"), prompt], schema_for(req.hint_lang), model=req.model)
-        result = clean_result(raw, second_opinion_on=step_mode, hint_lang=req.hint_lang)
+        raw = generate_with_fallback([types.Part.from_bytes(data=jpeg, mime_type="image/jpeg"), prompt], schema_for(langs), model=req.model or class_settings["model"])
+        result = clean_result(raw, second_opinion_on=step_mode, hint_lang=langs)
         result["mode"] = "step" if step_mode else "global"
         if step_mode and req.reader != "off":
-            result = second_reading(jpeg, result, req.hint_lang)
+            result = second_reading(jpeg, result, langs)
         remember_result(key, result)
     except HTTPException as exc:
         result = recall_result(key)
@@ -1222,6 +1232,28 @@ class PressBody(BaseModel):
 
 class FeedbackBody(BaseModel):
     helpful: bool
+
+
+class ClassSettings(BaseModel):
+    lang: str | None = None     # "en", "es" or "ti": the teacher's language
+    model: str | None = None    # a key of MODEL_CHOICES, or "" for the server default
+
+
+@app.get("/api/class/settings")
+def api_get_settings() -> dict:
+    require_teachify()
+    return {**class_settings, "models": MODEL_CHOICES, "languages": ["en", *LANGUAGE_NAMES]}
+
+
+@app.post("/api/class/settings")
+def api_set_settings(body: ClassSettings) -> dict:
+    require_teachify()
+    if body.lang is not None:
+        class_settings["lang"] = body.lang if body.lang in LANGUAGE_NAMES else "en"
+    if body.model is not None:
+        class_settings["model"] = body.model if body.model in MODEL_CHOICES else None
+    publish()
+    return dict(class_settings)
 
 
 @app.get("/api/state")
@@ -1446,8 +1478,8 @@ def rejudge(req: RejudgeRequest) -> dict:
     if not any(text.strip() for text in req.lines):
         raise HTTPException(400, "lines are empty")
     work = "\n".join(f"Line {i + 1}: {text}" for i, text in enumerate(req.lines))
-    result = clean_result(generate_with_fallback([prompt_for(REJUDGE_PROMPT, req.hint_lang), work], schema_for(req.hint_lang)),
-                          hint_lang=req.hint_lang)
+    langs = [req.hint_lang, class_settings["lang"]]
+    result = clean_result(generate_with_fallback([prompt_for(REJUDGE_PROMPT, langs), work], schema_for(langs)), hint_lang=langs)
     for line, text in zip(result["lines"], req.lines):
         line["text"] = text   # the student's word is final
     if latest["result"]:   # keep the laptop screen's boxes: re-judged verdicts on the same frame
