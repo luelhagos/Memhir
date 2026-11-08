@@ -105,6 +105,7 @@ All settings are environment variables (a `.env` file is read).
 | `GEMINI_MODEL` | `gemini-3.6-flash` | the model that reads and judges |
 | `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | tried when the main model refuses or times out |
 | `TEACHIFY_UI` | `0` | `1` turns on the classroom layer: dashboard, alerts, desk lights, exports, `/api/*` |
+| `ACCESS_TOKEN` | unset | a class code; when set, every call that spends model credits and every teacher action needs it (`?token=` in the page URL, or typed into the page) |
 | `MEMHIR_SOURCE` | `browser` | default camera: `browser` (phone) or `rtsp` (desk camera) |
 | `MEMHIR_RTSP_URL` | unset | `rtsp://USER:PASS@CAMERA_IP:554/stream1`; when set, the page offers the camera switch |
 | `MEMHIR_CROP` | unset | `x,y,w,h` in pixels of the camera frame: the sheet of paper (`scripts/pick_crop.py` helps) |

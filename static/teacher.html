@@ -19,7 +19,7 @@
     .pill.on { color: var(--go); border-color: var(--go); background: var(--go-soft); }
     #classControls select { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink); }
     body.readonly .acts, body.readonly .demo, body.readonly #classControls { opacity: 0.45; }
-    body.readonly::after { content: "Read-only view. Open the dashboard with the teacher token to act."; display: block; position: fixed; left: 0; right: 0; bottom: 0; padding: 6px; text-align: center; font-size: 13px; background: var(--high); border-top: 1px solid var(--ink); }
+    body.readonly::after { content: "Read-only view. Enter the class code (bottom of the page) to act."; display: block; position: fixed; left: 0; right: 0; bottom: 0; padding: 6px; text-align: center; font-size: 13px; background: var(--high); border-top: 1px solid var(--ink); }
     .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
     .stat b { display: block; font: 700 52px/1 var(--serif); white-space: nowrap; }
     .stat span { font-size: 16px; color: var(--muted); }
@@ -101,6 +101,7 @@
   <footer class="foot">
     <div><span data-t="Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.">Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.</span>
       · <span data-t="Export">Export</span>: <a href="/api/export/lesson.csv" data-t="this lesson (CSV)">this lesson (CSV)</a> · <a href="/api/export/reteach.csv" data-t="what to reteach (CSV)">what to reteach (CSV)</a> · <a href="/api/export/lesson.json" data-t="everything (JSON)">everything (JSON)</a></div>
+    <div class="demo" id="codeBox" hidden><span>Class code:</span><input id="codeInput" placeholder="code" style="font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;width:9rem"><button class="btn quiet" id="codeBtn">Use</button></div>
     <div class="demo"><span data-t="Demo controls:">Demo controls:</span><button class="btn quiet" id="sim" data-t="Simulate class">Simulate class</button><button class="btn quiet" id="reset" data-t="New lesson">New lesson</button><span id="simNote"></span></div>
   </footer>
 </div>
@@ -139,10 +140,11 @@
   const t = k => (T[LANG] && T[LANG][k]) || k;
   const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
   const refresh = () => fetch("/api/state", { cache: "no-store" }).then(r => r.json()).then(render).catch(() => {});
-  const TOKEN = new URLSearchParams(location.search).get("token");
+  let TOKEN = new URLSearchParams(location.search).get("token") || "";
+  try { if (TOKEN) localStorage.setItem("teachify-token", TOKEN); else TOKEN = localStorage.getItem("teachify-token") || ""; } catch (err) { /* storage unavailable */ }
   const withToken = url => url + (TOKEN ? (url.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(TOKEN) : "");
-  const post = (url, body) => fetch(withToken(url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
-    .then(r => { if (r.status === 403) $("simNote").textContent = t("Read-only: open the dashboard with the teacher token to act."); return r; });
+  const post = (url, body) => fetch(withToken(url), { method: "POST", headers: { "Content-Type": "application/json", ...(TOKEN ? { "X-Token": TOKEN } : {}) }, body: JSON.stringify(body || {}) })
+    .then(r => { if (r.status === 403) { $("simNote").textContent = t("That code was not accepted."); $("codeBox").hidden = false; } return r; });
   const ago = s => s < 60 ? Math.round(s) + " s" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h";
 
   function tileState(x) {
@@ -200,8 +202,10 @@
     document.documentElement.lang = LANG;
     for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
   }
+  $("codeBtn").addEventListener("click", () => { TOKEN = $("codeInput").value.trim(); try { localStorage.setItem("teachify-token", TOKEN); } catch (err) { /* ignore */ } $("codeBox").hidden = Boolean(TOKEN); refresh(); });
   function syncSettings(s) {
     document.body.classList.toggle("readonly", Boolean(s.token_required) && !TOKEN);
+    if (s.token_required && !TOKEN) $("codeBox").hidden = false;
     if (s.settings && s.settings.lang !== LANG) applyLang(s.settings.lang);
     const sel = $("classModel");
     const want = Object.entries(s.models || {}).map(([id, name]) =>

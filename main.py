@@ -22,7 +22,7 @@ from pathlib import Path
 
 import sympy
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from google import genai
 from google.genai import types
@@ -37,7 +37,19 @@ MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.6-flash")
 MAX_SIDE = 1600  # px; longer photos are downscaled before sending
 THINKING_BUDGET = int(os.getenv("THINKING_BUDGET", "1024"))  # tokens; 0 = fastest, higher = more careful judging
-DEMO_TOKEN = os.getenv("DEMO_TOKEN", "").strip()   # when set, /api/demo/* need ?token=... (the dashboard passes its own ?token)
+# One access code for the class. When set, every call that spends model credits (/check, /rejudge,
+# /ask, /solve, /practice, /warmup) and every teacher action needs it, as ?token=... or an X-Token
+# header. Pages, /health, /source and the read-only dashboard data stay open. DEMO_TOKEN is the old name.
+ACCESS_TOKEN = (os.getenv("ACCESS_TOKEN") or os.getenv("DEMO_TOKEN") or "").strip()
+DEMO_TOKEN = ACCESS_TOKEN
+
+
+def require_access(request: Request) -> None:
+    if not ACCESS_TOKEN:
+        return
+    token = request.headers.get("x-token") or request.query_params.get("token")
+    if token != ACCESS_TOKEN:
+        raise HTTPException(403, "this class needs its access code")
 TIMEOUT_MS = 10_000  # per model; give up on a slow model and try the fallback sooner
 VERDICTS = {"correct", "consistent", "error", "unclear"}
 MISTAKES = ["none", "sign", "arithmetic", "distribution", "dropped term",
@@ -1149,6 +1161,7 @@ def healthz() -> dict:
 def frame_source() -> dict:
     """The default frame source and whether a desk camera is configured / sending frames."""
     return {"source": FRAME_SOURCE, "reader": (READER_URL or ("tinker" if TINKER_API_KEY and TINKER_MODEL else None)), "teachify": TEACHIFY_UI,
+            "token_required": bool(ACCESS_TOKEN),
             "model": MODEL, "models": MODEL_CHOICES,
             "rtsp": {"configured": camera is not None, "connected": bool(camera and camera.frames),
                      "crop": list(camera.crop) if camera and camera.crop else None,
@@ -1169,7 +1182,9 @@ def frame_jpg() -> Response:
 
 
 @app.post("/check")
-def check(req: CheckRequest, simulated: bool = False) -> dict:
+def check(req: CheckRequest, request: Request = None, simulated: bool = False) -> dict:
+    if request is not None:
+        require_access(request)
     started = time.perf_counter()
     step_mode = req.mode != "global"
     langs = [req.hint_lang, class_settings["lang"]]   # the student's language and the teacher's, where they are not English
@@ -1368,9 +1383,10 @@ def api_feedback(alert_id: int, body: FeedbackBody, token: str | None = None) ->
 
 
 @app.post("/api/device/{device_id}/press")
-def api_press(device_id: str, body: PressBody) -> dict:
+def api_press(device_id: str, body: PressBody, request: Request, token: str | None = None) -> dict:
     """The desk button (hardware) or the student's "I'm stuck" (virtual): asks the teacher over."""
     require_teachify()
+    require_demo_token(token, request)
     desk = device_id.split("-", 1)[-1].lstrip("0") or "0"
     device = device_for(desk)
     source = "hardware" if body.source == "hardware" else "virtual"
@@ -1459,10 +1475,13 @@ def export_lesson_json() -> dict:
             "self_corrected": snap["self_corrected"], "median_fix_s": snap["median_fix_s"], "checks": snap["heatmap"]["checks"]}
 
 
-def require_demo_token(token: str | None) -> None:
-    """Teacher actions (alerts, settings, demo, reset) need ?token=... when DEMO_TOKEN is set; reads never do."""
-    if DEMO_TOKEN and token != DEMO_TOKEN:
-        raise HTTPException(403, "this action needs the teacher token (?token=...)")
+def require_demo_token(token: str | None, request: Request | None = None) -> None:
+    """Teacher actions (alerts, settings, demo, reset) need the access code when one is set; reads never do."""
+    if not ACCESS_TOKEN:
+        return
+    header = request.headers.get("x-token") if request is not None else None
+    if token != ACCESS_TOKEN and header != ACCESS_TOKEN:
+        raise HTTPException(403, "this action needs the class access code")
 
 
 @app.post("/api/demo/simulate")
@@ -1480,7 +1499,7 @@ def api_simulate(desks_n: int = 5, token: str | None = None) -> dict:
         for i, page in enumerate(pages):
             try:
                 req = CheckRequest(image=base64.b64encode(page.read_bytes()).decode(), desk=str(i + 2))
-                check(req, simulated=True)
+                check(req, request=None, simulated=True)
             except Exception as exc:
                 print(f"simulate desk {i + 2}: {exc}")
             time.sleep(0.5)
@@ -1517,8 +1536,9 @@ def clear() -> dict:
 
 
 @app.post("/rejudge")
-def rejudge(req: RejudgeRequest) -> dict:
+def rejudge(req: RejudgeRequest, request: Request) -> dict:
     """The student corrected a misread line: judge the confirmed text, no photo."""
+    require_access(request)
     if not any(text.strip() for text in req.lines):
         raise HTTPException(400, "lines are empty")
     work = "\n".join(f"Line {i + 1}: {text}" for i, text in enumerate(req.lines))
@@ -1537,15 +1557,17 @@ def rejudge(req: RejudgeRequest) -> dict:
 
 
 @app.get("/warmup")
-def warmup() -> dict:
+def warmup(request: Request) -> dict:
     """One tiny model call so the first real check is not the slow one."""
+    require_access(request)
     started = time.perf_counter()
     result = generate_with_fallback(['Reply with JSON {"answer": "ready"}'], ASK_SCHEMA)
     return {"model": result.get("model", ""), "ms": round((time.perf_counter() - started) * 1000)}
 
 
 @app.post("/ask")
-def ask(req: AskRequest) -> dict:
+def ask(req: AskRequest, request: Request) -> dict:
+    require_access(request)
     if not req.question.strip():
         raise HTTPException(400, "question is empty")
     parts = [image_part(req.image)] if req.image else []
@@ -1560,7 +1582,8 @@ def ask(req: AskRequest) -> dict:
 
 
 @app.post("/solve")
-def solve(req: SolveRequest) -> dict:
+def solve(req: SolveRequest, request: Request) -> dict:
+    require_access(request)
     if not req.problem.strip():
         raise HTTPException(400, "problem is empty")
     work = "\n".join(req.work) or "(nothing yet)"
@@ -1571,7 +1594,8 @@ def solve(req: SolveRequest) -> dict:
 
 
 @app.post("/practice")
-def practice(req: PracticeRequest) -> dict:
+def practice(req: PracticeRequest, request: Request) -> dict:
+    require_access(request)
     if not req.problem.strip():
         raise HTTPException(400, "problem is empty")
     parts = [PRACTICE_PROMPT, f"The student's problem: {req.problem.strip()}"]

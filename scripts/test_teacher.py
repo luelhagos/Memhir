@@ -32,7 +32,7 @@ def get(url, timeout=30):
 def main():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
     base = f"http://127.0.0.1:{port}"
-    env = dict(os.environ, MEMHIR_SOURCE="browser", MEMHIR_RTSP_URL="", MEMHIR_READER_URL="", TEACHIFY_UI="1")
+    env = dict(os.environ, MEMHIR_SOURCE="browser", MEMHIR_RTSP_URL="", MEMHIR_READER_URL="", TEACHIFY_UI="1", ACCESS_TOKEN="", DEMO_TOKEN="")
     # default (flag off): the classroom API and node page are absent, /teacher is the plain class view
     off = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", str(port), "--log-level", "warning"], cwd=ROOT,
                            env=dict(env, TEACHIFY_UI="0"))
@@ -159,7 +159,7 @@ def main():
         srv.terminate(); srv.wait()
     # with DEMO_TOKEN set: reads open, actions need ?token=, the dashboard says it is read-only
     locked = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", str(port), "--log-level", "warning"], cwd=ROOT,
-                              env=dict(env, DEMO_TOKEN="t3st"))
+                              env=dict(env, ACCESS_TOKEN="t3st"))
     try:
         for _ in range(60):
             try:
@@ -176,6 +176,15 @@ def main():
         check(code("/api/demo/reset") == 403 and code("/class/reset") == 403 and code("/api/class/settings") == 403, "token set: reset, old reset and settings refused without it")
         check(code("/api/demo/reset?token=t3st") == 200 and code("/api/class/settings?token=t3st") == 200, "token set: actions work with ?token=")
         check(code("/api/alert/1/ack?token=wrong") == 403, "token set: wrong token refused")
+        # credit-spending calls need the code too: header or query; the page sends X-Token
+        body = json.dumps({"image": _b64.b64encode(page).decode(), "desk": "1"}).encode()
+        try:
+            urllib.request.urlopen(urllib.request.Request(base + "/check", data=body, headers={"Content-Type": "application/json"}), timeout=60); c1 = 200
+        except urllib.error.HTTPError as exc:
+            c1 = exc.code
+        r = json.load(urllib.request.urlopen(urllib.request.Request(base + "/check", data=body, headers={"Content-Type": "application/json", "X-Token": "t3st"}), timeout=120))
+        check(c1 == 403 and r.get("lines") is not None, f"token set: /check refused without the code ({c1}), answers with X-Token")
+        check(json.loads(get(base + "/source")[2]).get("token_required") is True, "token set: /source tells the page a code is required")
     finally:
         locked.terminate(); locked.wait()
     print(f"\n{len(FAILS)} failure(s)" if FAILS else "\nall checks passed")

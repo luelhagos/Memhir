@@ -145,6 +145,10 @@
     </div>
   </details>
 
+  <div class="card phone" id="gate" hidden>
+    <b>Enter the class code</b> <span id="gateMsg" style="color:var(--pen)"></span>
+    <div class="row" style="margin-top:8px"><input id="gateInput" placeholder="class code" autocomplete="off" style="flex:1 1 10rem;font:inherit;border:1.5px solid var(--ink);border-radius:8px;padding:9px 13px"><button id="gateBtn">Join</button></div>
+  </div>
   <p id="status">Starting camera...</p>
   <p id="said" hidden></p>
   <p id="voiceNote" hidden>Voice in Tigrinya: coming soon</p>
@@ -302,13 +306,24 @@
     function changePct() { return Number(changeInput.value) || 8; }
     function norm(text) { return text.replace(/\s+/g, "").toLowerCase(); }
 
+    // Class access code: from ?token= in the URL, else remembered on this phone; sent with every call.
+    let ACCESS = new URLSearchParams(location.search).get("token") || "";
+    try { if (ACCESS) localStorage.setItem("teachify-token", ACCESS); else ACCESS = localStorage.getItem("teachify-token") || ""; } catch (err) { /* storage unavailable */ }
+    const authHeaders = () => ACCESS ? { "X-Token": ACCESS } : {};
+    function askForCode(message) {
+      const gate = $("gate");
+      gate.hidden = false;
+      $("gateMsg").textContent = message || "";
+      $("gateInput").focus();
+    }
     async function postJson(path, body) {
       const res = await fetch(path, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify(body),
       });
       const data = await res.json();
+      if (res.status === 403) { askForCode("That code was not accepted. Ask your teacher for the class code."); throw new Error(data.detail || "access code"); }
       if (!res.ok) throw new Error(data.detail || res.statusText);
       return data;
     }
@@ -468,6 +483,7 @@
       }
       const desk = Boolean(info.rtsp && info.rtsp.configured);
       TEACHIFY = Boolean(info.teachify);
+      if (info.token_required && !ACCESS) askForCode("");
       fillModels(info);
       camLabel.hidden = !desk;
       let kind = "phone";
@@ -479,6 +495,14 @@
       camSelect.value = kind;
       await useSource(kind);
     }
+
+    $("gateBtn").addEventListener("click", () => {
+      ACCESS = $("gateInput").value.trim();
+      try { localStorage.setItem("teachify-token", ACCESS); } catch (err) { /* ignore */ }
+      $("gate").hidden = !ACCESS;
+      setStatus(ACCESS ? "Code saved. Press Start session." : "Enter the class code to start.");
+    });
+    $("gateInput").addEventListener("keydown", e => { if (e.key === "Enter") $("gateBtn").click(); });
 
     camSelect.addEventListener("change", () => {
       try { localStorage.setItem("memhir-camera", camSelect.value); } catch (err) { /* ignore */ }
@@ -1110,7 +1134,7 @@
       sessionEl.textContent = "";
       setStatus("Warming up...");
       try {
-        const info = await (await fetch("/warmup")).json();
+        const info = await (await fetch("/warmup", { headers: authHeaders() })).json();
         setStatus(`Ready (${info.model} answered in ${info.ms} ms). Watching the page.`);
       } catch (err) {
         setStatus("Backend not ready yet: " + err.message);
