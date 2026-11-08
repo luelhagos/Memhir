@@ -27,6 +27,8 @@ GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL:-gemini-3.5-flash-lite}
 [ -n "$PROJECT" ] || { echo "no gcloud project: set PROJECT=... or run gcloud config set project ..."; exit 1; }
 # Optional: DEMO_TOKEN (shell or .env) locks the teacher's actions behind ?token=...; unset, the dashboard is open.
 DEMO_TOKEN="${DEMO_TOKEN:-$(grep -E '^DEMO_TOKEN=' .env 2>/dev/null | cut -d= -f2-)}"
+# --set-env-vars replaces the whole set, so keep the reader service's URL if that service exists.
+READER_URL="${READER_URL:-$(gcloud run services describe "${READER_SERVICE:-memhir-reader}" --project "$PROJECT" --region "$REGION" --format 'value(status.url)' 2>/dev/null || true)}"
 
 echo "project $PROJECT, region $REGION, service $SERVICE"
 PROJECT_NUMBER=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')
@@ -48,7 +50,7 @@ gcloud run deploy "$SERVICE" \
   --timeout 300 \
   --no-cpu-throttling \
   --set-secrets "GEMINI_API_KEY=gemini-key:latest${TINKER_MODEL:+,TINKER_API_KEY=tinker-key:latest}" \
-  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}${TEACHIFY_UI:+,TEACHIFY_UI=${TEACHIFY_UI}}${DEMO_TOKEN:+,DEMO_TOKEN=${DEMO_TOKEN}}${TINKER_MODEL:+,TINKER_MODEL=${TINKER_MODEL}}"
+  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}${TEACHIFY_UI:+,TEACHIFY_UI=${TEACHIFY_UI}}${DEMO_TOKEN:+,DEMO_TOKEN=${DEMO_TOKEN}}${READER_URL:+,MEMHIR_READER_URL=${READER_URL}}${TINKER_MODEL:+,TINKER_MODEL=${TINKER_MODEL}}"
 
 URL=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format 'value(status.url)')
 echo
