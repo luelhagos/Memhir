@@ -1,0 +1,52 @@
+{
+  "test2_f.jpeg": [
+    {
+      "text": "3x + 5 = 20",
+      "verdict": "correct"
+    },
+    {
+      "text": "3x = 25",
+      "verdict": "error"
+    },
+    {
+      "text": "x = 25/3",
+      "verdict": "correct"
+    }
+  ],
+  "test_img.png": [
+    {
+      "text": "∫ x^2 dx = x^3/3 + C",
+      "verdict": "correct"
+    },
+    {
+      "text": "∫ x^2 dx = x^3/3 + C",
+      "verdict": "correct"
+    },
+    {
+      "text": "= x^2/3 = x^3/2 + C",
+      "verdict": "error"
+    }
+  ],
+  "cascade_1.jpeg": [
+    {
+      "text": "2x + 3 = 8",
+      "verdict": "correct"
+    },
+    {
+      "text": "2x = 8 + 3",
+      "verdict": "error"
+    },
+    {
+      "text": "2x = 11",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 11/2",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 5.5",
+      "verdict": "correct"
+    }
+  ]
+}

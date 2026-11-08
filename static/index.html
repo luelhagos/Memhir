@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memhir</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 1rem auto; padding: 0 1rem; color: #111; }
+    h1 { font-size: 1.3rem; margin: 0; }
+    #tagline { margin: 0 0 0.5rem; color: #555; font-size: 0.95rem; }
+    #modeBadge { display: inline-block; margin-left: 0.6rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8rem; vertical-align: middle; background: #e8eef7; color: #1f3a5f; }
+    #modeBadge.classroom { background: #f3e8ff; color: #4a1d7a; }
+    #modeNote { margin: 0 0 0.5rem; font-size: 0.9rem; color: #4a1d7a; }
+    body.screen #tagline { font-size: 1.2rem; }
+    h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+    [hidden] { display: none !important; }
+
+    .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+    button, .upload { font: inherit; padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid #999; background: #fff; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    #check, #askBtn, #next, #start { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+    #voiceState { color: #555; font-size: 0.85rem; }
+    button.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+
+    #tuning { color: #555; font-size: 0.85rem; }
+    #tuning input { width: 3.5rem; font: inherit; padding: 0.1rem 0.25rem; }
+    #tuning select { font: inherit; padding: 0.1rem 0.25rem; }
+    body.screen #flash { display: none; }
+    #mode { font: inherit; padding: 0.45rem 0.6rem; border-radius: 6px; border: 1px solid #999; background: #fff; }
+    #status { margin: 0.5rem 0; min-height: 1.4em; }
+    /* What the tutor last said, so it can be read as well as heard. */
+    #said { margin: 0.5rem 0; padding: 0.6rem 0.8rem; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 1.2rem; line-height: 1.35;
+            font-family: "Noto Sans Ethiopic", "Abyssinica SIL", system-ui, sans-serif; }
+    #voiceNote { margin: -0.25rem 0 0.5rem; color: #777; font-size: 0.85rem; }
+    /* Error cue for the eyes: a red edge glow pulsed for 300 ms. */
+    #flash { position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 14px rgba(220, 38, 38, 0.9); opacity: 0; transition: opacity 0.15s; z-index: 9; }
+    #flash.on { opacity: 1; }
+    #flash.good { box-shadow: inset 0 0 0 14px rgba(22, 163, 74, 0.9); }
+    #policy { font: inherit; padding: 0.45rem 0.6rem; border-radius: 6px; border: 1px solid #999; background: #fff; }
+    #cues, #cues label { color: #555; font-size: 0.9rem; }
+
+    /* Picture on the left, results list beside it (below it on a narrow screen). */
+    #main { display: flex; gap: 0.75rem; align-items: flex-start; flex-wrap: wrap; }
+    @media (min-width: 700px) { #main { flex-wrap: nowrap; } }
+    /* The stage shrink-wraps the picture, capped so the page still fits a phone. */
+    #stage { position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%; background: #111; border-radius: 8px; overflow: hidden; }
+    #stage video, #stage img { display: block; max-width: 100%; max-height: 58vh; width: auto; height: auto; }
+    #overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .errorLabel { position: absolute; right: 0; max-width: 45%; background: #dc2626; color: #fff;
+                  font-size: 12px; line-height: 1.25; padding: 2px 6px; border-radius: 4px 0 0 4px; }
+
+    #side { flex: 1 0 240px; min-width: 0; }
+    /* The frame that was checked, with the mistake circled: it stays right when the phone moves. */
+    #snapshot, #crop { display: block; width: 100%; max-width: 360px; border-radius: 6px; margin-bottom: 0.5rem; }
+    /* ?screen: the laptop "second screen". Big picture, big words, nothing to tap. */
+    body.screen .phone { display: none !important; }
+    body.screen #main { flex-direction: column; }
+    body.screen #side { width: 100%; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+    body.screen #crop { flex: 1 1 480px; max-width: 100%; max-height: 45vh; width: auto; }
+    body.screen #snapshot { flex: 0 0 auto; max-height: 45vh; width: auto; }
+    /* No error to zoom into: the whole frame is the picture, so show it large. */
+    body.screen #crop[hidden] + #snapshot { max-height: 70vh; }
+    body.screen #results { flex: 1 1 100%; }
+    body.screen #said { font-size: 1.5rem; }
+    body.screen #status, body.screen #results, body.screen #session { font-size: 1.15rem; }
+    body.screen h1::after { content: " - live"; color: #777; font-weight: normal; }
+    #results { margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+    #results li { margin: 0 0 0.4rem; line-height: 1.3; }
+    #results .num { display: inline-block; min-width: 1.4em; text-align: center; color: #fff; border-radius: 4px; font-weight: 600; }
+    #results .read { font-family: ui-monospace, monospace; }
+    #results .reject { font-size: 0.8rem; padding: 0.1rem 0.5rem; float: right; margin-left: 0.5rem; }
+
+    section { margin: 0.75rem 0; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; }
+    #steps, #practice { margin: 0 0 0.5rem; padding-left: 1.4rem; }
+    #steps li, #practice li { margin: 0 0 0.5rem; }
+    .write { font-family: ui-monospace, monospace; font-size: 1.1rem; font-weight: 600; }
+    .why { color: #555; font-size: 0.9rem; }
+
+    #question { flex: 1 1 12rem; font: inherit; padding: 0.45rem 0.6rem; border: 1px solid #999; border-radius: 6px; }
+    #chat p { margin: 0.3rem 0; }
+    #chat .student { color: #555; }
+    #session { color: #555; font-size: 0.9rem; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; white-space: pre-wrap; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div id="flash"></div>
+  <h1>Memhir <span id="modeBadge" title="Deployment: Home (phone over the notebook) or Classroom (desk camera)">Home</span></h1>
+  <p id="tagline">Your mentor, beside you as you work.</p>
+  <p id="modeNote" hidden>Classroom mode: cues are private; no voice.</p>
+
+  <div class="row phone">
+    <label><span data-t="language">Language</span> <select id="lang">
+      <option value="en">English</option><option value="es">Español</option><option value="ti">Tigrinya (ትግርኛ)</option>
+    </select></label>
+    <button id="start">Start session</button>
+    <button id="end" hidden>End session</button>
+    <select id="mode" title="How to check">
+      <option value="step">Line by line</option>
+      <option value="final">Final answer only</option>
+    </select>
+    <button id="check">Check</button>
+    <button id="auto">Auto-check: off</button>
+    <button id="voice" class="on">Voice: on</button>
+    <button id="mic">Ask by voice</button>
+    <select id="policy" title="When to speak a hint">
+      <option value="now">Hints: right away</option>
+      <option value="ask">Hints: only when I ask</option>
+    </select>
+    <span id="cues"><span data-t="cues">Cues:</span>
+      <label><input type="checkbox" id="buzz" checked> <span data-t="buzz">Buzz</span></label>
+      <label><input type="checkbox" id="screenFlash" checked> <span data-t="screenFlash">Screen flash</span></label>
+      <label id="torchLabel" hidden><input type="checkbox" id="torch" checked> <span data-t="torch">Torch</span></label>
+    </span>
+    <button id="clear">Clear</button>
+    <span id="voiceState">Quiet mode: speaks only when a step is wrong</span>
+  </div>
+
+  <div class="row phone" id="tuning">
+    <label><span data-t="settle">Settle %</span> <input type="number" id="settle" value="4" min="0.5" step="0.5"></label>
+    <label><span data-t="change">Change %</span> <input type="number" id="change" value="8" min="1" step="1"></label>
+    <label id="camLabel" hidden><span data-t="camera">Camera</span> <select id="camSource" title="Which camera watches the page">
+      <option value="phone">Phone</option><option value="desk">Desk</option>
+    </select></label>
+    <label><span data-t="atMost">Check at most every</span> <select id="interval">
+      <option value="8000">8 s</option><option value="20000">20 s</option><option value="60000">1 min</option><option value="300000">5 min</option>
+    </select></label>
+    <span id="readout"></span>
+  </div>
+
+  <p id="status">Starting camera...</p>
+  <p id="said" hidden></p>
+  <p id="voiceNote" hidden>Voice in Tigrinya: coming soon</p>
+
+  <div id="main">
+    <div id="stage" class="phone">
+      <video id="video" autoplay playsinline muted></video>
+      <img id="photo" alt="Uploaded page" hidden>
+      <canvas id="overlay"></canvas>
+      <div id="labels"></div>
+    </div>
+    <div id="side">
+      <canvas id="crop" hidden></canvas>
+      <canvas id="snapshot" hidden></canvas>
+      <ol id="results"></ol>
+    </div>
+  </div>
+
+  <div class="row phone" id="actions" hidden>
+    <button id="hint">Hint</button>
+    <button id="together" disabled title="after you've tried a hint or two">Let's do it together (after a hint or two)</button>
+    <button id="practiceBtn">Similar questions</button>
+    <button id="save">Save / share</button>
+  </div>
+
+  <section id="walk" hidden>
+    <h2 data-t="togetherTitle">Let's do it together</h2>
+    <ol id="steps"></ol>
+    <div class="row phone">
+      <button id="next">Next step</button>
+      <button id="closeWalk">Done</button>
+    </div>
+  </section>
+
+  <section id="practiceBox" hidden>
+    <h2 data-t="tryNext">Try these next</h2>
+    <ol id="practice"></ol>
+  </section>
+
+  <form class="row phone" id="askForm">
+    <input id="question" placeholder="Ask about your work..." autocomplete="off">
+    <button id="askBtn">Ask</button>
+  </form>
+  <div id="chat"></div>
+
+  <p id="session"></p>
+  <div class="row phone">
+    <label class="upload"><span data-t="usePhoto">Use a photo instead</span><input type="file" id="file" accept="image/*" hidden></label>
+    <button id="camera" hidden>Back to camera</button>
+  </div>
+  <details id="rawBox" hidden>
+    <summary>Raw response (?debug)</summary>
+    <pre id="raw">Nothing checked yet.</pre>
+  </details>
+
+  <script>
+    const MAX_SIDE = 1600;  // px; frames are downscaled to this before upload
+    const TAG = 14;         // px; size of the number chip on each box
+    const COLORS = { correct: "#16a34a", consistent: "#16a34a", error: "#dc2626", unclear: "#6b7280" };
+    const MARKS = { correct: "✓", consistent: "✓", error: "✗", unclear: "?" };   // tick, cross, question mark
+
+    // Auto-check. Every SAMPLE_MS we compare a tiny greyscale copy of the frame
+    // with the previous sample ("moving") and with the last-checked frame
+    // ("changed"). Both are the % of pixels that differ noticeably.
+    //   - Settled  = moving was above "Settle %" and has then stayed below it
+    //                for SETTLE_SECONDS samples in a row  -> check.
+    //   - Changed  = changed is above "Change %" -> the boxes are stale: clear
+    //                them; if the page still has not settled MAX_WAIT_MS later,
+    //                check anyway.
+    const SAMPLE_MS = 1000;         // how often to look at the frame
+    const SETTLE_SECONDS = 2;       // calm samples in a row that count as settled
+    const MAX_WAIT_MS = 10000;      // changed but never settles: check anyway after this
+    const HINT_DELAY_MS = 3000;     // buzz, show what was read, then speak the hint after this
+    const HINT_COOLDOWN_MS = 45000; // after a hint, no second hint about the same line for this long
+    const STUCK_MS = 60000;         // nothing new after a mistake for this long -> offer help once
+    const THUMB_W = 96;             // px; width of the small greyscale copy we compare
+    const PIXEL_DELTA = 25;         // 0-255; a pixel counts as different above this
+
+    const $ = id => document.getElementById(id);
+    const video = $("video"), photo = $("photo"), overlay = $("overlay");
+    const labelsEl = $("labels"), resultsEl = $("results"), statusEl = $("status"), snapshot = $("snapshot"), crop = $("crop");
+    const SCREEN = new URLSearchParams(location.search).has("screen");   // laptop second screen, fed by /latest
+    const DISPLAY_ONLY = new URLSearchParams(location.search).has("display");   // rtsp mode: no phone camera, frames from /frame.jpg
+    const FRAME_POLL_MS = 500;      // rtsp mode: how often the page fetches the desk camera's newest frame
+    const modeSelect = $("mode"), policySelect = $("policy"), flashEl = $("flash"), torchBox = $("torch"), torchLabel = $("torchLabel");
+    const buzzBox = $("buzz"), screenFlashBox = $("screenFlash");
+    let torchUntil = 0;       // after a torch pulse, ignore the camera until this time (the flash blows out the frame)
+    const saidEl = $("said"), rawEl = $("raw"), readout = $("readout");
+    const checkBtn = $("check"), autoBtn = $("auto"), voiceBtn = $("voice"), voiceState = $("voiceState");
+    const startBtn = $("start"), endBtn = $("end");
+    const cameraBtn = $("camera"), fileInput = $("file"), camSelect = $("camSource"), camLabel = $("camLabel");
+    const modeBadge = $("modeBadge"), modeNote = $("modeNote");
+    const settleInput = $("settle"), changeInput = $("change"), intervalSelect = $("interval"), langSelect = $("lang");
+    const voiceNote = $("voiceNote");
+    const actionsEl = $("actions"), togetherBtn = $("together"), practiceBtn = $("practiceBtn");
+    const walkEl = $("walk"), stepsEl = $("steps"), nextBtn = $("next");
+    const practiceBox = $("practiceBox"), practiceEl = $("practice");
+    const askForm = $("askForm"), questionInput = $("question"), askBtn = $("askBtn"), micBtn = $("mic");
+    const chatEl = $("chat"), sessionEl = $("session");
+    const grab = document.createElement("canvas");   // offscreen, for capturing frames
+    const thumb = document.createElement("canvas");  // offscreen, for spotting changes
+    const synth = window.speechSynthesis;
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    // --- camera and checking
+    let source = video;       // what is on screen right now: the video or the photo
+    let busy = false;         // a check is in flight
+    let lastCheckAt = 0;      // when the last check started (ms)
+    let lastLines = [];       // the lines from the latest successful check
+    let checkedThumb = null;  // how the page looked at the last successful check
+    let prevThumb = null;     // how the page looked one sample ago
+    let sawMotion = false;    // the page has moved since the last check
+    let calmSeconds = 0;      // samples in a row below "Settle %"
+    let changedSince = 0;     // when the page first differed from the checked frame (0 = it does not)
+    let autoTimer = null;     // interval id while auto-check is on
+    let wakeLock = null;      // keeps the phone screen on while auto-check is on
+
+    // --- what the tutor has already said about the current problem
+    let voiceOn = true;
+    let problemKey = "";      // the first line; a different one means a new problem
+    let attemptKey = "";      // the wrong attempt we last gave a hint about
+    let errorIndex = -1;      // which line the hints are about
+    let hintLevel = 0;        // hints given for that line: 1 gentle, 2 specific, 3 offer to do it together
+    let latencies = [];       // per check: {server, client} in ms; client = request until the hint is spoken (or shown)
+    let pendingHint = null;   // timer for a hint waiting out the "not what I wrote" window
+    let lastHintAt = 0;       // when the last hint was spoken (ms)
+    let captionIsFixed = false;   // the caption currently shows "That fixed it"
+    let lastFinalKey = "";    // final-answer mode: the last final line we spoke about
+    let fullLines = [];       // every line of the last check (final-answer mode shows only the last one)
+    let lastWork = [];        // the last check that saw the whole solution (2+ lines), for recap and practice
+    let lastHintText = "";    // what the last hint said, to repeat it when nothing has changed
+    let generation = 0;       // bumped by Clear: results of requests started before it are thrown away
+    let askedForSolution = false;  // the student asked outright to be shown how
+    let helpOffered = false;  // the "still thinking?" offer has been made for the current mistake
+    const rejected = new Set();  // "index:text" of lines the student said were misread
+    const corrections = new Map();  // "index:misread text" -> what the student actually wrote
+    let lastRejudge = null;   // {texts, lines} from the last /rejudge, reused while the page is unchanged
+
+    // --- together, practice, questions, session
+    let walkthrough = null;   // {problem, steps, answer} from /solve
+    let recapIntro = "";      // "here is what you did" said before step 1 of a review
+    let shownSteps = 0;       // how many of its steps are on screen
+    let autoWasOn = false;    // auto-check state to restore when the walkthrough closes
+    let practiceList = [];    // similar questions from /practice
+    const chatLog = [];       // {role: "student" | "tutor", text}
+    const mistakes = {};      // mistake type -> how many this session
+    const counted = new Set();  // errors already counted, so re-checks do not double count
+    let checks = 0;
+
+    function setStatus(text) { statusEl.textContent = text; }
+    function settlePct() { return Number(settleInput.value) || 4; }
+    function changePct() { return Number(changeInput.value) || 8; }
+    function norm(text) { return text.replace(/\s+/g, "").toLowerCase(); }
+
+    async function postJson(path, body) {
+      const res = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || res.statusText);
+      return data;
+    }
+
+    function sourceSize() {
+      return source === video
+        ? [video.videoWidth, video.videoHeight]
+        : [photo.naturalWidth, photo.naturalHeight];
+    }
+
+    function showSource(el) {
+      source = el;
+      video.hidden = el !== video;
+      photo.hidden = el !== photo;
+      cameraBtn.hidden = el === video;
+      clearOverlay();
+      resultsEl.replaceChildren();
+    }
+
+    async function startCamera() {
+      try {
+        video.srcObject = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+        });
+        setStatus("Point the camera at the page, then press Check.");
+        video.onloadedmetadata = () => { torchLabel.hidden = !torchAvailable(); };
+      } catch (err) {
+        setStatus("Camera unavailable (" + err.message + "). Use a photo instead.");
+      }
+    }
+
+    // ---------- which camera: the phone's, or a desk camera served by the server ----------
+    // Desk mode: the server holds the camera and serves its newest (cropped) frame at
+    // /frame.jpg; the page shows it in the photo element and runs the same settle ->
+    // check -> hint loop on it. Nothing downstream knows which camera a frame came from.
+    let streamTimer = null, streamUrl = null, pulling = false;
+
+    function stopStream() {
+      clearInterval(streamTimer);
+      streamTimer = null;
+      if (streamUrl) { URL.revokeObjectURL(streamUrl); streamUrl = null; }
+    }
+
+    function stopCamera() {
+      if (video.srcObject) { video.srcObject.getTracks().forEach(t => t.stop()); video.srcObject = null; }
+    }
+
+    async function startStream() {
+      setStatus("Waiting for the desk camera...");
+      let gotFrame = false;
+      async function pull() {
+        if (pulling || camSelect.value !== "desk") return;
+        pulling = true;
+        try {
+          const res = await fetch("/frame.jpg?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) {
+            if (!gotFrame) setStatus(res.status === 503 ? "Waiting for the desk camera... (not connected; switch Camera to Phone to carry on)" : "Desk camera: " + res.status);
+            return;
+          }
+          const blob = await res.blob();
+          if (camSelect.value !== "desk") return;   // switched away while the frame was in flight
+          const url = URL.createObjectURL(blob);
+          await new Promise(done => { photo.onload = done; photo.onerror = done; photo.src = url; });
+          if (streamUrl) URL.revokeObjectURL(streamUrl);
+          streamUrl = url;
+          if (!gotFrame) { gotFrame = true; setStatus("Desk camera connected. Press Start session."); }
+        } catch (err) {
+          if (!gotFrame) setStatus("Waiting for the desk camera... (" + err.message + ")");
+        } finally {
+          pulling = false;
+        }
+      }
+      await pull();
+      streamTimer = setInterval(pull, FRAME_POLL_MS);
+    }
+
+    // One engine, two deployments. Home: a phone over the notebook, voice on by default.
+    // Classroom: a desk camera; cues stay private to the student, so voice defaults to
+    // off (the Voice button still turns it on). Only labels and defaults change here.
+    function showDeployment(kind) {
+      const classroom = kind === "desk";
+      modeBadge.textContent = classroom ? "Classroom" : "Home";
+      modeBadge.classList.toggle("classroom", classroom);
+      modeNote.hidden = !classroom;
+      if (voiceOn === classroom) toggleVoice();   // default: Home on, Classroom off
+    }
+
+    // Switch cameras. Treated like a new page under the camera: boxes, results and the
+    // change-detection memory are cleared, so the first settled frame is checked afresh.
+    async function useSource(kind) {
+      showDeployment(kind);
+      stopStream();
+      stopCamera();
+      showSource(kind === "desk" ? photo : video);
+      prevThumb = null;
+      checkedThumb = null;
+      cameraBtn.hidden = true;
+      fileInput.closest("label").hidden = kind === "desk";
+      torchLabel.hidden = true;
+      if (kind === "desk") await startStream(); else await startCamera();
+    }
+
+    // Ask the server what is available: the Camera selector appears only when a desk
+    // camera is configured. The choice is remembered on this phone; ?display=1 forces desk.
+    async function chooseSource() {
+      let info = { source: "browser", rtsp: { configured: false } };
+      try {
+        info = await (await fetch("/source", { cache: "no-store" })).json();
+      } catch (err) {
+        console.warn("/source unavailable; using the phone camera:", err);
+      }
+      const desk = Boolean(info.rtsp && info.rtsp.configured);
+      camLabel.hidden = !desk;
+      let kind = "phone";
+      if (desk) {
+        let saved = null;
+        try { saved = localStorage.getItem("memhir-camera"); } catch (err) { /* storage unavailable */ }
+        kind = DISPLAY_ONLY ? "desk" : (saved || (info.source === "rtsp" ? "desk" : "phone"));
+      }
+      camSelect.value = kind;
+      await useSource(kind);
+    }
+
+    camSelect.addEventListener("change", () => {
+      try { localStorage.setItem("memhir-camera", camSelect.value); } catch (err) { /* ignore */ }
+      useSource(camSelect.value);
+    });
+
+    // Current frame -> base64 JPEG (no "data:" prefix), or null if nothing to grab.
+    function captureFrame() {
+      const [w, h] = sourceSize();
+      if (!w || !h) return null;
+      const scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+      grab.width = Math.round(w * scale);
+      grab.height = Math.round(h * scale);
+      grab.getContext("2d").drawImage(source, 0, 0, grab.width, grab.height);
+      return grab.toDataURL("image/jpeg", 0.85).split(",")[1];
+    }
+
+    // ---------- overlay and results list ----------
+
+    function clearOverlay() {
+      overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
+      labelsEl.replaceChildren();
+    }
+
+    function clearSnapshot() { snapshot.hidden = true; crop.hidden = true; }
+
+    // Thin numbered outlines on the picture. The overlay matches the picture's
+    // on-screen size (times the screen's pixel ratio, so thin lines stay sharp).
+    function drawBoxes(lines) {
+      const w = source.clientWidth;
+      const h = source.clientHeight;
+      const ratio = window.devicePixelRatio || 1;
+      overlay.width = w * ratio;    // resizing also clears the canvas
+      overlay.height = h * ratio;
+      labelsEl.replaceChildren();
+      const ctx = overlay.getContext("2d");
+      ctx.scale(ratio, ratio);
+      ctx.lineWidth = 1.5;
+      ctx.font = "bold 10px system-ui, sans-serif";
+      ctx.textBaseline = "top";
+      ctx.textAlign = "center";
+      for (const line of lines) drawLine(ctx, line, w, h);
+    }
+
+    // bbox is [ymin, xmin, ymax, xmax] on a 0-1000 scale. Correct lines get
+    // nothing on the picture: quiet while you're right. The list has the ticks.
+    function drawLine(ctx, line, w, h) {
+      if (line.verdict === "correct" || line.verdict === "consistent" || line.superseded || line.crossed_out) return;
+      const [ymin, xmin, ymax, xmax] = line.bbox;
+      const x = xmin / 1000 * w;
+      const y = ymin / 1000 * h;
+      const color = colorFor(line);
+      ctx.strokeStyle = color;
+      ctx.setLineDash(unverified(line) ? [5, 4] : []);
+      ctx.strokeRect(x, y, (xmax - xmin) / 1000 * w, (ymax - ymin) / 1000 * h);
+      ctx.setLineDash([]);
+      drawNumber(ctx, line.index + 1, x, y, color);
+      if (line.verdict === "error") addErrorLabel(line.reason, y);
+    }
+
+    // Small number chip centred on the box's top-left corner.
+    function drawNumber(ctx, number, x, y, color) {
+      const left = Math.max(0, x - TAG / 2);
+      const top = Math.max(0, y - TAG / 2);
+      ctx.fillStyle = color;
+      ctx.fillRect(left, top, TAG, TAG);
+      ctx.fillStyle = "#fff";
+      ctx.fillText(number, left + TAG / 2, top + 2, TAG - 2);
+    }
+
+    // Red label in the right margin of the picture, level with an error line.
+    function addErrorLabel(text, y) {
+      const label = document.createElement("div");
+      label.className = "errorLabel";
+      label.textContent = text;
+      label.style.top = y + "px";
+      labelsEl.append(label);
+    }
+
+    // "verified" = the math engine checked the step and agrees with the model;
+    // "less sure" = the engine could not check it, so this is the model alone.
+    function confidenceTag(line) {
+      if (line.confidence === "high" && line.sympy !== "unchecked") return " (verified)";
+      if (line.confidence === "low" && line.verdict !== "unclear") return " (unverified)";
+      return "";
+    }
+
+    // Grey, not green, for a "correct" the math engine could not check.
+    function unverified(line) {
+      return line.confidence === "low" && (line.verdict === "correct" || line.verdict === "consistent");
+    }
+
+    function colorFor(line) {
+      if (line.superseded || line.crossed_out) return "#9ca3af";   // replaced or withdrawn by the student
+      return unverified(line) ? "#9ca3af" : (COLORS[line.verdict] || COLORS.unclear);
+    }
+
+    // The checked frame, with every confirmed error circled. The live overlay
+    // drifts when the phone moves; this picture is the one the verdict came from.
+    function showSnapshot(image, lines) {
+      const errors = lines.filter(line => line.verdict === "error" && line.confidence !== "low" && !line.superseded && !line.crossed_out);
+      snapshot.hidden = !errors.length && !SCREEN;
+      crop.hidden = !errors.length;
+      if (snapshot.hidden || !image) return;
+      const img = new Image();
+      img.onload = () => {
+        const ratio = window.devicePixelRatio || 1;
+        const w = Math.min(img.width, 720);
+        const h = Math.round(img.height * w / img.width);
+        snapshot.width = w * ratio;
+        snapshot.height = h * ratio;
+        const ctx = snapshot.getContext("2d");
+        ctx.scale(ratio, ratio);
+        ctx.drawImage(img, 0, 0, w, h);
+        ctx.strokeStyle = COLORS.error;
+        ctx.lineWidth = 3;
+        for (const line of errors) circleLine(ctx, line.bbox, w, h);
+        if (errors.length) showCrop(img, errors[0].bbox);
+      };
+      img.src = "data:image/jpeg;base64," + image;
+    }
+
+    // The wrong line alone, blown up: easier to read on a phone than the whole page.
+    function showCrop(img, [ymin, xmin, ymax, xmax]) {
+      const padX = 0.06 * img.width, padY = 0.6 * (ymax - ymin) / 1000 * img.height + 10;
+      const sx = Math.max(0, xmin / 1000 * img.width - padX);
+      const sy = Math.max(0, ymin / 1000 * img.height - padY);
+      const sw = Math.min(img.width - sx, (xmax - xmin) / 1000 * img.width + 2 * padX);
+      const sh = Math.min(img.height - sy, (ymax - ymin) / 1000 * img.height + 2 * padY);
+      const ratio = window.devicePixelRatio || 1;
+      const w = 720, h = Math.round(sh * w / sw);
+      crop.width = w * ratio;
+      crop.height = h * ratio;
+      const ctx = crop.getContext("2d");
+      ctx.scale(ratio, ratio);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      ctx.strokeStyle = COLORS.error;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h / 2, w / 2 - 8, h / 2 - 6, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    function circleLine(ctx, [ymin, xmin, ymax, xmax], w, h) {
+      const cx = (xmin + xmax) / 2000 * w;
+      const cy = (ymin + ymax) / 2000 * h;
+      const rx = (xmax - xmin) / 2000 * w + 14;
+      const ry = (ymax - ymin) / 2000 * h + 10;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Beside the picture: every line with its number, verdict and reason.
+    // Each row shows what was read, so a misreading is visible, and a "not what
+    // I wrote" button that withdraws that line's verdict (and any pending hint).
+    function showResults(lines) {
+      resultsEl.replaceChildren();
+      for (const line of lines) {
+        const color = colorFor(line);
+        const num = document.createElement("span");
+        num.className = "num";
+        num.style.background = color;
+        num.textContent = line.index + 1;
+        const verdict = document.createElement("b");
+        verdict.style.color = color;
+        verdict.textContent = line.superseded ? "✓ fixed (was wrong)"
+          : line.crossed_out ? MARKS[line.verdict] + " " + line.verdict + " (crossed out)"
+          : MARKS[line.verdict] + " " + line.verdict + confidenceTag(line);
+        const read = document.createElement("span");
+        read.className = "read";
+        read.textContent = line.text;
+        if (line.read_by === "reader") read.title = "re-read by the fine-tuned reader; the model read: " + line.model_text;
+        const row = document.createElement("li");
+        if (line.verdict !== "unclear" && !SCREEN) row.append(rejectButton(line, lines));
+        row.append(num, " ", verdict, " ", read, document.createElement("br"), line.reason);
+        if (line.read_by === "reader") {
+          const tag = document.createElement("small");
+          tag.textContent = " (re-read: model saw \u201c" + line.model_text + "\u201d)";
+          row.append(tag);
+        }
+        resultsEl.append(row);
+      }
+    }
+
+    function rejectButton(line, lines) {
+      const button = document.createElement("button");
+      button.className = "reject";
+      button.textContent = "not what I wrote";
+      button.addEventListener("click", () => rejectLine(line, lines));
+      return button;
+    }
+
+    // The student says a line was misread. With the real text, the work is
+    // re-judged from that line on, which clears any cascade in one tap; without
+    // it, the line's verdict is withdrawn (now and whenever it is read the same way).
+    async function rejectLine(line, lines) {
+      cancelPendingHint();
+      const fixed = window.prompt(`What did you write on line ${line.index + 1}?`, line.text);
+      if (fixed && fixed.trim() && norm(fixed) !== norm(line.text)) {
+        corrections.set(rejectKey(line), fixed.trim());
+        line.text = fixed.trim();
+        await rejudge(lines);
+        return;
+      }
+      rejected.add(rejectKey(line));
+      applyRejections(lines);
+      drawBoxes(lines);
+      showResults(lines);
+      setStatus("Okay, I will not judge line " + (line.index + 1) + " as read. Rewrite it a little clearer if you can.");
+    }
+
+    // Judge the confirmed text of every line (no photo); keep the boxes.
+    async function rejudge(lines) {
+      setStatus("Re-judging with your text...");
+      try {
+        const data = await postJson("/rejudge", { lines: lines.map(line => line.text), hint_lang: langSelect.value });
+        for (const line of lines) {
+          const fresh = data.lines[line.index];
+          if (fresh) Object.assign(line, fresh, { bbox: line.bbox });
+        }
+        lastRejudge = { texts: lines.map(line => norm(line.text)), lines: lines.map(line => ({ ...line })) };
+        drawBoxes(lines);
+        showResults(lines);
+        setStatus("Re-judged with your text: " + data.summary);
+        speakAbout(lines);
+      } catch (err) {
+        setStatus("Could not re-judge: " + err.message);
+      }
+    }
+
+    // A later check reads the same misread again: use the student's text, and
+    // reuse the last re-judgement if the page has not changed, else ask again.
+    async function applyCorrections(lines) {
+      let touched = false;
+      for (const line of lines) {
+        const fixed = corrections.get(rejectKey(line));
+        if (fixed) { line.text = fixed; touched = true; }
+      }
+      if (!touched) return;
+      const texts = lines.map(line => norm(line.text));
+      if (lastRejudge && texts.join("|") === lastRejudge.texts.join("|")) {
+        for (const line of lines) Object.assign(line, lastRejudge.lines[line.index], { bbox: line.bbox });
+      } else {
+        await rejudge(lines);
+      }
+    }
+
+    function rejectKey(line) { return line.index + ":" + norm(line.text); }
+
+    function applyRejections(lines) {
+      for (const line of lines) {
+        if (!rejected.has(rejectKey(line))) continue;
+        line.verdict = "unclear";
+        line.reason = "You said this was misread.";
+        line.hint = line.hint2 = "";
+        line.mistake = "none";
+        line.confidence = "low";
+      }
+    }
+
+    // ---------- voice ----------
+
+    // Say one thing out loud and show it on screen (shown even if voice is off).
+    // `shown` is the caption (the student's language); `text` is what is spoken
+    // (always English: there is no Tigrinya voice yet).
+    // Languages the phone can speak itself; others show the local text and speak English.
+    const SPOKEN_LANGS = { en: "en-US", es: "es-ES" };
+    const HEARD_LANGS = { en: "en-US", es: "es-ES" };   // speech recognition; Tigrinya is not offered by the phone, English is used
+
+    // ---------- UI language ----------
+    // Labels and the few things the tutor says itself. Hints, answers and steps come
+    // from the model in the chosen language. Tigrinya: shown in Ge'ez, spoken in English.
+    const T = {
+      en: {
+        language: "Language", start: "Start session", end: "End session", stepMode: "Line by line", finalMode: "Final answer only",
+        check: "Check", checkFinal: "Check my answer", auto: "Auto-check: ", on: "on", off: "off", voice: "Voice: ",
+        mic: "Ask by voice", listening: "Listening...", hintsNow: "Hints: right away", hintsAsk: "Hints: only when I ask",
+        cues: "Cues:", buzz: "Buzz", screenFlash: "Screen flash", torch: "Torch", clear: "Clear",
+        quiet: "Quiet mode: speaks only when a step is wrong", silent: "Silent: nothing is spoken",
+        settle: "Settle %", change: "Change %", camera: "Camera", phone: "Phone", desk: "Desk", atMost: "Check at most every",
+        hint: "Hint", together: "Let's do it together (after a hint or two)", practice: "Similar questions", save: "Save / share",
+        togetherTitle: "Let's do it together", next: "Next step", done: "Done", tryNext: "Try these next",
+        askPlaceholder: "Ask about your work...", ask: "Ask", usePhoto: "Use a photo instead", backToCamera: "Back to camera",
+        tagline: "Your mentor, beside you as you work.", modeNote: "Classroom mode: cues are private; no voice.",
+        fixed: "That fixed it. Nice work.", finalRight: "Your final answer is right.",
+        finalWrong: "Your final answer does not match what I get. Have another look at your steps.",
+        stubborn: "This one is being stubborn. Want to do it together? Tap Let's do it together.",
+        finalReady: "Final answer only: work in peace, then tap Check my answer or say \"I'm done\".",
+        stepReady: "Line by line: it watches each step.",
+      },
+      es: {
+        language: "Idioma", start: "Iniciar sesión", end: "Terminar sesión", stepMode: "Línea por línea", finalMode: "Solo la respuesta final",
+        check: "Revisar", checkFinal: "Revisar mi respuesta", auto: "Revisión automática: ", on: "sí", off: "no", voice: "Voz: ",
+        mic: "Preguntar por voz", listening: "Escuchando...", hintsNow: "Pistas: enseguida", hintsAsk: "Pistas: solo si las pido",
+        cues: "Avisos:", buzz: "Vibración", screenFlash: "Destello", torch: "Linterna", clear: "Borrar",
+        quiet: "Modo silencioso: habla solo cuando un paso está mal", silent: "Silencio: no dice nada",
+        settle: "Reposo %", change: "Cambio %", camera: "Cámara", phone: "Teléfono", desk: "Mesa", atMost: "Revisar como mucho cada",
+        hint: "Pista", together: "Hagámoslo juntos (tras una o dos pistas)", practice: "Preguntas parecidas", save: "Guardar / compartir",
+        togetherTitle: "Hagámoslo juntos", next: "Siguiente paso", done: "Listo", tryNext: "Prueba con estas",
+        askPlaceholder: "Pregunta sobre tu trabajo...", ask: "Preguntar", usePhoto: "Usar una foto", backToCamera: "Volver a la cámara",
+        tagline: "Tu mentor, a tu lado mientras trabajas.", modeNote: "Modo aula: los avisos son privados; sin voz.",
+        fixed: "Eso lo arregló. Buen trabajo.", finalRight: "Tu respuesta final es correcta.",
+        finalWrong: "Tu respuesta final no coincide con la mía. Vuelve a mirar tus pasos.",
+        stubborn: "Este se resiste. ¿Lo hacemos juntos? Toca Hagámoslo juntos.",
+        finalReady: "Solo la respuesta final: trabaja tranquilo y luego toca Revisar mi respuesta o di \"ya terminé\".",
+        stepReady: "Línea por línea: revisa cada paso.",
+      },
+      ti: {
+        language: "ቋንቋ", start: "ክፍለ ግዜ ጀምር", end: "ክፍለ ግዜ ወድእ", stepMode: "መስመር ብመስመር", finalMode: "ናይ መወዳእታ መልሲ ጥራይ",
+        check: "መርምር", checkFinal: "መልሰይ መርምር", auto: "ባዕላዊ ምርመራ: ", on: "ንጡፍ", off: "ዕጹው", voice: "ድምጺ: ",
+        mic: "ብድምጺ ሕተት", listening: "ይሰምዕ ኣሎ...", hintsNow: "ፍንጭታት: ብኡንብኡ", hintsAsk: "ፍንጭታት: ምስ ሓተትኩ ጥራይ",
+        cues: "ምልክታት:", buzz: "ንቕጥቃጥ", screenFlash: "ብልጭታ ስክሪን", torch: "መብራህቲ", clear: "ኣጽሪ",
+        quiet: "ህዱእ ኣገባብ: ስጉምቲ ምስ ተጋገየ ጥራይ ይዛረብ", silent: "ስቕታ: ዝኾነ ኣይዛረብን",
+        settle: "ምርግጋእ %", change: "ለውጢ %", camera: "ካሜራ", phone: "ተሌፎን", desk: "ጠረጴዛ", atMost: "ዝበዝሐ ኣብ ነፍሲ ወከፍ",
+        hint: "ፍንጪ", together: "ብሓባር ንግበሮ (ድሕሪ ሓደ ክልተ ፍንጪ)", practice: "ተመሳሰልቲ ሕቶታት", save: "ኣቐምጥ / ኣካፍል",
+        togetherTitle: "ብሓባር ንግበሮ", next: "ዝቕጽል ስጉምቲ", done: "ተወዲኡ", tryNext: "ነዚኦም ፈትን",
+        askPlaceholder: "ብዛዕባ ስራሕካ ሕተት...", ask: "ሕተት", usePhoto: "ኣብ ክንድኡ ስእሊ ተጠቐም", backToCamera: "ናብ ካሜራ ተመለስ",
+        tagline: "መምህርካ፡ እናሰራሕካ ኣብ ጎንኻ።", modeNote: "ኣገባብ ክፍሊ: ምልክታት ውልቃዊ እዮም፤ ድምጺ የለን።",
+        fixed: "ተዓርዩ። ጽቡቕ ስራሕ።", finalRight: "ናይ መወዳእታ መልስኻ ቅኑዕ እዩ።",
+        finalWrong: "ናይ መወዳእታ መልስኻ ምስ ናተይ ኣይሰማማዕን። ስጉምትታትካ ደጊምካ ርአ።",
+        stubborn: "እዚ ኣጸጋሚ እዩ። ብሓባር ክንገብሮ ትደሊ? 'ብሓባር ንግበሮ' ጠውቕ።",
+        finalReady: "ናይ መወዳእታ መልሲ ጥራይ: ብህድኣት ስራሕ፣ ድሕሪኡ 'መልሰይ መርምር' ጠውቕ ወይ \"ወዲአ\" በል።",
+        stepReady: "መስመር ብመስመር: ነፍሲ ወከፍ ስጉምቲ ይርኢ።",
+      },
+    };
+    function t(key) { return (T[langSelect.value] || T.en)[key] ?? T.en[key]; }
+
+    const STATIC_T = { start: "start", end: "end", clear: "clear", hint: "hint", together: "together", practiceBtn: "practice", save: "save",
+                       next: "next", closeWalk: "done", askBtn: "ask", tagline: "tagline", modeNote: "modeNote", camera: "backToCamera" };
+    function applyLanguage() {
+      document.documentElement.lang = langSelect.value === "ti" ? "ti" : langSelect.value;
+      for (const [id, key] of Object.entries(STATIC_T)) $(id).textContent = t(key);
+      for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
+      [modeSelect.options[0].textContent, modeSelect.options[1].textContent] = [t("stepMode"), t("finalMode")];
+      [policySelect.options[0].textContent, policySelect.options[1].textContent] = [t("hintsNow"), t("hintsAsk")];
+      [camSelect.options[0].textContent, camSelect.options[1].textContent] = [t("phone"), t("desk")];
+      questionInput.placeholder = t("askPlaceholder");
+      checkBtn.textContent = modeSelect.value === "final" ? t("checkFinal") : t("check");
+      autoBtn.textContent = t("auto") + (autoTimer ? t("on") : t("off"));
+      voiceBtn.textContent = t("voice") + (voiceOn ? t("on") : t("off"));
+      voiceState.textContent = voiceOn ? t("quiet") : t("silent");
+      if (!micBtn.disabled) micBtn.textContent = t("mic");
+    }
+
+    function say(text, shown) {
+      if (!text) return;
+      const lang = langSelect.value;
+      captionIsFixed = false;
+      saidEl.textContent = shown || text;
+      saidEl.hidden = false;
+      voiceNote.hidden = !(shown && shown !== text && !SPOKEN_LANGS[lang]);
+      report({ said: shown || text });
+      if (!voiceOn || !synth) return;
+      if (synth.speaking || synth.pending) synth.cancel();
+      const speakLocal = shown && SPOKEN_LANGS[lang];
+      const utterance = new SpeechSynthesisUtterance(speakLocal ? shown : text);
+      utterance.lang = speakLocal ? SPOKEN_LANGS[lang] : "en-US";
+      synth.speak(utterance);
+    }
+
+    function toggleVoice() {
+      voiceOn = !voiceOn;
+      voiceBtn.textContent = t("voice") + (voiceOn ? t("on") : t("off"));
+      voiceBtn.classList.toggle("on", voiceOn);
+      voiceState.textContent = voiceOn ? t("quiet") : t("silent");
+      if (!voiceOn && synth) synth.cancel();
+    }
+
+    // A short chime. Playing a sound from a tap is what lets a phone browser
+    // speak later without a tap for every sentence.
+    function chime() {
+      try {
+        const audio = new (window.AudioContext || window.webkitAudioContext)();
+        const tone = audio.createOscillator();
+        const volume = audio.createGain();
+        tone.frequency.value = 880;
+        volume.gain.setValueAtTime(0.2, audio.currentTime);
+        volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.25);
+        tone.connect(volume).connect(audio.destination);
+        tone.start();
+        tone.stop(audio.currentTime + 0.25);
+      } catch (err) {
+        console.warn("No chime:", err);
+      }
+    }
+
+    function startProblem(key) {
+      problemKey = key;
+      attemptKey = "";
+      if (errorIndex >= 0 && !captionIsFixed) saidEl.hidden = true;   // a hint about the old problem
+      errorIndex = -1;
+      hintLevel = 0;
+      askedForSolution = false;
+      updateTogetherGate();
+    }
+
+    // "Let's do it together" opens only after the student has had a hint or
+    // two on the current error, or has asked for it outright.
+    // Also open once the whole page is right: then it is a recap, not a giveaway.
+    function updateTogetherGate() {
+      const judged = lastLines.filter(line => line.verdict !== "unclear" && !line.superseded && !line.crossed_out);   // withdrawn and replaced lines do not count
+      const solved = judged.length > 1 && judged.every(line => line.verdict === "correct");
+      const open = hintLevel >= 2 || askedForSolution || solved;
+      togetherBtn.disabled = !open;
+      togetherBtn.textContent = solved ? "Review it together" : open ? "Let's do it together" : "Let's do it together (after a hint or two)";
+    }
+
+    function asksForSolution(question) {
+      return /\b(together|show me|solution|solve it|work(ing)? it out|the answer|how do i do it)\b/i.test(question);
+    }
+
+    // Hints escalate each time the student tries again and it is still wrong:
+    // a gentle nudge, then a specific pointer, then an offer to do it together.
+    // The hint at the current level in the chosen language, or "" (then the
+    // English hint is shown as well as spoken).
+    function localHint(error) {
+      const lang = langSelect.value;
+      if (lang === "en") return "";
+      if (hintLevel === 1) return error["hint_" + lang] || "";
+      if (hintLevel === 2) return error["hint2_" + lang] || error["hint_" + lang] || "";
+      if (hintLevel === 3) return t("stubborn");
+      return "";
+    }
+
+    function nextHint(error) {
+      if (error.index !== errorIndex) { errorIndex = error.index; hintLevel = 0; }
+      hintLevel++;
+      updateTogetherGate();
+      if (hintLevel === 1) return error.hint;
+      if (hintLevel === 2) return error.hint2 || error.hint;
+      if (hintLevel === 3) return T.en.stubborn;
+      return "";
+    }
+
+    // Quiet mode: correct lines only get their tick on screen. Speech happens
+    // for a wrong line (the hint, then escalation), and never twice for the
+    // same piece of work. Returns true if something was said.
+    function speakAbout(lines) {
+      if (!lines.length || !walkEl.hidden) return false;
+      if (norm(lines[0].text) !== problemKey) startProblem(norm(lines[0].text));
+      // Only an error the math engine confirmed may be buzzed or spoken.
+      const error = lines.find(line => line.verdict === "error" && line.confidence === "high" && !line.superseded && !line.crossed_out);
+      if (!error) {
+        // A mistake we were talking about is no longer there: it was crossed out,
+        // rewritten in place, or the page moved on. Either way the old hint must not linger.
+        if (errorIndex >= 0) {
+          const was = lines.find(line => line.index === errorIndex);
+          const fixed = was && (was.crossed_out || was.superseded || was.verdict === "correct" || was.verdict === "consistent");
+          const nextOk = lines.some(line => line.index > errorIndex && (line.verdict === "correct" || line.verdict === "consistent"));
+          if (fixed && (nextOk || was.verdict === "correct" || was.verdict === "consistent")) {
+            saidEl.textContent = t("fixed");
+            saidEl.hidden = false;
+            captionIsFixed = true;
+            report({ said: saidEl.textContent });
+          } else {
+            saidEl.hidden = true;
+          }
+        }
+        attemptKey = "";
+        hintLevel = 0;
+        errorIndex = -1;
+        return false;
+      }
+      const attempt = error.index + ":" + norm(error.text);
+      if (attempt === attemptKey) return false;   // the same wrong line: never spoken about twice
+      if (error.index === errorIndex && Date.now() - lastHintAt < HINT_COOLDOWN_MS) return false;   // give them time to act
+      attemptKey = attempt;
+      const text = nextHint(error);
+      if (text) { lastHintText = text; nudgeThenSpeak(error, text, localHint(error)); lastHintAt = Date.now(); }
+      return Boolean(text);
+    }
+
+    // The student asks for a hint. It escalates only when the wrong line has
+    // changed since the last hint; tapping again without trying repeats it, so
+    // two taps never reach the answer. Works even where nothing is verified.
+    function requestHint() {
+      const lines = fullLines.length ? fullLines : lastLines;
+      const sure = lines.find(line => line.verdict === "error" && line.confidence === "high" && !line.superseded && !line.crossed_out);
+      const target = sure || lines.find(line => line.model_verdict === "error" && !line.superseded && !line.crossed_out);
+      if (!target) { say("I do not see a mistake to hint about on this page."); return; }
+      const attempt = target.index + ":" + norm(target.text);
+      if (attempt === attemptKey && lastHintText) {
+        say("Same hint as before, since that line has not changed: " + lastHintText);
+        return;
+      }
+      attemptKey = attempt;
+      const text = nextHint(target);
+      if (!text) { say("I have given you my hints for this one. Let's do it together, if you like."); return; }
+      lastHintText = text;
+      const local = localHint(target);
+      const prefix = (sure ? "" : "I may be misreading, but: ") + `Line ${target.index + 1}: `;
+      say(prefix + text, local ? prefix + local : "");
+      lastHintAt = Date.now();
+    }
+
+    // First a short buzz (the tap on the shoulder), and a few seconds to read
+    // what was recognised and tap "not what I wrote"; then the hint is spoken.
+    function nudgeThenSpeak(error, text, shown) {
+      errorCue();
+      if (policySelect.value === "ask") {
+        setStatus(`Line ${error.index + 1} read as "${error.text}". Tap Hint when you want help.`);
+        return;
+      }
+      setStatus(`Line ${error.index + 1} read as "${error.text}". Speaking in ${HINT_DELAY_MS / 1000}s unless you tap "not what I wrote".`);
+      cancelPendingHint();
+      pendingHint = setTimeout(() => {
+        pendingHint = null;
+        if (busy) return;   // a newer check is already running; let its result decide
+        say(text, shown);
+      }, HINT_DELAY_MS);
+    }
+
+    // The moment-of-error signal, felt and seen as well as heard: a double
+    // buzz (Android), a red edge flash (every phone), a torch blink (where the
+    // camera exposes one). Each layer is used only where the phone supports it.
+    // Each channel is the student's choice (set before starting, remembered).
+    // The good news cue: a green edge flash and a short double tap.
+    function successCue() {
+      if (buzzBox.checked && navigator.vibrate) navigator.vibrate([60, 60, 60]);
+      if (screenFlashBox.checked) {
+        flashEl.classList.add("good", "on");
+        setTimeout(() => flashEl.classList.remove("on", "good"), 450);
+      }
+    }
+
+    function errorCue() {
+      if (buzzBox.checked && navigator.vibrate) navigator.vibrate([200, 100, 200]);   // needs the phone's haptics turned on
+      if (screenFlashBox.checked) {
+        flashEl.classList.add("on");
+        setTimeout(() => flashEl.classList.remove("on"), 300);
+      }
+      if (torchBox.checked && !torchLabel.hidden) torchPulse();
+    }
+
+    // Remember the cue choices and the language on this phone.
+    const REMEMBERED = { buzz: buzzBox, screenFlash: screenFlashBox, torch: torchBox };
+    function loadPreferences() {
+      try {
+        for (const [key, box] of Object.entries(REMEMBERED)) {
+          const saved = localStorage.getItem("memhir-" + key);
+          if (saved !== null) box.checked = saved === "1";
+          box.addEventListener("change", () => { try { localStorage.setItem("memhir-" + key, box.checked ? "1" : "0"); } catch (err) { /* ignore */ } });
+        }
+      } catch (err) { /* storage unavailable: defaults stay */ }
+    }
+
+    function cameraTrack() {
+      return video.srcObject ? video.srcObject.getVideoTracks()[0] : null;
+    }
+
+    function torchAvailable() {
+      const track = cameraTrack();
+      const supported = navigator.mediaDevices && navigator.mediaDevices.getSupportedConstraints().torch;
+      return Boolean(supported && track && track.getCapabilities && track.getCapabilities().torch);
+    }
+
+    async function torchPulse() {
+      const track = cameraTrack();
+      if (!track) return;
+      try {
+        torchUntil = Date.now() + 1500;   // skip the frames the flash lights up
+        await track.applyConstraints({ advanced: [{ torch: true }] });
+        await new Promise(resolve => setTimeout(resolve, 200));
+        await track.applyConstraints({ advanced: [{ torch: false }] });
+      } catch (err) {
+        console.warn("Torch cue unavailable:", err);
+      }
+    }
+
+    function cancelPendingHint() {
+      if (pendingHint) clearTimeout(pendingHint);
+      pendingHint = null;
+    }
+
+    // Nothing new written for a while after a mistake: offer help once.
+    function offerHelpIfStuck() {
+      const stuck = lastLines.some(line => line.verdict === "error")
+        && Date.now() - lastCheckAt >= STUCK_MS && !helpOffered && !busy && walkEl.hidden;
+      if (!stuck) return;
+      helpOffered = true;
+      say("Still thinking about that one? Ask me a question, or tap Let's do it together.");
+    }
+
+    // ---------- final-answer-only mode ----------
+
+    // Whole-page grading judged every line against the right answer; in this
+    // mode the student only wants to know about the last one.
+    function keepFinalLineOnly(lines) {
+      lines.splice(0, Math.max(0, lines.length - 1));
+      if (lines.length) {
+        lines[0].index = 0;
+        lines[0].confidence = "high";   // spoken on its own terms: no second opinion in this mode
+        lines[0].sympy = "unchecked";
+      }
+    }
+
+    function speakAboutFinal(lines) {
+      const last = lines[0];
+      if (!last) return false;
+      const key = norm(last.text) + ":" + last.verdict;
+      if (key === lastFinalKey) return false;   // same final line, same verdict: say nothing new
+      lastFinalKey = key;
+      if (last.verdict === "error") { nudgeThenSpeak(last, T.en.finalWrong, t("finalWrong")); return true; }
+      if (last.verdict === "correct") { successCue(); say(T.en.finalRight, t("finalRight")); return true; }
+      return false;
+    }
+
+    // Final-answer mode is exam-style: nothing automatic, the student taps Check when done.
+    function switchMode() {
+      const finalOnly = modeSelect.value === "final";
+      if (finalOnly && autoTimer) toggleAuto();
+      autoBtn.hidden = finalOnly;
+      checkBtn.textContent = finalOnly ? t("checkFinal") : t("check");
+      lastFinalKey = "";
+      setStatus(finalOnly ? t("finalReady") : t("stepReady"));
+    }
+
+    // ---------- session start / end, latency ----------
+
+    async function startSession() {
+      chime();
+      startBtn.hidden = true;
+      endBtn.hidden = false;
+      checks = 0;
+      latencies = [];
+      for (const kind of Object.keys(mistakes)) delete mistakes[kind];
+      counted.clear();
+      sessionEl.textContent = "";
+      setStatus("Warming up...");
+      try {
+        const info = await (await fetch("/warmup")).json();
+        setStatus(`Ready (${info.model} answered in ${info.ms} ms). Watching the page.`);
+      } catch (err) {
+        setStatus("Backend not ready yet: " + err.message);
+      }
+      if (!autoTimer && modeSelect.value !== "final") toggleAuto();
+    }
+
+    // The one time the tutor speaks without being asked or seeing a mistake.
+    function endSession() {
+      cancelPendingHint();
+      if (synth) synth.cancel();   // whatever was still being read out, including a walkthrough step
+      if (!walkEl.hidden) closeTogether();
+      if (autoTimer) toggleAuto();
+      startBtn.hidden = false;
+      endBtn.hidden = true;
+      const summary = sessionSummary() + " " + latencySummary();
+      sessionEl.textContent = summary;
+      console.log(summary, latencies);
+      say(sessionSummary());
+      setStatus("Session ended.");
+    }
+
+    function percentile(values, share) {
+      if (!values.length) return 0;
+      const sorted = [...values].sort((a, b) => a - b);
+      return sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))];
+    }
+
+    function latencySummary() {
+      if (!latencies.length) return "";
+      const stat = key => {
+        const values = latencies.map(l => l[key]);
+        return `median ${(percentile(values, 0.5) / 1000).toFixed(1)}s, 90th ${(percentile(values, 0.9) / 1000).toFixed(1)}s`;
+      };
+      return `Latency over ${latencies.length} checks: server ${stat("server")}; request to spoken hint ${stat("client")}.`;
+    }
+
+    function pauseOrResumeAuto(event) {
+      const typing = event.target && event.target.matches && event.target.matches("input, textarea");
+      if (event.code !== "Space" || typing) return;
+      event.preventDefault();
+      toggleAuto();
+      setStatus(autoTimer ? "Auto-check resumed." : "Auto-check paused (space to resume).");
+    }
+
+    // ---------- session summary ----------
+
+    function recordMistakes(lines) {
+      checks++;
+      for (const line of lines) {
+        const key = problemKey + ":" + line.index;  // one mistake per line, however many attempts
+        if (line.verdict !== "error" || counted.has(key)) continue;
+        counted.add(key);
+        mistakes[line.mistake] = (mistakes[line.mistake] || 0) + 1;
+      }
+      sessionEl.textContent = sessionSummary();
+      report({ session: sessionEl.textContent });
+    }
+
+    function sessionSummary() {
+      const kinds = Object.entries(mistakes).map(([kind, n]) => `${kind} x${n}`).join(", ");
+      return `This session: ${checks} check${checks === 1 ? "" : "s"}. Mistakes: ${kinds || "none so far"}.` + recurringMistake();
+    }
+
+    // One sentence naming the mistake that keeps coming back, if any does.
+    function recurringMistake() {
+      const [kind, n] = Object.entries(mistakes).sort((a, b) => b[1] - a[1])[0] || [];
+      return n >= 2 ? ` The one to watch: ${kind} mistakes, ${n} times so far.` : "";
+    }
+
+    // ---------- let's do it together ----------
+
+    // The whole solution as last seen, even if the camera has since zoomed in on one line.
+    function wholeWork() { return lastWork.length ? lastWork : lastLines; }
+
+    async function startTogether() {
+      const work = wholeWork();
+      if (!work.length) return;
+      togetherBtn.disabled = true;
+      setStatus("Working it out...");
+      try {
+        walkthrough = await postJson("/solve", {
+          problem: work[0].text,
+          work: work.map(line => line.text),
+        });
+        stepsEl.replaceChildren();
+        shownSteps = 0;
+        recapIntro = recapOfWork(work);
+        if (recapIntro) {
+          const note = document.createElement("li");
+          note.className = "why";
+          note.textContent = recapIntro;
+          stepsEl.append(note);
+        }
+        walkEl.hidden = false;
+        autoWasOn = Boolean(autoTimer);
+        if (autoTimer) toggleAuto();   // no checks while we work it through together
+        setStatus("Let's do it together: tap Next step when you are ready.");
+        showNextStep();
+      } catch (err) {
+        setStatus("Could not work it out: " + err.message);
+      } finally {
+        togetherBtn.disabled = false;
+      }
+    }
+
+    // One or two sentences on the student's own work: what went right, where
+    // it slipped (including lines since crossed out or replaced), and if it
+    // was fixed. Built from the last check, no model call.
+    function recapOfWork(work) {
+      const judged = work.filter(line => line.verdict !== "unclear" || line.crossed_out);
+      if (judged.length < 2) return "";
+      const slips = judged.filter(line => line.verdict === "error");
+      const good = judged.filter(line => line.verdict === "correct" || line.verdict === "consistent");
+      const names = lines => lines.map(line => line.index + 1).join(", ");
+      if (!slips.length) return `Here is what you did: every step was right, lines ${names(good)}. Let's see the whole thing again together.`;
+      const parts = [`Here is what you did. Lines ${names(good) || "none"} were good.`];
+      for (const slip of slips) {
+        const fixed = slip.superseded || slip.crossed_out;
+        const why = slip.reason.replace(/^crossed out:\s*/i, "").replace(/\.$/, "");
+        parts.push(`Line ${slip.index + 1} slipped: ${why}${fixed ? ", and you fixed it afterwards" : ""}.`);
+      }
+      return parts.join(" ");
+    }
+
+    // Reveal one more step: write it on screen and say why.
+    function showNextStep() {
+      const step = walkthrough && walkthrough.steps[shownSteps];
+      if (!step) return;
+      const write = document.createElement("div");
+      write.className = "write";
+      write.textContent = step.write;
+      const why = document.createElement("div");
+      why.className = "why";
+      why.textContent = step.say;
+      const row = document.createElement("li");
+      row.append(write, why);
+      stepsEl.append(row);
+      shownSteps++;
+      const isLast = shownSteps === walkthrough.steps.length;
+      nextBtn.hidden = isLast;
+      const intro = shownSteps === 1 ? (recapIntro ? recapIntro + " Now from the beginning. " : "Okay, let's do it together. ") : "";
+      const outro = isLast ? " That's the whole thing. Want to save it, or try some similar questions?" : "";
+      say(intro + step.say + outro);
+      report({ steps: walkthrough.steps.slice(0, shownSteps) });
+      row.scrollIntoView({ block: "nearest" });
+    }
+
+    function closeTogether() {
+      walkEl.hidden = true;
+      if (synth) synth.cancel();
+      if (autoWasOn && !autoTimer) toggleAuto();   // resume watching the page
+    }
+
+    // ---------- similar questions ----------
+
+    async function showPractice() {
+      const work = wholeWork();
+      if (!work.length) return;
+      practiceBtn.disabled = true;
+      setStatus("Finding similar questions...");
+      try {
+        const error = work.find(line => line.verdict === "error");
+        const data = await postJson("/practice", {
+          problem: work[0].text,
+          work: work.map(line => line.text),
+          mistake: error ? error.mistake : "",
+        });
+        practiceList = data.problems;
+        practiceEl.replaceChildren(...practiceList.map(problem => {
+          const row = document.createElement("li");
+          row.className = "write";
+          row.textContent = problem;
+          return row;
+        }));
+        practiceBox.hidden = false;
+        setStatus("Three similar questions are below.");
+        say("Here are three similar ones. Try the first on a fresh line.");
+        practiceBox.scrollIntoView({ block: "nearest" });
+      } catch (err) {
+        setStatus("Could not get similar questions: " + err.message);
+      } finally {
+        practiceBtn.disabled = false;
+      }
+    }
+
+    // ---------- save / share ----------
+
+    function sessionText() {
+      const out = ["Memhir session - " + new Date().toLocaleString(), ""];
+      if (lastLines.length) {
+        out.push("Problem: " + lastLines[0].text, "", "Your work:");
+        for (const line of lastLines) out.push(`${line.index + 1}. [${line.verdict}] ${line.text} - ${line.reason}`);
+      }
+      if (walkthrough) {
+        out.push("", "Worked through together:");
+        walkthrough.steps.forEach((step, i) => out.push(`${i + 1}. ${step.write}   (${step.say})`));
+        out.push("Answer: " + walkthrough.answer);
+      }
+      if (practiceList.length) {
+        out.push("", "Similar questions to try:");
+        practiceList.forEach((problem, i) => out.push(`${i + 1}. ${problem}`));
+      }
+      if (chatLog.length) {
+        out.push("", "Questions you asked:");
+        for (const turn of chatLog) out.push((turn.role === "student" ? "You: " : "Tutor: ") + turn.text);
+      }
+      out.push("", sessionSummary(), latencySummary());
+      return out.join("\n");
+    }
+
+    // On a phone this opens the share sheet (Drive, Keep, email...); elsewhere it downloads a file.
+    async function saveSession() {
+      const file = new File([sessionText()], "memhir-session.txt", { type: "text/plain" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: "Memhir session" });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;  // the student closed the share sheet
+        }
+      }
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      link.download = file.name;
+      link.click();
+      setStatus("Saved as " + file.name + ".");
+    }
+
+    // ---------- ask a question (typed or spoken) ----------
+
+    function addChat(role, text) {
+      chatLog.push({ role, text });
+      const row = document.createElement("p");
+      row.className = role;
+      row.textContent = (role === "student" ? "You: " : "Tutor: ") + text;
+      chatEl.append(row);
+    }
+
+    async function ask(event) {
+      if (event) event.preventDefault();
+      const question = questionInput.value.trim();
+      if (!question) return;
+      questionInput.value = "";
+      const history = chatLog.slice(-6);
+      addChat("student", question);
+      if (asksForSolution(question)) { askedForSolution = true; updateTogetherGate(); }
+      askBtn.disabled = true;
+      const mine = generation;
+      try {
+        const data = await postJson("/ask", {
+          question, history, lines: lastLines, image: captureFrame() || "", lang: langSelect.value,
+        });
+        if (mine !== generation) return;
+        addChat("tutor", data.answer_local || data.answer);
+        say(data.answer, data.answer_local || undefined);
+      } catch (err) {
+        addChat("tutor", "Sorry, I could not answer that: " + err.message);
+      } finally {
+        askBtn.disabled = false;
+      }
+    }
+
+    // "I'm done" / "check my answer" (or the Spanish equivalents) said to the mic.
+    const DONE_PHRASES = /\b(i'?m done|i am done|check my (answer|work)|i'?m finished|finished|ya termin[eé]|he terminado|listo|revisa mi respuesta|ya est[aá])\b/i;
+    function saysDone(text) {
+      const plain = text.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // "terminé" -> "termine": \b needs plain letters
+      return DONE_PHRASES.test(plain) && plain.split(/\s+/).length <= 5;
+    }
+
+    // Listen for one spoken question, then ask it.
+    function listen() {
+      if (synth) synth.cancel();  // do not let the tutor's own voice be heard as the question
+      const recognition = new Recognition();
+      recognition.lang = HEARD_LANGS[langSelect.value] || "en-US";
+      recognition.onresult = event => {
+        const heard = event.results[0][0].transcript;
+        if (saysDone(heard)) { setStatus(t("checkFinal") + "..."); check(); return; }   // "I'm done" -> check, no question asked
+        questionInput.value = heard;
+        ask();
+      };
+      recognition.onerror = event => setStatus("Could not hear you (" + event.error + "). Type your question instead.");
+      recognition.onend = () => { micBtn.textContent = t("mic"); micBtn.disabled = false; };
+      micBtn.textContent = t("listening");
+      micBtn.disabled = true;
+      recognition.start();
+    }
+
+    // ---------- change detection ----------
+
+    // Small greyscale copy of the current frame (one byte per pixel), or null.
+    function grabThumb() {
+      const [w, h] = sourceSize();
+      if (!w || !h) return null;
+      thumb.width = THUMB_W;
+      thumb.height = Math.round(THUMB_W * h / w);
+      const ctx = thumb.getContext("2d", { willReadFrequently: true });
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(source, 0, 0, thumb.width, thumb.height);
+      const rgba = ctx.getImageData(0, 0, thumb.width, thumb.height).data;
+      const grey = new Uint8Array(rgba.length / 4);
+      for (let i = 0; i < grey.length; i++) {
+        grey[i] = (rgba[i * 4] + rgba[i * 4 + 1] + rgba[i * 4 + 2]) / 3;
+      }
+      return grey;
+    }
+
+    // % (0-100) of pixels that differ noticeably between two thumbnails.
+    function diff(a, b) {
+      if (!a || !b || a.length !== b.length) return 100;
+      let changed = 0;
+      for (let i = 0; i < a.length; i++) {
+        if (Math.abs(a[i] - b[i]) > PIXEL_DELTA) changed++;
+      }
+      return changed / a.length * 100;
+    }
+
+    // Settled = moved at some point, then calm for SETTLE_SECONDS samples in a row.
+    function trackSettling(moving) {
+      if (moving >= settlePct()) {
+        sawMotion = true;
+        calmSeconds = 0;
+      } else {
+        calmSeconds++;
+      }
+    }
+
+    // Boxes belong to the frame that was checked. Once the view differs too
+    // much they point at the wrong place: remove them until the next result.
+    function trackStaleness(changed) {
+      if (changed <= changePct()) { changedSince = 0; return; }
+      if (changedSince) return;
+      changedSince = Date.now();
+      clearOverlay();
+      if (!busy) setStatus("watching");
+    }
+
+    // Runs every SAMPLE_MS while auto-check is on.
+    function autoTick() {
+      if (Date.now() < torchUntil) return;   // the torch just fired: that frame is not the page
+      const now = grabThumb();
+      if (!now) return;
+      const moving = diff(now, prevThumb);
+      const changed = diff(now, checkedThumb);
+      prevThumb = now;
+      readout.textContent = `moving ${moving.toFixed(1)}% - changed ${changed.toFixed(1)}%`;
+      trackSettling(moving);
+      trackStaleness(changed);
+      offerHelpIfStuck();
+      if (busy || Date.now() - lastCheckAt < Number(intervalSelect.value)) return;
+      const settled = sawMotion && calmSeconds >= SETTLE_SECONDS;
+      const waitedTooLong = changedSince && Date.now() - changedSince >= MAX_WAIT_MS;
+      if (settled || waitedTooLong) check();
+    }
+
+    // Stop the phone screen from sleeping while it is watching the page.
+    async function keepAwake(on) {
+      try {
+        if (on && navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen");
+        if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+      } catch (err) {
+        console.warn("Wake lock unavailable:", err);
+      }
+    }
+
+    function toggleAuto() {
+      const on = !autoTimer;
+      if (on) {
+        autoTimer = setInterval(autoTick, SAMPLE_MS);
+      } else {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      prevThumb = null;   // the first sample counts as motion, so a calm page is checked right away
+      calmSeconds = 0;
+      changedSince = 0;
+      autoBtn.textContent = t("auto") + (on ? t("on") : t("off"));
+      autoBtn.classList.toggle("on", on);
+      readout.textContent = "";
+      keepAwake(on);
+    }
+
+    // ---------- the check itself (manual button and auto-check both use it) ----------
+
+    async function check() {
+      if (busy || Date.now() < torchUntil) return;
+      const image = captureFrame();
+      if (!image) { setStatus("Nothing to check yet: the camera is not ready."); return; }
+      const sentThumb = grabThumb();
+      busy = true;
+      lastCheckAt = Date.now();
+      sawMotion = false;
+      calmSeconds = 0;
+      changedSince = 0;
+      checkBtn.disabled = true;
+      setStatus("Checking...");
+      const started = performance.now();
+      const mine = generation;
+      try {
+        const finalOnly = modeSelect.value === "final";
+        const data = await postJson("/check", { image, mode: finalOnly ? "global" : "step", hint_lang: langSelect.value });
+        if (mine !== generation) return;   // Clear was tapped while this check was running: say nothing
+        rawEl.textContent = JSON.stringify(data, null, 2);
+        checkedThumb = sentThumb;
+        changedSince = 0;   // judge staleness afresh against the frame just checked
+        fullLines = data.lines.map(line => ({ ...line }));
+        if (fullLines.length > 1) lastWork = fullLines;
+        if (finalOnly) keepFinalLineOnly(data.lines);
+        applyRejections(data.lines);
+        await applyCorrections(data.lines);
+        lastLines = data.lines;
+        helpOffered = false;
+        updateTogetherGate();
+        drawBoxes(data.lines);
+        showResults(data.lines);
+        showSnapshot(image, data.lines);
+        const unverifiable = data.lines.length > 1 && data.lines.every(line => line.sympy === "unchecked" || line.sympy === undefined);
+        setStatus((data.cached ? "The model is unavailable right now; this is the saved result for this photo. " : "")
+          + (unverifiable && !finalOnly ? "The math engine could not check this page, so these are the model's readings only. " : "") + data.summary);
+        actionsEl.hidden = !data.lines.length;
+        const spoke = finalOnly ? speakAboutFinal(data.lines) : speakAbout(data.lines);
+        latencies.push({ server: data.server_ms || 0, client: Math.round(performance.now() - started) + (spoke ? HINT_DELAY_MS : 0) });
+        recordMistakes(data.lines);
+      } catch (err) {
+        clearOverlay();
+        clearSnapshot();
+        sawMotion = true;   // so a failed check is retried once the page is calm
+        setStatus("Check failed: " + err.message);
+      } finally {
+        busy = false;
+        checkBtn.disabled = false;
+      }
+    }
+
+    function usePhoto() {
+      const file = fileInput.files[0];
+      if (!file) return;
+      photo.onload = () => { showSource(photo); check(); };
+      photo.src = URL.createObjectURL(file);
+      fileInput.value = "";  // so the same file can be picked again
+    }
+
+    checkBtn.addEventListener("click", check);
+    modeSelect.addEventListener("change", switchMode);
+    $("clear").addEventListener("click", clearAll);
+    $("hint").addEventListener("click", requestHint);
+    loadPreferences();
+    try { langSelect.value = localStorage.getItem("memhir-lang") || "en"; } catch (err) { /* storage unavailable */ }
+    langSelect.addEventListener("change", () => { try { localStorage.setItem("memhir-lang", langSelect.value); } catch (err) { /* ignore */ } applyLanguage(); });
+    applyLanguage();
+    $("rawBox").hidden = !new URLSearchParams(location.search).has("debug");
+    startBtn.addEventListener("click", startSession);
+    endBtn.addEventListener("click", endSession);
+    autoBtn.addEventListener("click", toggleAuto);
+    voiceBtn.addEventListener("click", toggleVoice);
+    document.addEventListener("keydown", pauseOrResumeAuto);   // space: pause / resume auto-check (laptop)
+    fileInput.addEventListener("change", usePhoto);
+    cameraBtn.addEventListener("click", () => showSource(video));
+    togetherBtn.addEventListener("click", startTogether);
+    nextBtn.addEventListener("click", showNextStep);
+    $("closeWalk").addEventListener("click", closeTogether);
+    practiceBtn.addEventListener("click", showPractice);
+    $("save").addEventListener("click", saveSession);
+    askForm.addEventListener("submit", ask);
+    micBtn.addEventListener("click", listen);
+    micBtn.hidden = !Recognition;   // typing still works where speech input is unavailable
+    // ---------- clear: a fresh start ----------
+
+    // Wipe everything on screen and everything remembered about the problem
+    // and the session. Settings (mode, voice, auto-check, tuning) stay.
+    function clearView() {
+      cancelPendingHint();
+      if (synth) synth.cancel();
+      clearOverlay();
+      clearSnapshot();
+      for (const el of [resultsEl, chatEl, stepsEl, practiceEl]) el.replaceChildren();
+      walkEl.hidden = practiceBox.hidden = saidEl.hidden = actionsEl.hidden = true;
+      lastLines = [];
+      fullLines = [];
+      lastWork = [];
+      lastHintText = "";
+      walkthrough = null;
+      practiceList = [];
+      chatLog.length = 0;
+      rejected.clear();
+      corrections.clear();
+      lastRejudge = null;
+      checkedThumb = null;
+      lastFinalKey = "";
+      startProblem("");
+      checks = 0;
+      latencies = [];
+      for (const kind of Object.keys(mistakes)) delete mistakes[kind];
+      counted.clear();
+      sessionEl.textContent = "";
+      rawEl.textContent = "Nothing checked yet.";
+    }
+
+    async function clearAll() {
+      generation++;   // anything still in flight belongs to the old session
+      clearView();
+      setStatus("Cleared. Ready for a new problem.");
+      fetch("/clear", { method: "POST" }).catch(() => {});
+    }
+
+    // ---------- laptop second screen ----------
+
+    // The phone tells the server what it said or showed (fire and forget).
+    function report(partial) {
+      if (SCREEN) return;
+      fetch("/state", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(partial) }).catch(() => {});
+    }
+
+    let shownAt = 0;
+    async function pollLatest() {
+      try {
+        const data = await (await fetch("/latest", { cache: "no-store" })).json();
+        if (data.at === shownAt) return;
+        shownAt = data.at;
+        if (!data.result) { clearView(); setStatus("Waiting for the first check from the phone..."); return; }
+        if (data.result) {
+          if (data.result.mode === "global") keepFinalLineOnly(data.result.lines);
+          lastLines = data.result.lines;
+          showResults(lastLines);
+          showSnapshot(data.image, lastLines);
+          setStatus(data.result.summary);
+        }
+        const state = data.state || {};
+        if (state.said) { saidEl.textContent = state.said; saidEl.hidden = false; }
+        if (state.steps) showSteps(state.steps);
+        if (state.session) sessionEl.textContent = state.session;
+      } catch (err) {
+        setStatus("Waiting for the phone... (" + err.message + ")");
+      }
+    }
+
+    function showSteps(steps) {
+      stepsEl.replaceChildren(...steps.map(step => {
+        const write = document.createElement("div"); write.className = "write"; write.textContent = step.write;
+        const why = document.createElement("div"); why.className = "why"; why.textContent = step.say;
+        const row = document.createElement("li"); row.append(write, why); return row;
+      }));
+      walkEl.hidden = !steps.length;
+    }
+
+    if (SCREEN) {
+      document.body.classList.add("screen");
+      fetch("/source", { cache: "no-store" }).then(r => r.json())
+        .then(info => { const c = info.source === "rtsp"; modeBadge.textContent = c ? "Classroom" : "Home"; modeBadge.classList.toggle("classroom", c); })
+        .catch(() => {});
+      setStatus("Waiting for the first check from the phone...");
+      pollLatest();
+      setInterval(pollLatest, 2000);
+    } else {
+      chooseSource();
+    }
+  </script>
+</body>
+</html>

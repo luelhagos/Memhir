@@ -1,0 +1,1005 @@
+{"image": "data/crops/New_test_images_2_4.jpg", "truth": "x = 8", "guess": "x = 8", "source": "ours", "in": 1116, "out": 4}
+{"image": "data/crops/test_images_test_img_2.jpg", "truth": "∫ x^2 dx = x^3/3 + C", "guess": "\\int x^2dx = \\frac{x^3}{3} + C", "source": "ours", "in": 1078, "out": 18}
+{"image": "data/crops/test_images_test2_f_2.jpg", "truth": "3x = 25", "guess": "3x = 25", "source": "ours", "in": 1078, "out": 6}
+{"image": "data/crops/New_test_images_4_4.jpg", "truth": "x = 3", "guess": "x = 3", "source": "ours", "in": 1128, "out": 4}
+{"image": "data/crops/New_test_images_4_1.jpg", "truth": "x^2 + 6x + 9 = 0", "guess": "$x^2 + 6x + 9 = 0$", "source": "ours", "in": 1078, "out": 15}
+{"image": "data/hme_images/95491.jpg", "truth": "(80) / (100) = ((18)) / (20) = (8) / ((10)) = ((4)) / (5)", "guess": "\\frac{80}{100} = \\frac{(18)}{20} = \\frac{8}{(10)} = \\frac{(4)}{5}", "source": "hme100k", "in": 1129, "out": 37}
+{"image": "data/hme_images/63572.jpg", "truth": "= - 2/9", "guess": "=-\\frac{2}{9}", "source": "hme100k", "in": 1116, "out": 7}
+{"image": "data/hme_images/53021.jpg", "truth": "(37 - 2) / m * s0", "guess": "(37-2)\\div m\\dots\\dots0", "source": "hme100k", "in": 1064, "out": 13}
+{"image": "data/hme_images/67133.jpg", "truth": "= 1/6 * 5", "guess": "= \\frac{1}{6} \\times 5", "source": "hme100k", "in": 1128, "out": 12}
+{"image": "data/hme_images/92543.jpg", "truth": "m / n = 2", "guess": "\\frac{m}{n} = 2", "source": "hme100k", "in": 1104, "out": 10}
+{"image": "data/hme_images/94424.jpg", "truth": "y = k / x", "guess": "y=k/p", "source": "hme100k", "in": 1109, "out": 5}
+{"image": "data/hme_images/58574.jpg", "truth": "y = 2", "guess": "y=2", "source": "hme100k", "in": 1109, "out": 3}
+{"image": "data/hme_images/57095.jpg", "truth": "(76 、 114) = 38", "guess": "(76, 114) = 38", "source": "hme100k", "in": 1112, "out": 13}
+{"image": "data/hme_images/81789.jpg", "truth": "8 . 63m^2 = 863dm^2", "guess": "8.63 m² = 863 dm²", "source": "hme100k", "in": 1064, "out": 13}
+{"image": "data/hme_images/84996.jpg", "truth": "P = 1/4", "guess": "p = 1/4", "source": "hme100k", "in": 1099, "out": 6}
+{"image": "data/hme_images/60912.jpg", "truth": "53 / b = 9 * s3", "guess": "$53\\div b=q\\dots3$", "source": "hme100k", "in": 1089, "out": 12}
+{"image": "data/hme_images/90655.jpg", "truth": "(100) / (4) = 25", "guess": "100/4=25", "source": "hme100k", "in": 1099, "out": 8}
+{"image": "data/hme_images/94208.jpg", "truth": "21/4 = 9/4 = ((27)) / (12)", "guess": "$2\\frac{1}{4} = \\frac{9}{4} = \\frac{27}{12}$", "source": "hme100k", "in": 1128, "out": 27}
+{"image": "data/hme_images/46432.jpg", "truth": "(16m - 8n) + 9m + 8n = 50", "guess": "(16m - 8n) + 9m + 8n = 50", "source": "hme100k", "in": 1135, "out": 21}
+{"image": "data/hme_images/75652.jpg", "truth": "2x * 2000 + 1600x + 1000(100 - 3x) < = q17000", "guess": "$2x \\cdot 2000 + 1500x + 1000(50 - 2x) \\le 17000$", "source": "hme100k", "in": 1094, "out": 40}
+{"image": "data/hme_images/58561.jpg", "truth": "x + 35 = 4x", "guess": "x + 35 = 4x", "source": "hme100k", "in": 1089, "out": 9}
+{"image": "data/hme_images/54409.jpg", "truth": "= 64/16", "guess": "= 64 ÷ 16", "source": "hme100k", "in": 1122, "out": 8}
+{"image": "data/hme_images/14974.jpg", "truth": "9y^2 + 11y + 3 =", "guess": "9y^2+11y+3=", "source": "hme100k", "in": 1104, "out": 11}
+{"image": "data/hme_images/47341.jpg", "truth": "= 15 + 1", "guess": "=15+1", "source": "hme100k", "in": 1116, "out": 5}
+{"image": "data/hme_images/66417.jpg", "truth": "= 3b - 3a - a - b - c + a + 2c - 2b", "guess": "=3b-3a-a-b-(a+2c-2b", "source": "hme100k", "in": 1054, "out": 18}
+{"image": "data/hme_images/17494.jpg", "truth": "3/4 = (9) / (12)", "guess": "\\frac{3}{4} = \\frac{9}{12}", "source": "hme100k", "in": 1116, "out": 16}
+{"image": "data/hme_images/25263.jpg", "truth": "CD = AB = 4", "guess": "CD=AB=4", "source": "hme100k", "in": 1124, "out": 5}
+{"image": "data/hme_images/23812.jpg", "truth": "(2k + 1)^2 - 2(4k - 3) = 31", "guess": "$(2k+1)^2-2(4k-3)=31$", "source": "hme100k", "in": 1124, "out": 18}
+{"image": "data/hme_images/26052.jpg", "truth": "(- 4 - y)sqrt(2)", "guess": "(-4-y)\\sqrt{2}", "source": "hme100k", "in": 1086, "out": 9}
+{"image": "data/hme_images/65375.jpg", "truth": "= (a + b) + (a - b) - (a + c)", "guess": "=(a+b)+(a-b)-(a+c)", "source": "hme100k", "in": 1088, "out": 13}
+{"image": "data/hme_images/42315.jpg", "truth": "57 + 618 < 302 + 379 < 264 + 426 < 145 + 555", "guess": "$57 + 618 < 302 + 379 < 264 + 426 < 145 + 555$", "source": "hme100k", "in": 1088, "out": 39}
+{"image": "data/hme_images/70054.jpg", "truth": "2x - 2 , (x > = qslant", "guess": "2x-2, (x >=", "source": "hme100k", "in": 1086, "out": 8}
+{"image": "data/hme_images/51120.jpg", "truth": "y = 16", "guess": "y = 16", "source": "hme100k", "in": 1116, "out": 5}
+{"image": "data/hme_images/72422.jpg", "truth": "= 36 + 1 = 37", "guess": "36+1=37", "source": "hme100k", "in": 1074, "out": 7}
+{"image": "data/hme_images/66200.jpg", "truth": "= (0) / (64)", "guess": "= 0/6t", "source": "hme100k", "in": 1109, "out": 6}
+{"image": "data/hme_images/23054.jpg", "truth": "(BF) / (AF) = (EB) / (AD)arrowBC", "guess": "\\frac{BF}{AF}=\\frac{EB}{AD\\to BC}", "source": "hme100k", "in": 1104, "out": 16}
+{"image": "data/hme_images/98048.jpg", "truth": "4 - x = 0", "guess": "4-x=0", "source": "hme100k", "in": 1107, "out": 5}
+{"image": "data/hme_images/49468.jpg", "truth": "30 + 1 = 31", "guess": "30 + 1 = 31", "source": "hme100k", "in": 1084, "out": 9}
+{"image": "data/hme_images/38145.jpg", "truth": "12/15 = 0 . 8(cm)", "guess": "12 ÷ 15 = 0.8 (cm)", "source": "hme100k", "in": 1068, "out": 14}
+{"image": "data/hme_images/53332.jpg", "truth": "(1) / (20) + 3 = (1) / (23)", "guess": "\\frac{1}{10} + 3 = \\frac{1}{23}", "source": "hme100k", "in": 1102, "out": 20}
+{"image": "data/hme_images/76173.jpg", "truth": "(17) + (50) = (67", "guess": "(17) + (50) = (67", "source": "hme100k", "in": 1064, "out": 13}
+{"image": "data/hme_images/56115.jpg", "truth": "35 / m * s0", "guess": "35 ÷ m . . . . . 0", "source": "hme100k", "in": 1088, "out": 11}
+{"image": "data/hme_images/4598.jpg", "truth": "AN = 7/2 * 2 = 7", "guess": "$AN = \\frac{7}{2} \\cdot 2 = 7$", "source": "hme100k", "in": 1074, "out": 18}
+{"image": "data/hme_images/98594.jpg", "truth": "14 * 5/7 - (70) / (7) = 10", "guess": "$14 \\times \\frac{5}{7} - \\frac{32}{7} - 10$", "source": "hme100k", "in": 1096, "out": 26}
+{"image": "data/hme_images/5048.jpg", "truth": "y = 4 / x", "guess": "y = 4/x", "source": "hme100k", "in": 1097, "out": 6}
+{"image": "data/hme_images/82108.jpg", "truth": "x _ 1 = 2 , x _ 2 = 6", "guess": "x_1=2, x_2=b", "source": "hme100k", "in": 1088, "out": 11}
+{"image": "data/hme_images/99086.jpg", "truth": "OB = OA = OC = 1", "guess": "OB=OA=OC=1", "source": "hme100k", "in": 1112, "out": 7}
+{"image": "data/hme_images/56642.jpg", "truth": "A + b = 5a + 5b = 5(a + b) = 50", "guess": "A+b=5a+5b=5(a+b)=50", "source": "hme100k", "in": 1102, "out": 18}
+{"image": "data/hme_images/21776.jpg", "truth": "(x) / (b - x) = 1/2", "guess": "\\frac{x}{b-x} = \\frac{1}{2}", "source": "hme100k", "in": 1128, "out": 17}
+{"image": "data/hme_images/62423.jpg", "truth": "(121) / (30) : (1) / (10) = 121 : 3", "guess": "\\frac{121}{30} : \\frac{1}{10} = 121 : 3", "source": "hme100k", "in": 1126, "out": 27}
+{"image": "data/hme_images/29185.jpg", "truth": "y = (3k + 3) / (6) = (k + 1) / (2)", "guess": "y = \\frac{3k + 3}{6} = \\frac{k + 1}{2}", "source": "hme100k", "in": 1086, "out": 24}
+{"image": "data/hme_images/63928.jpg", "truth": "= (b - a)50^2", "guess": "= (b-a)50^2", "source": "hme100k", "in": 1095, "out": 10}
+{"image": "data/hme_images/62496.jpg", "truth": "132 : 84 = 11 : 7", "guess": "132:84=11:7", "source": "hme100k", "in": 1112, "out": 11}
+{"image": "data/hme_images/3407.jpg", "truth": "b^2 + 4sqrt(2)b = 2x^2 + 6sqrt(3)x + 4", "guess": "b^2 + 4\\sqrt{2}b = 2x^2 + 6\\sqrt{3}x + 4", "source": "hme100k", "in": 1116, "out": 30}
+{"image": "data/hme_images/20716.jpg", "truth": "24/332/440/548/656/764/872/9", "guess": "24 ÷ 3 32 ÷ 4 40 ÷ 5 48 ÷ 6 56 ÷ 7 64 ÷ 8 72 ÷ 9", "source": "hme100k", "in": 1040, "out": 41}
+{"image": "data/hme_images/68837.jpg", "truth": "= - 81 + 12", "guess": "=-81+12", "source": "hme100k", "in": 1122, "out": 6}
+{"image": "data/hme_images/66601.jpg", "truth": "= - 18", "guess": "=-18", "source": "hme100k", "in": 1102, "out": 3}
+{"image": "data/hme_images/69808.jpg", "truth": "= a + a^2 + (1) / (2006) + (1) / (2006)a - a - a^2 - (1) / (2006)a", "guess": "= a + a^2 + \\frac{1}{2006} + \\frac{1}{2006}a - a - a^2 - \\frac{1}{2006}a", "source": "hme100k", "in": 1090, "out": 47}
+{"image": "data/hme_images/70327.jpg", "truth": "= 5/7", "guess": "=5/7", "source": "hme100k", "in": 1109, "out": 4}
+{"image": "data/hme_images/65303.jpg", "truth": "a / 3 * s2", "guess": "$a \\div 3 \\cdot \\dots \\cdot 2$", "source": "hme100k", "in": 1129, "out": 15}
+{"image": "data/hme_images/69795.jpg", "truth": "= - (14) / (25)", "guess": "= -\\frac{14}{25}", "source": "hme100k", "in": 1124, "out": 10}
+{"image": "data/hme_images/83669.jpg", "truth": "x = - 4/6", "guess": "x = -\\frac{4}{6}", "source": "hme100k", "in": 1097, "out": 9}
+{"image": "data/hme_images/3800.jpg", "truth": "BC / / CD", "guess": "BC // AR", "source": "hme100k", "in": 1116, "out": 3}
+{"image": "data/hme_images/74671.jpg", "truth": "a = (95) / (861)", "guess": "a=\\frac{95}{861}", "source": "hme100k", "in": 1102, "out": 11}
+{"image": "data/hme_images/57688.jpg", "truth": "50 = 1 * 50", "guess": "50 = k50", "source": "hme100k", "in": 1105, "out": 6}
+{"image": "data/hme_images/64489.jpg", "truth": "13 = 2x", "guess": "13=27", "source": "hme100k", "in": 1112, "out": 5}
+{"image": "data/hme_images/16484.jpg", "truth": "3 * 6x + 4y", "guess": "3x 6x + 4y =", "source": "hme100k", "in": 1095, "out": 10}
+{"image": "data/hme_images/15588.jpg", "truth": "W = - x _ 2", "guess": "w=-x^3", "source": "hme100k", "in": 1096, "out": 5}
+{"image": "data/hme_images/57059.jpg", "truth": "(1)4 + 3 * (10 - 1) = 31", "guess": "(1) 4 + 3 x (10 - 1) = 31", "source": "hme100k", "in": 1134, "out": 20}
+{"image": "data/hme_images/11759.jpg", "truth": "y = (17) / (11)", "guess": "y = \\frac{12}{11}", "source": "hme100k", "in": 1104, "out": 11}
+{"image": "data/hme_images/30280.jpg", "truth": "(15 + 9) / (2) = 12(km / h)", "guess": "\\frac{15+9}{2}=12\\ (km/h)", "source": "hme100k", "in": 1104, "out": 18}
+{"image": "data/hme_images/66346.jpg", "truth": "= - 13 + 3/4", "guess": "$=-13+4^{\\frac{3}{2}}$", "source": "hme100k", "in": 1128, "out": 13}
+{"image": "data/hme_images/68359.jpg", "truth": "b + c - a < 0", "guess": "b + c - a < 0", "source": "hme100k", "in": 1084, "out": 8}
+{"image": "data/hme_images/78153.jpg", "truth": "9a^2p^2 - b^29^2 = (3aP + 69)(3ap - bp)", "guess": "$9a^2p^2 - b^2q^2 = (3ap + bq)(3ap - bp)$", "source": "hme100k", "in": 1044, "out": 28}
+{"image": "data/hme_images/51961.jpg", "truth": "= - 69", "guess": "= -69", "source": "hme100k", "in": 1095, "out": 4}
+{"image": "data/hme_images/16069.jpg", "truth": "320 * [ (128 + 147) / 25 ] = 3520", "guess": "$320\\times[(428+147)\\div25]=3520$", "source": "hme100k", "in": 1113, "out": 24}
+{"image": "data/hme_images/26401.jpg", "truth": "y = - 5/3x + (17) / (3)", "guess": "y = -\\frac{5}{3}x + \\frac{11}{3}", "source": "hme100k", "in": 1107, "out": 19}
+{"image": "data/hme_images/67406.jpg", "truth": "= - 18", "guess": "=-18", "source": "hme100k", "in": 1104, "out": 3}
+{"image": "data/hme_images/31935.jpg", "truth": "a = 2 , b = 3 , c = 2", "guess": "a=2, b=3, c=2", "source": "hme100k", "in": 1092, "out": 11}
+{"image": "data/hme_images/7196.jpg", "truth": "k _ PC = - 1 / k", "guess": "KPC = -F", "source": "hme100k", "in": 1095, "out": 5}
+{"image": "data/hme_images/77766.jpg", "truth": "(100x - 100) / (25) - (100x) / (125) = 6/5", "guess": "\\frac{100x-100}{25} - \\frac{100x}{125} = \\frac{6}{5}", "source": "hme100k", "in": 1096, "out": 36}
+{"image": "data/hme_images/7627.jpg", "truth": "* (6) / (x - y) - (4) / (x + y) =", "guess": "\\frac{6}{x-y} - \\frac{4}{x+y} = 1", "source": "hme100k", "in": 1129, "out": 22}
+{"image": "data/hme_images/13590.jpg", "truth": "v = s / t = (2730m) / (6s) = 456m / s", "guess": "$V = \\frac{S}{t} = \\frac{2736\\text{m}}{6\\text{s}} = 456\\text{m/s}$", "source": "hme100k", "in": 1116, "out": 41}
+{"image": "data/hme_images/4720.jpg", "truth": "8 + 5 = 13", "guess": "8 + 5 = 13", "source": "hme100k", "in": 1104, "out": 8}
+{"image": "data/hme_images/71114.jpg", "truth": "x = - 2", "guess": "x = -2", "source": "hme100k", "in": 1126, "out": 4}
+{"image": "data/hme_images/68432.jpg", "truth": "365/7 = 52 * s1", "guess": "365 ÷ 7 = 52 ... 1", "source": "hme100k", "in": 1124, "out": 13}
+{"image": "data/hme_images/80114.jpg", "truth": "x _ 2 = - 1/2", "guess": "a_{1}=-\\frac{1}{2}", "source": "hme100k", "in": 1131, "out": 10}
+{"image": "data/hme_images/54761.jpg", "truth": "9", "guess": "9", "source": "hme100k", "in": 1097, "out": 1}
+{"image": "data/hme_images/63064.jpg", "truth": "00 * 6 = 1800", "guess": "300x6=1800", "source": "hme100k", "in": 1116, "out": 10}
+{"image": "data/hme_images/13240.jpg", "truth": "(AC) / (OD) = (CO) / (DB) _ *", "guess": "\\frac{AC}{OD} = \\frac{CD}{DB}", "source": "hme100k", "in": 1102, "out": 15}
+{"image": "data/hme_images/57337.jpg", "truth": "53 - 3 = 50", "guess": "53-3=50", "source": "hme100k", "in": 1086, "out": 7}
+{"image": "data/hme_images/10631.jpg", "truth": "x = 1 . 09 + 7 . 8", "guess": "$\\dot{x}=1.09+7.8$", "source": "hme100k", "in": 1074, "out": 14}
+{"image": "data/hme_images/53577.jpg", "truth": "37 / y * s2", "guess": "37 = y - 2", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/18625.jpg", "truth": "2 - 4/9 = 16/9", "guess": "$2-\\frac{4}{9}=1\\frac{6}{9}$", "source": "hme100k", "in": 1104, "out": 17}
+{"image": "data/hme_images/42053.jpg", "truth": "x - a / 3 = 2kpi + (pi) / (6)", "guess": "x - \\frac{\\pi}{3} = 2k\\pi + \\frac{\\pi}{6}", "source": "hme100k", "in": 1088, "out": 23}
+{"image": "data/hme_images/89542.jpg", "truth": "2/5x = (3) / (20)", "guess": "\\frac{3}{8}x = \\frac{3}{10}", "source": "hme100k", "in": 1095, "out": 17}
+{"image": "data/hme_images/67196.jpg", "truth": "= (- (306) / (11)) * 1/9 - 12 - 16 + 18 + 22", "guess": "=\\left(-\\frac{306}{11}\\right)\\times 4-12-16+18+22", "source": "hme100k", "in": 1130, "out": 29}
+{"image": "data/hme_images/401.jpg", "truth": "x = - (b + 1) / (4)", "guess": "x = -\\frac{b\\pm1}{4}", "source": "hme100k", "in": 1099, "out": 12}
+{"image": "data/hme_images/60548.jpg", "truth": "a _ 2 = 4", "guess": "$a_2=4$", "source": "hme100k", "in": 1105, "out": 7}
+{"image": "data/hme_images/97656.jpg", "truth": "(2x - 3) / (4) + 1 = (x + 2) / (5) + 3/4", "guess": "\\frac{2x-3}{4}+1=\\frac{x+2}{5}+\\frac{3}{4}", "source": "hme100k", "in": 1122, "out": 26}
+{"image": "data/hme_images/90282.jpg", "truth": "2 < e < 3", "guess": "2 < e < 3", "source": "hme100k", "in": 1078, "out": 6}
+{"image": "data/hme_images/60103.jpg", "truth": "20155555", "guess": "201555555", "source": "hme100k", "in": 1096, "out": 9}
+{"image": "data/hme_images/24421.jpg", "truth": "m - 2 = 4 - 4m + m^2", "guess": "m^2 + 4m - 4 = -m - 2", "source": "hme100k", "in": 1068, "out": 16}
+{"image": "data/hme_images/15000.jpg", "truth": "2a _ 1 = a _ 1^2 + a", "guess": "2a_1=a_1^2+a_2", "source": "hme100k", "in": 1128, "out": 14}
+{"image": "data/hme_images/69782.jpg", "truth": "x = 23", "guess": "x=23", "source": "hme100k", "in": 1104, "out": 4}
+{"image": "data/hme_images/79957.jpg", "truth": "- 1 - 2x = - 1 - 3/2 = - 21/2 = - 5/2", "guess": "-(1-2x) = 4 - \\frac{3}{5} = -2\\frac{1}{2} = -\\frac{5}{2}", "source": "hme100k", "in": 1116, "out": 35}
+{"image": "data/hme_images/81618.jpg", "truth": "(1 . 2) / (7 . 5) * = (x) / (25)", "guess": "\\frac{1.2}{7.5} = \\frac{x}{25}", "source": "hme100k", "in": 1082, "out": 20}
+{"image": "data/hme_images/57788.jpg", "truth": "81x - 5x = 1016 - 83", "guess": "81x - 37x = 1016 - 83", "source": "hme100k", "in": 1104, "out": 18}
+{"image": "data/hme_images/49091.jpg", "truth": "x = 50", "guess": "x=50", "source": "hme100k", "in": 1104, "out": 4}
+{"image": "data/hme_images/53459.jpg", "truth": "88 - 78 = 10", "guess": "88-78=10", "source": "hme100k", "in": 1096, "out": 8}
+{"image": "data/hme_images/21367.jpg", "truth": "(x) / (x + 1) = y", "guess": "\\frac{x}{x+1}=y", "source": "hme100k", "in": 1104, "out": 10}
+{"image": "data/hme_images/70705.jpg", "truth": "73", "guess": "13", "source": "hme100k", "in": 1097, "out": 2}
+{"image": "data/hme_images/18869.jpg", "truth": "300b + 225a = 1500", "guess": "300lz + 225a = 1500", "source": "hme100k", "in": 1058, "out": 16}
+{"image": "data/hme_images/59561.jpg", "truth": "x = 80", "guess": "x=80", "source": "hme100k", "in": 1102, "out": 4}
+{"image": "data/hme_images/47317.jpg", "truth": "3n - 1 = 2", "guess": "3n+1=2", "source": "hme100k", "in": 1124, "out": 6}
+{"image": "data/hme_images/64168.jpg", "truth": "= (2017) / (2) * (1) / (2016)", "guess": "=\\frac{2017}{2}\\times\\frac{1}{2016}", "source": "hme100k", "in": 1104, "out": 21}
+{"image": "data/hme_images/32869.jpg", "truth": "= sqrt(a + 2) - 2sqrt(2 - a) + sqrt(- a^2)", "guess": "=\\sqrt{a+2}-2\\sqrt{2-a}+\\sqrt{a^{2}}", "source": "hme100k", "in": 1074, "out": 21}
+{"image": "data/hme_images/50975.jpg", "truth": "= 2072", "guess": "=2072", "source": "hme100k", "in": 1104, "out": 5}
+{"image": "data/hme_images/18018.jpg", "truth": "e^2 - 2e - 1 = 0", "guess": "e^2-2e+1=0", "source": "hme100k", "in": 1107, "out": 10}
+{"image": "data/hme_images/68375.jpg", "truth": "= (- 7) + 21", "guess": "=(-7)+2)", "source": "hme100k", "in": 1104, "out": 5}
+{"image": "data/hme_images/61435.jpg", "truth": "8 * 7 > 56 > 5 * 11", "guess": "8 x 7 > 567 5 x 11", "source": "hme100k", "in": 1129, "out": 15}
+{"image": "data/hme_images/61462.jpg", "truth": "55 + 32 = 87 .", "guess": "55+32=87.", "source": "hme100k", "in": 1126, "out": 9}
+{"image": "data/hme_images/26208.jpg", "truth": "a _ n = (a _ 2) / (a _ n) * (a _ n - 1) / (a _ n - 2) * s * (a _ 2) / (a _ 1) * a _ 1", "guess": "a_n = \\frac{a_2}{a_{n-1}} \\times \\frac{a_{n-1}}{a_{n-2}} \\times \\dots \\times \\frac{a_2}{a_1} \\times a_1", "source": "hme100k", "in": 1060, "out": 56}
+{"image": "data/hme_images/3847.jpg", "truth": "a = 1/4", "guess": "a = 1/4", "source": "hme100k", "in": 1116, "out": 6}
+{"image": "data/hme_images/29381.jpg", "truth": "e^2 + 2e + 1 = 2", "guess": "e^x > e + 1 =>", "source": "hme100k", "in": 1142, "out": 9}
+{"image": "data/hme_images/23597.jpg", "truth": "x _ 2 = - 2 - 2sqrt(3)", "guess": "x_2 = -2 - i\\sqrt{3}", "source": "hme100k", "in": 1074, "out": 13}
+{"image": "data/hme_images/65426.jpg", "truth": "N / 7 * s4", "guess": "~÷7...4", "source": "hme100k", "in": 1095, "out": 5}
+{"image": "data/hme_images/16376.jpg", "truth": "4500 * 2 = 9000(cm)", "guess": "4500 x 2 = 9000 (cm)", "source": "hme100k", "in": 1104, "out": 16}
+{"image": "data/hme_images/66230.jpg", "truth": "= - 2b - 3c + 1/2a - c + 3b + 3c - 3a", "guess": "= -2b - 3c + \\frac{1}{2}a - c + 3b + 3c - 3a", "source": "hme100k", "in": 1113, "out": 31}
+{"image": "data/hme_images/50023.jpg", "truth": "x = 14", "guess": "x = 14", "source": "hme100k", "in": 1124, "out": 5}
+{"image": "data/hme_images/29835.jpg", "truth": "(PA) / (AC) = (AD) / (AB)", "guess": "\\frac{PA}{AC}=\\frac{AD}{AB}", "source": "hme100k", "in": 1124, "out": 13}
+{"image": "data/hme_images/81333.jpg", "truth": "x + 3y = 0", "guess": "x+3y=2", "source": "hme100k", "in": 1116, "out": 6}
+{"image": "data/hme_images/11799.jpg", "truth": "x _ 1 = - 2/3x _ 2 = - 4", "guess": "x_1 = -\\frac{2}{3} x_2 = -1", "source": "hme100k", "in": 1137, "out": 17}
+{"image": "data/hme_images/59369.jpg", "truth": "70", "guess": "70", "source": "hme100k", "in": 1112, "out": 2}
+{"image": "data/hme_images/45904.jpg", "truth": "b^2c^2 = a^2(a^2 + b^2)", "guess": "$b^2 c^2 = a^2 (a^2 + b^2)$", "source": "hme100k", "in": 1089, "out": 20}
+{"image": "data/hme_images/66657.jpg", "truth": "6x = 120", "guess": "$6x = 120$", "source": "hme100k", "in": 1137, "out": 9}
+{"image": "data/hme_images/4187.jpg", "truth": "+ - sqrt(3x) + 2y - 3 = + - sqrt(4) = + - 2", "guess": "\\pm \\sqrt{3x+2y-3} = \\pm \\sqrt{4} = \\pm 2", "source": "hme100k", "in": 1058, "out": 26}
+{"image": "data/hme_images/71862.jpg", "truth": "245 - 2 = 243", "guess": "245 - 2 = 243", "source": "hme100k", "in": 1089, "out": 11}
+{"image": "data/hme_images/50346.jpg", "truth": "= (- 4/3) * (- 9) * (- 2)", "guess": "=(-4/3)*(-9)*(-2)", "source": "hme100k", "in": 1074, "out": 11}
+{"image": "data/hme_images/58796.jpg", "truth": "23 - 11 = 12", "guess": "31 = 12", "source": "hme100k", "in": 1104, "out": 6}
+{"image": "data/hme_images/52037.jpg", "truth": "6 = 1 * 6", "guess": "b=\\int xdy", "source": "hme100k", "in": 1084, "out": 5}
+{"image": "data/hme_images/5052.jpg", "truth": "y = sqrt(x - 1) + (1) / (x - 2)", "guess": "y=\\sqrt{x-1}+\\frac{1}{x-2}", "source": "hme100k", "in": 1078, "out": 16}
+{"image": "data/hme_images/47200.jpg", "truth": "(18 , 12) = 6", "guess": "(18,12) = 6", "source": "hme100k", "in": 1122, "out": 10}
+{"image": "data/hme_images/35220.jpg", "truth": "350/42 = 8 * s14", "guess": "350 ÷ 42 = 8 R 14", "source": "hme100k", "in": 1116, "out": 14}
+{"image": "data/hme_images/33880.jpg", "truth": "FB = (GOA) / (OB) = (45N * 4cm) / (5cm) = 36N .", "guess": "F B = \\frac{G_A \\cdot OA}{OB} = \\frac{45N \\times 4cm}{5cm} = 36N.", "source": "hme100k", "in": 1080, "out": 37}
+{"image": "data/hme_images/47052.jpg", "truth": "? = 40", "guess": "?=40", "source": "hme100k", "in": 1090, "out": 3}
+{"image": "data/hme_images/84090.jpg", "truth": "a^2 + 4a - 5 = 0", "guess": "a^2+4a-5=0", "source": "hme100k", "in": 1092, "out": 10}
+{"image": "data/hme_images/14005.jpg", "truth": "4a _ 1 + 6d = 0", "guess": "$qa_1+bd=0$", "source": "hme100k", "in": 1107, "out": 9}
+{"image": "data/hme_images/5086.jpg", "truth": "5/6 + 7/8 + 1/6 = 17/8", "guess": "\\frac{5}{6} + \\frac{7}{8} + \\frac{1}{6} = 1\\frac{7}{8}", "source": "hme100k", "in": 1137, "out": 33}
+{"image": "data/hme_images/64989.jpg", "truth": "= - 2b - 3c + 1/2a - c + 3b + 3c - 3a", "guess": "-2b-3c+2a-c+3b+3c-3a", "source": "hme100k", "in": 1090, "out": 20}
+{"image": "data/hme_images/37080.jpg", "truth": "S = 4000m + 100m = 4100m , t = 500s + 5s = 505s", "guess": "S=4000m+100m=4100m, t=500s+50s=550s", "source": "hme100k", "in": 1050, "out": 34}
+{"image": "data/hme_images/52343.jpg", "truth": "1 * 7 + 2 * 8 + 3 = 26", "guess": "1X7+2X8+3=26", "source": "hme100k", "in": 1074, "out": 12}
+{"image": "data/hme_images/67281.jpg", "truth": "y = 26", "guess": "y = 2b", "source": "hme100k", "in": 1126, "out": 5}
+{"image": "data/hme_images/21362.jpg", "truth": "x = - (40) / (9)", "guess": "x = -40/7", "source": "hme100k", "in": 1116, "out": 7}
+{"image": "data/hme_images/68785.jpg", "truth": "= (15) / (17)", "guess": "=\\frac{15}{17}", "source": "hme100k", "in": 1112, "out": 9}
+{"image": "data/hme_images/62018.jpg", "truth": "350 + 580 = 930", "guess": "350+t580=930", "source": "hme100k", "in": 1095, "out": 12}
+{"image": "data/hme_images/58223.jpg", "truth": "6 - x * 6", "guess": "6-xxx", "source": "hme100k", "in": 1095, "out": 3}
+{"image": "data/hme_images/15625.jpg", "truth": "35 * 9 = 315315 = 315", "guess": "35 x 9 = 315 315 = 315", "source": "hme100k", "in": 1068, "out": 19}
+{"image": "data/hme_images/13270.jpg", "truth": "y = 3 / x", "guess": "y=x²", "source": "hme100k", "in": 1126, "out": 4}
+{"image": "data/hme_images/92138.jpg", "truth": "a + d", "guess": "a + d", "source": "hme100k", "in": 1124, "out": 3}
+{"image": "data/hme_images/703.jpg", "truth": "P = w / t", "guess": "P = w / t", "source": "hme100k", "in": 1126, "out": 5}
+{"image": "data/hme_images/39644.jpg", "truth": "4/3 < x < 2", "guess": "\\frac{4}{3} < x < 2", "source": "hme100k", "in": 1104, "out": 12}
+{"image": "data/hme_images/85356.jpg", "truth": "k = - 4/3", "guess": "K = -\\frac{4}{3}", "source": "hme100k", "in": 1128, "out": 9}
+{"image": "data/hme_images/47153.jpg", "truth": "] 41 - 23 = 18", "guess": "] 41 - 2z = 8", "source": "hme100k", "in": 1104, "out": 11}
+{"image": "data/hme_images/53503.jpg", "truth": "74", "guess": "74", "source": "hme100k", "in": 1116, "out": 2}
+{"image": "data/hme_images/13109.jpg", "truth": "9 = (4) / (19)", "guess": "Q = \\frac{4}{9}", "source": "hme100k", "in": 1090, "out": 9}
+{"image": "data/hme_images/39305.jpg", "truth": "k = - 4/3", "guess": "k = -\\frac{4}{3}", "source": "hme100k", "in": 1104, "out": 9}
+{"image": "data/hme_images/83503.jpg", "truth": "BP = 2Ca10 - 2t = 2t", "guess": "BP=2ca|0-2t=2t", "source": "hme100k", "in": 1116, "out": 12}
+{"image": "data/hme_images/75766.jpg", "truth": "AOBC = (AO + B", "guess": "AODC = (AO + B", "source": "hme100k", "in": 1116, "out": 8}
+{"image": "data/hme_images/932.jpg", "truth": "R : 3 . 2 * 4 = 12 . 8", "guess": "R: 3.2 x 4 = 12.8", "source": "hme100k", "in": 1088, "out": 15}
+{"image": "data/hme_images/57598.jpg", "truth": "2 * 441", "guess": "2X441", "source": "hme100k", "in": 1105, "out": 5}
+{"image": "data/hme_images/63186.jpg", "truth": "(1) [ 7 ]", "guess": "(C7)", "source": "hme100k", "in": 1088, "out": 4}
+{"image": "data/hme_images/86130.jpg", "truth": "(x + 1) / (0 . 4) = 8/3", "guess": "\\frac{x+1}{0.4} = \\frac{8}{3}", "source": "hme100k", "in": 1116, "out": 19}
+{"image": "data/hme_images/63604.jpg", "truth": "x = - 3", "guess": "x=-3", "source": "hme100k", "in": 1109, "out": 3}
+{"image": "data/hme_images/7737.jpg", "truth": "y _ 1y _ 2 = k(x _ 1 - 2) : k(x _ 2 - 2) - (9k^2) / (3 - k^2)", "guess": "$y_1y_2 = k(x_1-2) \\cdot k(x_2-2) = \\frac{9k^2}{3-k^2}$", "source": "hme100k", "in": 1089, "out": 41}
+{"image": "data/hme_images/17944.jpg", "truth": "5000000cm = 5000km", "guess": "5000000 cm = 5000 km", "source": "hme100k", "in": 1069, "out": 15}
+{"image": "data/hme_images/794.jpg", "truth": "AE = CE = 1/2AC = 2sqrt(5)", "guess": "AE = CE = \\frac{1}{2} AC = 2\\sqrt{5}", "source": "hme100k", "in": 1074, "out": 20}
+{"image": "data/hme_images/11102.jpg", "truth": "(y + 1/2)^2 = 4", "guess": "(y + 1/2)^2 = 4", "source": "hme100k", "in": 1104, "out": 12}
+{"image": "data/hme_images/66287.jpg", "truth": "= 7 + 7 + 10", "guess": "= 7 + 7 + 10", "source": "hme100k", "in": 1128, "out": 10}
+{"image": "data/hme_images/39280.jpg", "truth": "7/6 = 7/6", "guess": "$7 \\div 6 = \\frac{7}{6}$", "source": "hme100k", "in": 1082, "out": 14}
+{"image": "data/hme_images/72438.jpg", "truth": "3481 + 5 = 3486", "guess": "3481.75 = 3486", "source": "hme100k", "in": 1112, "out": 13}
+{"image": "data/hme_images/27225.jpg", "truth": "x = (17) / (5)", "guess": "x = \\frac{11}{3}", "source": "hme100k", "in": 1124, "out": 10}
+{"image": "data/hme_images/9664.jpg", "truth": "x _ 1 = (4x - 2) / (x _ 0 + 1) = (33) / (57) = (11) / (19)", "guess": "x_1 = \\frac{4x_0-2}{x_0+1} = \\frac{33}{57} = \\frac{11}{19}", "source": "hme100k", "in": 1096, "out": 40}
+{"image": "data/hme_images/88100.jpg", "truth": "AC = sqrt(OA^2 + OC^2) = sqrt(1^2 + 1^2) = sqrt(2)", "guess": "AC = \\sqrt{OA^2 + OC^2} = \\sqrt{1^2 + 1^2} = \\sqrt{2}", "source": "hme100k", "in": 1116, "out": 32}
+{"image": "data/hme_images/74523.jpg", "truth": "5 . 5 - 2 . 5)x + 48 * 5 . 5 = 480", "guess": "(5.5-2.5)x+48x5.5=480", "source": "hme100k", "in": 1124, "out": 21}
+{"image": "data/hme_images/90692.jpg", "truth": "k = - 1", "guess": "h = -1", "source": "hme100k", "in": 1116, "out": 4}
+{"image": "data/hme_images/11746.jpg", "truth": "2/9 * 3/8 = 6", "guess": "\\frac{2}{9}\\times\\frac{3}{8}=6", "source": "hme100k", "in": 1078, "out": 16}
+{"image": "data/hme_images/63407.jpg", "truth": "87 - 71 = 16", "guess": "87 - 71 = 16", "source": "hme100k", "in": 1104, "out": 10}
+{"image": "data/hme_images/61839.jpg", "truth": "21 + 32 = 53", "guess": "21+32=53", "source": "hme100k", "in": 1084, "out": 8}
+{"image": "data/hme_images/6861.jpg", "truth": "f(2) - f(1) = 4", "guess": "f(2) - f(1) = 4", "source": "hme100k", "in": 1130, "out": 12}
+{"image": "data/hme_images/25616.jpg", "truth": "1 . 5 * 300 = 450(cm)", "guess": "1.5 x 300 = 450(cm)", "source": "hme100k", "in": 1068, "out": 16}
+{"image": "data/hme_images/87026.jpg", "truth": "x / 2 + 4 . 8 - 4 . 8 = 45 . 2 - 4 . 8", "guess": "x÷2+48-48=45.24-8", "source": "hme100k", "in": 1058, "out": 17}
+{"image": "data/hme_images/96158.jpg", "truth": "l - 2c - 16 = - 2", "guess": "t-2c-16=-2", "source": "hme100k", "in": 1112, "out": 9}
+{"image": "data/hme_images/90248.jpg", "truth": ") + 32 / (- 4) * (- 5/4)", "guess": "+32 ÷ (-4) × (-4)^5", "source": "hme100k", "in": 1144, "out": 12}
+{"image": "data/hme_images/45361.jpg", "truth": "(5) / (12) / 1/8 = (3) / (10)", "guess": "\\frac{5}{12} \\div \\frac{1}{8} = \\frac{3}{10}", "source": "hme100k", "in": 1124, "out": 26}
+{"image": "data/hme_images/74654.jpg", "truth": "1/3 + 11y = 10y - 7", "guess": "\\frac{1}{3} + 11y = 10y - 7", "source": "hme100k", "in": 1080, "out": 20}
+{"image": "data/hme_images/66162.jpg", "truth": "= (- (40) / (12)) + (- (63) / (12))", "guess": "=(-\\frac{40}{12})+(-\\frac{63}{12})", "source": "hme100k", "in": 1119, "out": 20}
+{"image": "data/hme_images/70763.jpg", "truth": "= 570", "guess": "= i/o", "source": "hme100k", "in": 1116, "out": 4}
+{"image": "data/hme_images/89846.jpg", "truth": "x / 4 + 1 = x / 3 - x", "guess": "\\frac{x}{4}+1=\\frac{x}{3}-x", "source": "hme100k", "in": 1116, "out": 16}
+{"image": "data/hme_images/89600.jpg", "truth": "(DE) / (BD) = 1/2", "guess": "\\frac{DE}{BD} = \\frac{1}{2}", "source": "hme100k", "in": 1082, "out": 15}
+{"image": "data/hme_images/19501.jpg", "truth": "12 * (2x - 1) / (3) - 12 * (10x + 1) / (6) = 12 * (2x + 1) / (4) - 12", "guess": "12 \\times \\frac{2x-1}{3} - 12 \\times \\frac{10x+1}{6} = 12 \\times \\frac{2x+1}{4} - 12", "source": "hme100k", "in": 1092, "out": 51}
+{"image": "data/hme_images/12177.jpg", "truth": "(sqrt(15) - 4)x < 2sqrt(3)", "guess": "(\\sqrt{15}-4)x < 2\\sqrt{3}", "source": "hme100k", "in": 1060, "out": 17}
+{"image": "data/hme_images/5014.jpg", "truth": "x : 7/8 = (16) / (21) : 3/4", "guess": "x : 8 = \\frac{16}{21} : \\frac{3}{4}", "source": "hme100k", "in": 1105, "out": 22}
+{"image": "data/hme_images/59765.jpg", "truth": "130", "guess": "130", "source": "hme100k", "in": 1116, "out": 3}
+{"image": "data/hme_images/76878.jpg", "truth": "(3x + y)(3x - y) = 0", "guess": "(3x + y)(3x - y) = 0", "source": "hme100k", "in": 1102, "out": 14}
+{"image": "data/hme_images/60021.jpg", "truth": "237 - 6 = 231", "guess": "237 - 6 = 231", "source": "hme100k", "in": 1128, "out": 11}
+{"image": "data/hme_images/48014.jpg", "truth": "- 2 、 171 * s7", "guess": "-2.17(2.7", "source": "hme100k", "in": 1122, "out": 9}
+{"image": "data/hme_images/31687.jpg", "truth": "(5ab) / (2) - sqrt(3a)", "guess": "\\frac{5ab}{2} \\sqrt{3}a", "source": "hme100k", "in": 1128, "out": 14}
+{"image": "data/hme_images/10807.jpg", "truth": "x = (20) / (13)", "guess": "x = 20 / 3", "source": "hme100k", "in": 1107, "out": 8}
+{"image": "data/hme_images/48373.jpg", "truth": "33 - 11 = 22", "guess": "33-11=22", "source": "hme100k", "in": 1104, "out": 8}
+{"image": "data/hme_images/51184.jpg", "truth": "6 : 4 = 9 : 6 : 4", "guess": "6 : 4 = 9 : 6 : 4", "source": "hme100k", "in": 1122, "out": 13}
+{"image": "data/hme_images/93589.jpg", "truth": "- 4 < - b / 5 < 0 < 0 . 2", "guess": "-4 < -\\frac{b}{5} < 0 < 0.2", "source": "hme100k", "in": 1112, "out": 18}
+{"image": "data/hme_images/46204.jpg", "truth": "(AE) / (AB) = (AD) / (AC) = 5/6", "guess": "\\frac{AE}{AB} = \\frac{AD}{AC} = \\frac{5}{6}", "source": "hme100k", "in": 1107, "out": 23}
+{"image": "data/hme_images/68887.jpg", "truth": "3a = 4b - 3", "guess": "3a=4b-3", "source": "hme100k", "in": 1107, "out": 7}
+{"image": "data/hme_images/5118.jpg", "truth": "m = pv = 2 . 6 * 10^3kg / m^3 * 2m^3 = 5 . 2 * 10^3kg", "guess": "m = ρV = 2.6 x 10³ kg/m³ x 2 m³ = 5.2 x 10³ kg", "source": "hme100k", "in": 1032, "out": 34}
+{"image": "data/hme_images/19507.jpg", "truth": "C = 31 . 4dmh = 10cm", "guess": "C = 31.4 dm, r = 10 dm", "source": "hme100k", "in": 1128, "out": 15}
+{"image": "data/hme_images/73676.jpg", "truth": "33 - 11 = 22", "guess": "33-11=22", "source": "hme100k", "in": 1112, "out": 8}
+{"image": "data/hme_images/63639.jpg", "truth": "(- 1) + (- 1) = - 2", "guess": "(-1)+(-1)=-2", "source": "hme100k", "in": 1064, "out": 7}
+{"image": "data/hme_images/85909.jpg", "truth": "3/2 < x < (10) / (3)", "guess": "\\frac{\\frac{3}{2}<x<\\frac{1}{3}}{}", "source": "hme100k", "in": 1105, "out": 18}
+{"image": "data/hme_images/22311.jpg", "truth": "EF = sqrt(8)", "guess": "EF = \\sqrt{8}", "source": "hme100k", "in": 1095, "out": 7}
+{"image": "data/hme_images/18937.jpg", "truth": "x ! = q + - 1", "guess": "x \\neq \\pm 1", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/63154.jpg", "truth": "7", "guess": "7", "source": "hme100k", "in": 1134, "out": 1}
+{"image": "data/hme_images/65899.jpg", "truth": "= - (15) / (4) + 21", "guess": "= -\\frac{5}{4} + 2I", "source": "hme100k", "in": 1104, "out": 12}
+{"image": "data/hme_images/92897.jpg", "truth": "300 - t(0 < = qt < = q200)", "guess": "300 - t (0 <= t < 200)", "source": "hme100k", "in": 1116, "out": 15}
+{"image": "data/hme_images/3246.jpg", "truth": "- 16 + b = 4^2", "guess": "-1b+b=4^2", "source": "hme100k", "in": 1089, "out": 9}
+{"image": "data/hme_images/60403.jpg", "truth": "6", "guess": "6", "source": "hme100k", "in": 1104, "out": 1}
+{"image": "data/hme_images/36430.jpg", "truth": "120/12 = 10(cm)", "guess": "120 ÷ 12 = 10 (cm)", "source": "hme100k", "in": 1130, "out": 14}
+{"image": "data/hme_images/27967.jpg", "truth": "372/6 = 62(km)", "guess": "$372\\div6=62\\text{ (km)}$", "source": "hme100k", "in": 1134, "out": 16}
+{"image": "data/hme_images/16402.jpg", "truth": "((a + b)(b + c)(c + a)) / (abc) = (cx + bx + ax) / (abc)", "guess": "\\frac{(a+b)(b+c)(c+a)}{abc} = \\frac{(a+b)(b+c)(c+a)}{abc}", "source": "hme100k", "in": 1096, "out": 35}
+{"image": "data/hme_images/59374.jpg", "truth": "(110 - 2) / 3 + 1", "guess": "((16-2)/3)+1", "source": "hme100k", "in": 1104, "out": 9}
+{"image": "data/hme_images/89364.jpg", "truth": "CH = 4", "guess": "CH=4", "source": "hme100k", "in": 1116, "out": 3}
+{"image": "data/hme_images/94592.jpg", "truth": "V = s / t = (10m) / (5s) = 2m / s", "guess": "v = \\frac{s}{t} = \\frac{10\\text{ m}}{5\\text{ s}} = 2\\text{ m/s}", "source": "hme100k", "in": 1112, "out": 36}
+{"image": "data/hme_images/97585.jpg", "truth": "(900) / ((a^2 - 4)) / (600) / ((a - 2)^2) = (3a - 6) / (2a + 4)", "guess": "$$\\frac{9a}{(a^2-4)} \\div \\frac{6a}{(a-2)^2} = \\frac{3a-6}{2a+4}$$", "source": "hme100k", "in": 1060, "out": 40}
+{"image": "data/hme_images/90014.jpg", "truth": "2301 < 2310 < 3012 < 3021 < 3102 < 3120 < 3210", "guess": "2301 < 2310 < 3012 < 3021 < 3102 < 3120 < 3210", "source": "hme100k", "in": 1120, "out": 40}
+{"image": "data/hme_images/73013.jpg", "truth": "pi : 16 : 0 . 5pi : 8", "guess": "x; 16 : 0.5x : 8", "source": "hme100k", "in": 1102, "out": 14}
+{"image": "data/hme_images/22226.jpg", "truth": "382/70 = 5 * s32", "guess": "382÷70=5 R 32", "source": "hme100k", "in": 1116, "out": 12}
+{"image": "data/hme_images/8202.jpg", "truth": "AE = 2 , DE = 7 , EF = 5 , CF = 5 , BF = 2", "guess": "AE=2,DE=7,EF=5,CF=5,BF=2", "source": "hme100k", "in": 1135, "out": 19}
+{"image": "data/hme_images/66430.jpg", "truth": "y = 26", "guess": "y=26", "source": "hme100k", "in": 1104, "out": 4}
+{"image": "data/hme_images/50160.jpg", "truth": "= 2660", "guess": "= 2660", "source": "hme100k", "in": 1080, "out": 6}
+{"image": "data/hme_images/86270.jpg", "truth": "x _ 1 = - 2x _ 2 = - 1", "guess": "$x_1 = -2\\ x_2 = -1$", "source": "hme100k", "in": 1090, "out": 15}
+{"image": "data/hme_images/92271.jpg", "truth": "= 32/5 , x = (17) / (5)x = 32/5", "guess": "$x = 3\\frac{2}{5}, x = \\frac{2}{5}, x = 3\\frac{2}{5}$", "source": "hme100k", "in": 1112, "out": 32}
+{"image": "data/hme_images/34100.jpg", "truth": "12 . 56 + 22 . 608 = 35 . 168(m^2)", "guess": "12.56 + 22.608 = 35.168(m^2)", "source": "hme100k", "in": 1068, "out": 26}
+{"image": "data/hme_images/47807.jpg", "truth": "7 * 3 * 5 = (105)105 + 1 = 106", "guess": "7 x 3 x 5 = 105 105 + 1 = 106", "source": "hme100k", "in": 1091, "out": 24}
+{"image": "data/hme_images/68206.jpg", "truth": "y = 30", "guess": "y=30", "source": "hme100k", "in": 1105, "out": 4}
+{"image": "data/hme_images/7595.jpg", "truth": "x _ 2 = 6/5", "guess": "x_2=\\frac{6}{5}", "source": "hme100k", "in": 1124, "out": 10}
+{"image": "data/hme_images/4652.jpg", "truth": "x + 1 = (13 - x) - 2", "guess": "x + 1 = (3 - x) - 2", "source": "hme100k", "in": 1077, "out": 13}
+{"image": "data/hme_images/91145.jpg", "truth": "y = 1/2", "guess": "y=\\frac{1}{2}", "source": "hme100k", "in": 1109, "out": 8}
+{"image": "data/hme_images/38669.jpg", "truth": "x _ 1 = 2 + sqrt(3)", "guess": "x1 = 2 + √3", "source": "hme100k", "in": 1119, "out": 8}
+{"image": "data/hme_images/73107.jpg", "truth": "16 . 4", "guess": "16.4", "source": "hme100k", "in": 1116, "out": 4}
+{"image": "data/hme_images/63388.jpg", "truth": "73/8 = 9 * s1", "guess": "73÷8=9(.......1)", "source": "hme100k", "in": 1112, "out": 10}
+{"image": "data/hme_images/83580.jpg", "truth": "x = 4/3", "guess": "x = \\frac{4}{3}", "source": "hme100k", "in": 1104, "out": 9}
+{"image": "data/hme_images/2068.jpg", "truth": "6/8 = 6/8 = 3/4", "guess": "6 \\div 8 = \\frac{6}{8} = \\frac{3}{4}", "source": "hme100k", "in": 1124, "out": 21}
+{"image": "data/hme_images/44836.jpg", "truth": "4x < - 136 - 3a^2 + 4b + 3 = 0 .", "guess": "$4x<-43b$ $-3a^2+4b+3=0$", "source": "hme100k", "in": 1124, "out": 21}
+{"image": "data/hme_images/79673.jpg", "truth": "x = 5/4", "guess": "x = 5/4", "source": "hme100k", "in": 1090, "out": 6}
+{"image": "data/hme_images/63158.jpg", "truth": "99/7 = 14 * s1", "guess": "99÷7=14……1", "source": "hme100k", "in": 1129, "out": 9}
+{"image": "data/hme_images/58388.jpg", "truth": "5 、 7 、 35 > 2", "guess": "5, 7, 33 > 2", "source": "hme100k", "in": 1074, "out": 11}
+{"image": "data/hme_images/12041.jpg", "truth": "x = (13) / (7)", "guess": "x = \\frac{23}{7}", "source": "hme100k", "in": 1116, "out": 10}
+{"image": "data/hme_images/69738.jpg", "truth": "- a = 5", "guess": "-a = b", "source": "hme100k", "in": 1126, "out": 4}
+{"image": "data/hme_images/61333.jpg", "truth": "92 - 22 = 70", "guess": "92 - 22 = 70", "source": "hme100k", "in": 1128, "out": 10}
+{"image": "data/hme_images/56399.jpg", "truth": "a + 1 = 105", "guess": "at1 = 105", "source": "hme100k", "in": 1116, "out": 7}
+{"image": "data/hme_images/58875.jpg", "truth": "37 / a * s2", "guess": "37 \\div a ..... 2", "source": "hme100k", "in": 1074, "out": 8}
+{"image": "data/hme_images/75936.jpg", "truth": "2x + y - 4 = 0 . 12 . 511", "guess": "$2x+y-4=0 \\quad 12.51$", "source": "hme100k", "in": 1128, "out": 18}
+{"image": "data/hme_images/89655.jpg", "truth": "x _ 1 = - 1/7x _ 2 = - 1", "guess": "$x_1 = -\\frac{1}{7}, x_2 = -1$", "source": "hme100k", "in": 1086, "out": 19}
+{"image": "data/hme_images/73197.jpg", "truth": "= 37", "guess": "-3]", "source": "hme100k", "in": 1097, "out": 3}
+{"image": "data/hme_images/29503.jpg", "truth": "4/7 - 2/7 + 1/7 = 1/7", "guess": "\\frac{4}{7} - \\frac{2}{7} + \\frac{1}{7} = \\frac{3}{7}", "source": "hme100k", "in": 1126, "out": 31}
+{"image": "data/hme_images/93265.jpg", "truth": "2 = 1/2", "guess": "x = \\frac{1}{2}", "source": "hme100k", "in": 1097, "out": 9}
+{"image": "data/hme_images/52680.jpg", "truth": "32", "guess": "32", "source": "hme100k", "in": 1124, "out": 2}
+{"image": "data/hme_images/24696.jpg", "truth": "a + c / - 1 + (- 6) = - 7", "guess": "$a + c = -1 + (-6) = -7$", "source": "hme100k", "in": 1130, "out": 15}
+{"image": "data/hme_images/26304.jpg", "truth": "CM = AN = (10) / (9)", "guess": "$CM = AN = \\frac{10}{9}$", "source": "hme100k", "in": 1095, "out": 13}
+{"image": "data/hme_images/78444.jpg", "truth": "a > 6/5", "guess": "a>\\frac{b}{5}", "source": "hme100k", "in": 1112, "out": 8}
+{"image": "data/hme_images/15162.jpg", "truth": "x^2 = (9) / (a + 2)", "guess": "x^2 = 9 / (a+2)", "source": "hme100k", "in": 1095, "out": 12}
+{"image": "data/hme_images/33177.jpg", "truth": "51/2 - 3 = a + 1/4", "guess": "5 1/2 - 3 = x + 1/4", "source": "hme100k", "in": 1095, "out": 15}
+{"image": "data/hme_images/86300.jpg", "truth": "1 - (13) / (20) = (7) / (20)", "guess": "1 - \\frac{13}{20} = \\frac{7}{20}", "source": "hme100k", "in": 1124, "out": 20}
+{"image": "data/hme_images/47635.jpg", "truth": "12/4 * pi = 3pi(cm^2)", "guess": "$12 \\div 4 \\times \\pi = 3\\pi \\text{ (cm}^2\\text{)}$", "source": "hme100k", "in": 1130, "out": 27}
+{"image": "data/hme_images/689.jpg", "truth": "x + 3y = 1 - a", "guess": "x + 3y = 1 - a", "source": "hme100k", "in": 1129, "out": 10}
+{"image": "data/hme_images/45200.jpg", "truth": "1/2(23 - 22k) = (44) / (3) - 2/3k", "guess": "\\frac{1}{2}(23-22k) = \\frac{44}{3}-\\frac{2}{3}k", "source": "hme100k", "in": 1134, "out": 30}
+{"image": "data/hme_images/29464.jpg", "truth": "5 = 3tt = 5/2", "guess": "$5 = 3t\\ t = \\frac{5}{3}$", "source": "hme100k", "in": 1124, "out": 16}
+{"image": "data/hme_images/67197.jpg", "truth": "= a + 3 + 2(a + 5)", "guess": "= a + b + 2(a + b)", "source": "hme100k", "in": 1074, "out": 12}
+{"image": "data/hme_images/62733.jpg", "truth": "117 + 749 = 866", "guess": "117 + 749 = 866", "source": "hme100k", "in": 1128, "out": 13}
+{"image": "data/hme_images/96549.jpg", "truth": "* x = + - sqrt(2)", "guess": "x = \\pm\\sqrt{2}", "source": "hme100k", "in": 1128, "out": 9}
+{"image": "data/hme_images/54254.jpg", "truth": "114 . 76", "guess": "114. 76", "source": "hme100k", "in": 1080, "out": 7}
+{"image": "data/hme_images/46924.jpg", "truth": "18", "guess": "18", "source": "hme100k", "in": 1112, "out": 2}
+{"image": "data/hme_images/59149.jpg", "truth": "3/5 < . 2/3 . < 5/7 < (15) / (19)", "guess": "\\frac{3}{5}<\\frac{2}{3}<\\frac{5}{7}<\\frac{15}{19}", "source": "hme100k", "in": 1086, "out": 27}
+{"image": "data/hme_images/64112.jpg", "truth": "= (1994) / (1995)", "guess": "=\\frac{1994}{1995}", "source": "hme100k", "in": 1134, "out": 13}
+{"image": "data/hme_images/28015.jpg", "truth": "k = (y _ 1 - y _ 2) / (x _ 1 - x _ 2) = x _ 1 + x _ 2 = 2", "guess": "k = \\frac{y_1-y_2}{x_1-x_2} = x_1+x_2=2", "source": "hme100k", "in": 1104, "out": 31}
+{"image": "data/hme_images/97840.jpg", "truth": "2/9 = (2 * 4) / (9 * 4) = (8) / (31)", "guess": "$\\frac{2}{9} = \\frac{2 \\times 4}{9 \\times 4} = \\frac{8}{36}$", "source": "hme100k", "in": 1116, "out": 32}
+{"image": "data/hme_images/73325.jpg", "truth": "121514161820", "guess": "12 15 14 16 18 20", "source": "hme100k", "in": 1128, "out": 17}
+{"image": "data/hme_images/73624.jpg", "truth": "130 / x = * sa", "guess": "130 \\div x = \\dots a", "source": "hme100k", "in": 1074, "out": 10}
+{"image": "data/hme_images/53130.jpg", "truth": "78", "guess": "78", "source": "hme100k", "in": 1113, "out": 2}
+{"image": "data/hme_images/55252.jpg", "truth": "+ 11", "guess": "+11", "source": "hme100k", "in": 1097, "out": 3}
+{"image": "data/hme_images/65978.jpg", "truth": "= 1/6 * 5", "guess": "= \\frac{1}{6} \\times 5", "source": "hme100k", "in": 1105, "out": 12}
+{"image": "data/hme_images/75396.jpg", "truth": "x = (220) / (12)", "guess": "x = 220 / 12", "source": "hme100k", "in": 1105, "out": 10}
+{"image": "data/hme_images/3267.jpg", "truth": "AO = BO = 1/2AB = 5", "guess": "AD = BD = \\frac{1}{2}AB = 5", "source": "hme100k", "in": 1088, "out": 15}
+{"image": "data/hme_images/27860.jpg", "truth": "(8 - x)^2 + (b + x)^2 = 100", "guess": "(8-x)^2+(16-x)^2=100", "source": "hme100k", "in": 1116, "out": 17}
+{"image": "data/hme_images/58340.jpg", "truth": "467/6 * sa + 3", "guess": "467 ÷ 6 ..... a + 3", "source": "hme100k", "in": 1112, "out": 11}
+{"image": "data/hme_images/37810.jpg", "truth": "v = 2xo _ 2 / m / s = 0 . 2m / s", "guess": "v = 2 × 0.1 m/s = 0.2 m/s", "source": "hme100k", "in": 1103, "out": 20}
+{"image": "data/hme_images/88521.jpg", "truth": "14 . 4 * 400 = 5760(dm^2)", "guess": "14.4 * 400 = 5760 (dm^2)", "source": "hme100k", "in": 1135, "out": 20}
+{"image": "data/hme_images/74864.jpg", "truth": "(1) / (x + 1) + (2) / (x - 2) = - (8) / ((x + 2)(x - 2))", "guess": "\\frac{1}{x+1}+\\frac{2}{x-2}=-\\frac{8}{(x+2)(x-2)}", "source": "hme100k", "in": 1074, "out": 29}
+{"image": "data/hme_images/11065.jpg", "truth": "x = 15", "guess": "{x=1}", "source": "hme100k", "in": 1095, "out": 5}
+{"image": "data/hme_images/65425.jpg", "truth": "= b - a", "guess": "= b - a", "source": "hme100k", "in": 1124, "out": 4}
+{"image": "data/hme_images/42738.jpg", "truth": "5m^n + 2 + 4m^n + 4", "guess": "$5m^{n+2}+4m^{n+4}$", "source": "hme100k", "in": 1103, "out": 15}
+{"image": "data/hme_images/28572.jpg", "truth": "w _ 2 = 9(20 - x) - [ 12 + 3(20 - x) ] = 108 - 6x", "guess": "$W2 = 9(20-x)-[12+3(20-x)]=108-6x$", "source": "hme100k", "in": 1122, "out": 30}
+{"image": "data/hme_images/75552.jpg", "truth": "x = (5a + 1) / (a)", "guess": "x=\\frac{5a+1}{a}", "source": "hme100k", "in": 1124, "out": 11}
+{"image": "data/hme_images/25807.jpg", "truth": "y = 3/5", "guess": "$y = \\frac{3}{5}$", "source": "hme100k", "in": 1099, "out": 10}
+{"image": "data/hme_images/2988.jpg", "truth": "6x - 5y = 11", "guess": "$6x-5y=11$", "source": "hme100k", "in": 1084, "out": 10}
+{"image": "data/hme_images/42898.jpg", "truth": "1r + 1 = l _ 8^r * 2^8 - r , (- sqrt(x))^r -", "guess": "$T_{r+1} = \\binom{8}{r} \\cdot 2^{8-r} \\cdot (-\\sqrt{5})^r$", "source": "hme100k", "in": 1140, "out": 33}
+{"image": "data/hme_images/54903.jpg", "truth": "500 * 2 = 1000", "guess": "500x2=1000", "source": "hme100k", "in": 1112, "out": 10}
+{"image": "data/hme_images/52718.jpg", "truth": "= 2 + 2 + 2 + 1 + 1", "guess": "= 2 + 2 + 2 + 1 )", "source": "hme100k", "in": 1124, "out": 13}
+{"image": "data/hme_images/23931.jpg", "truth": "59 . 02 > 58 . 52 > 58 . 17 > 58 . 09", "guess": "59.02 > 58.52 > 58.17 > 58.09", "source": "hme100k", "in": 1091, "out": 26}
+{"image": "data/hme_images/84244.jpg", "truth": "f(4) = 1 + 1/2 + 1/3 + 1/4 = 2(1) / (12) > 2", "guess": "f(4) = 1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} = 2 \\frac{1}{12} > 2", "source": "hme100k", "in": 1092, "out": 45}
+{"image": "data/hme_images/19613.jpg", "truth": "- (16) / (3) < b < - 8/3", "guess": "-\\frac{16}{3} < b < -\\frac{8}{3}", "source": "hme100k", "in": 1124, "out": 18}
+{"image": "data/hme_images/19775.jpg", "truth": "s(alpha + beta - alpha + beta) = - 3/5", "guess": "$\\alpha+\\beta-\\alpha\\beta = -3$", "source": "hme100k", "in": 1074, "out": 12}
+{"image": "data/hme_images/98952.jpg", "truth": "4 . 71 * 650 = 3061 . 5(kg)", "guess": "4.71 x 650 = 3061.5 (kg)", "source": "hme100k", "in": 1103, "out": 20}
+{"image": "data/hme_images/52393.jpg", "truth": "91(337 - 13) = 324", "guess": "a)(337 - 13) = 324", "source": "hme100k", "in": 1112, "out": 15}
+{"image": "data/hme_images/84228.jpg", "truth": "- 9x + - x = - 1 - 7", "guess": "-9x+7x = x-8", "source": "hme100k", "in": 1112, "out": 10}
+{"image": "data/hme_images/62122.jpg", "truth": "14 * 25 = 350", "guess": "14 x 25 = 350", "source": "hme100k", "in": 1119, "out": 11}
+{"image": "data/hme_images/34838.jpg", "truth": "134 * (7) / (20) = 46 . 9kg", "guess": "134 x 7/20 = 46.9 kg", "source": "hme100k", "in": 1080, "out": 16}
+{"image": "data/hme_images/9125.jpg", "truth": "12 = 2e^2 + 5e", "guess": "12 = 2e^2_+ 5e", "source": "hme100k", "in": 1112, "out": 12}
+{"image": "data/hme_images/57416.jpg", "truth": "300 - 205 = 95", "guess": "300-205=95", "source": "hme100k", "in": 1116, "out": 10}
+{"image": "data/hme_images/73431.jpg", "truth": "- x > 7", "guess": "-x > 7", "source": "hme100k", "in": 1128, "out": 5}
+{"image": "data/hme_images/19184.jpg", "truth": "a = b = c", "guess": "a = b = c", "source": "hme100k", "in": 1122, "out": 5}
+{"image": "data/hme_images/35947.jpg", "truth": "4 : 3 = x : x / 2 - 15", "guess": "4:3 = X : x/3 + 5", "source": "hme100k", "in": 1129, "out": 12}
+{"image": "data/hme_images/79617.jpg", "truth": "4 . 506 < 4 . 56 < 4 . 565 < 5 . 65", "guess": "4.506 < 4.56 < 4.565 < 5.65", "source": "hme100k", "in": 1068, "out": 24}
+{"image": "data/hme_images/34057.jpg", "truth": "VA - VC = 17", "guess": "A-10=+7", "source": "hme100k", "in": 1112, "out": 6}
+{"image": "data/hme_images/47948.jpg", "truth": "*", "guess": "X", "source": "hme100k", "in": 1113, "out": 1}
+{"image": "data/hme_images/52965.jpg", "truth": "5", "guess": "5", "source": "hme100k", "in": 1097, "out": 1}
+{"image": "data/hme_images/95847.jpg", "truth": "x = - 3/2", "guess": "x = -\\frac{3}{2}", "source": "hme100k", "in": 1128, "out": 9}
+{"image": "data/hme_images/48200.jpg", "truth": "(8) / (11) < (17) / (24)", "guess": "\\frac{8}{11}<\\frac{17}{24}", "source": "hme100k", "in": 1134, "out": 16}
+{"image": "data/hme_images/23665.jpg", "truth": "8x^3 - 4x^2 + kx + 9 = 0", "guess": "8x^3 - 4x^2 + kx + 9 = 0", "source": "hme100k", "in": 1080, "out": 19}
+{"image": "data/hme_images/8855.jpg", "truth": "P = F / S", "guess": "p = I/S", "source": "hme100k", "in": 1134, "out": 5}
+{"image": "data/hme_images/60117.jpg", "truth": "791 / b * s2a", "guess": "791 = b ... 2a", "source": "hme100k", "in": 1086, "out": 9}
+{"image": "data/hme_images/72418.jpg", "truth": "125 / b = C * sa", "guess": "125 = b = c ..... a", "source": "hme100k", "in": 1129, "out": 9}
+{"image": "data/hme_images/5155.jpg", "truth": "P(2 , - 3/2)", "guess": "$P\\left(2,-\\frac{3}{2}\\right)$", "source": "hme100k", "in": 1124, "out": 15}
+{"image": "data/hme_images/72194.jpg", "truth": "= 6", "guess": "= 6", "source": "hme100k", "in": 1097, "out": 3}
+{"image": "data/hme_images/20774.jpg", "truth": "a^2 - 5/4 = - 3/4", "guess": "a^{2 - \\frac{5}{4}} = -\\frac{3}{4}", "source": "hme100k", "in": 1105, "out": 19}
+{"image": "data/hme_images/17573.jpg", "truth": "x^2 - bx - 2(2x + 1) + 11 = 0", "guess": "x^2 - 6x - 2(2x+1) + 11 = 0", "source": "hme100k", "in": 1116, "out": 23}
+{"image": "data/hme_images/2853.jpg", "truth": "= (11) / (7) + 3/7", "guess": "=\\frac{11}{7}+\\frac{3}{7}", "source": "hme100k", "in": 1099, "out": 14}
+{"image": "data/hme_images/88671.jpg", "truth": "0 . 5 < 0 . 501 < 0 . 51 < 0 . 511", "guess": "$0.5 < 0.501 < 0.51 < 0.511$", "source": "hme100k", "in": 1091, "out": 25}
+{"image": "data/hme_images/94074.jpg", "truth": "= 1/2AB = 3", "guess": "= \\frac{1}{2} AB = 3", "source": "hme100k", "in": 1112, "out": 12}
+{"image": "data/hme_images/46915.jpg", "truth": "(2 + 110) * 37/2 = 2072", "guess": "[(2+10)×3]÷2=2072", "source": "hme100k", "in": 1130, "out": 16}
+{"image": "data/hme_images/42205.jpg", "truth": "Fe + CuSO4 = FeSO4 + Cu", "guess": "Fe + CuSO4 = FeSO4 + Cu", "source": "hme100k", "in": 1094, "out": 10}
+{"image": "data/hme_images/15092.jpg", "truth": "6000 + 500x - 100x^2 = 1", "guess": "6000+500x-100x^2=", "source": "hme100k", "in": 1130, "out": 17}
+{"image": "data/hme_images/88475.jpg", "truth": "a^2 = 0 . 08", "guess": "x = 0,08", "source": "hme100k", "in": 1126, "out": 7}
+{"image": "data/hme_images/79903.jpg", "truth": "(21) / (7) = 3", "guess": "\\frac{21}{7}=3", "source": "hme100k", "in": 1099, "out": 9}
+{"image": "data/hme_images/49059.jpg", "truth": "x = 6/2", "guess": "x = 6 ÷ 2", "source": "hme100k", "in": 1129, "out": 7}
+{"image": "data/hme_images/91097.jpg", "truth": "9 / y - 16 - y", "guess": "\\frac{9}{y}-16-y", "source": "hme100k", "in": 1128, "out": 11}
+{"image": "data/hme_images/70663.jpg", "truth": ": c - b > 0", "guess": ", c-b z0", "source": "hme100k", "in": 1116, "out": 6}
+{"image": "data/hme_images/19238.jpg", "truth": "(a - d)(a + d) = 5a", "guess": "(a-d)(a+d)=5a", "source": "hme100k", "in": 1130, "out": 11}
+{"image": "data/hme_images/95942.jpg", "truth": "36/42 = 6/7", "guess": "36 ÷ 42 = 6/7", "source": "hme100k", "in": 1122, "out": 11}
+{"image": "data/hme_images/30016.jpg", "truth": "(a + 5) / (7) > (3x - 5) / (2)", "guess": "\\frac{x+5}{7}>\\frac{3x-1}{2}", "source": "hme100k", "in": 1107, "out": 18}
+{"image": "data/hme_images/19546.jpg", "truth": "a + 1 / a = 3", "guess": "a+\\frac{1}{b}=3", "source": "hme100k", "in": 1104, "out": 9}
+{"image": "data/hme_images/12420.jpg", "truth": "x = 0 . 1mol", "guess": "x=0.1 mol", "source": "hme100k", "in": 1078, "out": 6}
+{"image": "data/hme_images/25971.jpg", "truth": "4q^2 - 2q - 12 = 0", "guess": "$4q^2-2q-12=0$", "source": "hme100k", "in": 1064, "out": 14}
+{"image": "data/hme_images/31709.jpg", "truth": "AE = EL = 1/2AL", "guess": "AE = EL = 1/2 AL", "source": "hme100k", "in": 1096, "out": 9}
+{"image": "data/hme_images/64456.jpg", "truth": "= - 2 - 4", "guess": "= -2 - 4", "source": "hme100k", "in": 1112, "out": 6}
+{"image": "data/hme_images/59684.jpg", "truth": "322", "guess": "3 22", "source": "hme100k", "in": 1126, "out": 4}
+{"image": "data/hme_images/63951.jpg", "truth": "= - 21/2a + b - c", "guess": "=-2\\frac{1}{2}a+b-c", "source": "hme100k", "in": 1074, "out": 14}
+{"image": "data/hme_images/16499.jpg", "truth": "x / 3/5 = (5) / (12) * (8) / (15)", "guess": "x - 3/5 = 5/12 x 8/15", "source": "hme100k", "in": 1107, "out": 18}
+{"image": "data/hme_images/70685.jpg", "truth": "2x - 2(x > 5)", "guess": "$2x-2 \\quad (x>5)$", "source": "hme100k", "in": 1074, "out": 12}
+{"image": "data/hme_images/63039.jpg", "truth": "766 - 222 = 544", "guess": "766-222=544", "source": "hme100k", "in": 1095, "out": 11}
+{"image": "data/hme_images/68181.jpg", "truth": "= 7 - 6 + 9", "guess": "=7-6+9", "source": "hme100k", "in": 1107, "out": 6}
+{"image": "data/hme_images/86739.jpg", "truth": "78 . 5 * 3 = 235 . 5(cm^2)", "guess": "$78.5 \\times 3 = 235.5 (\\text{cm}^2)$", "source": "hme100k", "in": 1124, "out": 23}
+{"image": "data/hme_images/54578.jpg", "truth": "19 = 1 * 19", "guess": "19 = 1 x 19", "source": "hme100k", "in": 1112, "out": 9}
+{"image": "data/hme_images/65885.jpg", "truth": "= 0", "guess": "= 0", "source": "hme100k", "in": 1084, "out": 3}
+{"image": "data/hme_images/12585.jpg", "truth": "50 * 27 * 100 = 135000(dm^2)", "guess": "$50 \\times 27 \\times 100 = 135000 (\\text{dm}^2)$", "source": "hme100k", "in": 1069, "out": 29}
+{"image": "data/hme_images/5294.jpg", "truth": "(2/5 - 1/3)x = (3) / (10)", "guess": "(\\frac{2}{5}-\\frac{1}{3})x=\\frac{3}{10}", "source": "hme100k", "in": 1104, "out": 22}
+{"image": "data/hme_images/31223.jpg", "truth": "x : 121/2 = 22/5 : 3", "guess": "x : 12 1/2 = 2 2/5 : 3", "source": "hme100k", "in": 1112, "out": 19}
+{"image": "data/hme_images/89780.jpg", "truth": "y = - 1/4x^2 + 1/2x + 2", "guess": "y=-\\frac{1}{4}x^{2}+\\frac{1}{2}x+2", "source": "hme100k", "in": 1129, "out": 21}
+{"image": "data/hme_images/46267.jpg", "truth": "sqrt((0 - 1)^2 + (t - 2)^2) = 2", "guess": "\\sqrt{(a-1)^2 + (t-2)^2} = 2", "source": "hme100k", "in": 1102, "out": 19}
+{"image": "data/hme_images/38429.jpg", "truth": "4x = 3 * 4 = 122x = 3 * 7 =", "guess": "4 x 3 = 3 x 4 = 12 3 x 2 = 6", "source": "hme100k", "in": 1116, "out": 22}
+{"image": "data/hme_images/34639.jpg", "truth": "x = 1/3 * 4/3", "guess": "$x=\\frac{3}{3}\\times\\frac{4}{3}$", "source": "hme100k", "in": 1086, "out": 17}
+{"image": "data/hme_images/38278.jpg", "truth": "OD = sqrt(DB^2 - BD^2) = 3", "guess": "OD = $\\sqrt{OB^2 - BD^2}$ = 3", "source": "hme100k", "in": 1088, "out": 16}
+{"image": "data/hme_images/48363.jpg", "truth": "5/8 * 3/7 = (15) / (56)", "guess": "\\frac{5}{8}\\times\\frac{3}{7}=\\frac{15}{56}", "source": "hme100k", "in": 1128, "out": 23}
+{"image": "data/hme_images/73888.jpg", "truth": "8x = 24", "guess": "8x = 24", "source": "hme100k", "in": 1084, "out": 6}
+{"image": "data/hme_images/69508.jpg", "truth": "x = 3y = 4", "guess": "$x = 3 \\quad y = 4$", "source": "hme100k", "in": 1074, "out": 12}
+{"image": "data/hme_images/70005.jpg", "truth": "= - 9 - 4 + 3/4", "guess": "-9 - 4 + \\frac{3}{4}", "source": "hme100k", "in": 1095, "out": 13}
+{"image": "data/hme_images/50447.jpg", "truth": "x / 9 * s3", "guess": "x<9...-3", "source": "hme100k", "in": 1112, "out": 6}
+{"image": "data/hme_images/52275.jpg", "truth": "205 / a * sb", "guess": "205÷a……b", "source": "hme100k", "in": 1119, "out": 7}
+{"image": "data/hme_images/66327.jpg", "truth": "= 3/4 / 5/8", "guess": "=\\frac{3}{4}\\div\\frac{5}{8}", "source": "hme100k", "in": 1128, "out": 15}
+{"image": "data/hme_images/75239.jpg", "truth": "(2x + 3) / (49) = (4x - 1) / (7) - (5) / (21)", "guess": "\\frac{2x+3}{49} = \\frac{4x-1}{7} - \\frac{5}{x}", "source": "hme100k", "in": 1078, "out": 30}
+{"image": "data/hme_images/91570.jpg", "truth": "x = - 5 , y = 2", "guess": "x = -5, y = 2", "source": "hme100k", "in": 1134, "out": 9}
+{"image": "data/hme_images/65786.jpg", "truth": "= 1/5 - 1/7 + 1/7 - 1/9 + 1/9 - (1) / (11) + (1) / (11) - (1) / (13) + (1) / (13) - (1) / (15)", "guess": "= \\frac{1}{5} - \\frac{1}{7} + \\frac{1}{7} - \\frac{1}{9} + \\frac{1}{9} - \\frac{1}{11} + \\frac{1}{11} - \\frac{1}{13} + \\frac{1}{13} - \\frac{1}{15}", "source": "hme100k", "in": 1129, "out": 85}
+{"image": "data/hme_images/16265.jpg", "truth": "BP = sqrt(17)", "guess": "BP=517", "source": "hme100k", "in": 1105, "out": 5}
+{"image": "data/hme_images/967.jpg", "truth": "1/5 = 1/6 + (1) / (30)", "guess": "\\frac{1}{5} = \\frac{1}{b} + \\frac{1}{30}", "source": "hme100k", "in": 1095, "out": 24}
+{"image": "data/hme_images/96194.jpg", "truth": "9x - 3(x - 2) > = q - 4", "guess": "$x - 3(x - 2) \\ge -4$", "source": "hme100k", "in": 1103, "out": 16}
+{"image": "data/hme_images/68173.jpg", "truth": "= 1/3(1 * 2 * 3 - 0 * 1 * 2 + 2 * 3 * 4 - 1 * 2 * 3 + 3 * 4 * 5 - 2 * 3 * 4 + * s + 2016 * 2017", "guess": "$\\frac{1}{4}(1\\times2\\times3 - 0\\times1\\times2 + 2\\times3\\times4 - 1\\times2\\times3 + 3\\times4\\times5 - 2\\times3\\times4 + \\dots + 2016\\times2017\\times2018)$", "source": "hme100k", "in": 1113, "out": 81}
+{"image": "data/hme_images/18358.jpg", "truth": "y _ 7 = sqrt(3)", "guess": "y_1=\\sqrt{3}", "source": "hme100k", "in": 1099, "out": 8}
+{"image": "data/hme_images/93856.jpg", "truth": "x _ 3 = - 1/2", "guess": "x_3 = -\\frac{1}{2}", "source": "hme100k", "in": 1116, "out": 11}
+{"image": "data/hme_images/5415.jpg", "truth": "P = F / s = (250N) / (10 * 10^- 4m^2) = 2 . 5 * 10^5Pa", "guess": "P = \\frac{F}{S} = \\frac{250\\text{ N}}{10 \\times 10^{-4}\\text{ m}^2} = 2.5 \\times 10^5\\text{ Pa}", "source": "hme100k", "in": 1104, "out": 54}
+{"image": "data/hme_images/66640.jpg", "truth": "= - 3/4 * 36 - 5/9 * 36 + (7) / (12) * 36", "guess": "-\\frac{3}{4}\\times36-\\frac{5}{9}\\times36+\\frac{7}{12}\\times36", "source": "hme100k", "in": 1060, "out": 31}
+{"image": "data/hme_images/63227.jpg", "truth": "5 * 5 = 25", "guess": "5 x 5 = 25", "source": "hme100k", "in": 1084, "out": 8}
+{"image": "data/hme_images/18178.jpg", "truth": "y / 3 - 1 = - 5 + (7y) / (3)", "guess": "\\frac{y}{3}-1=-5+\\frac{7y}{3}", "source": "hme100k", "in": 1128, "out": 18}
+{"image": "data/hme_images/68708.jpg", "truth": "d = 0", "guess": "d = 0", "source": "hme100k", "in": 1104, "out": 4}
+{"image": "data/hme_images/46032.jpg", "truth": "(2k - 4)(2k + 2) = 0", "guess": "(2k-1)(2k+2) = 0", "source": "hme100k", "in": 1116, "out": 14}
+{"image": "data/hme_images/85895.jpg", "truth": "13 + x = 1/2(47 + x)", "guess": "13 + x = 1/2 (47 + x)", "source": "hme100k", "in": 1116, "out": 15}
+{"image": "data/hme_images/8051.jpg", "truth": "5x + 2/3x = 17", "guess": "5x + \\frac{2}{3}x = 17", "source": "hme100k", "in": 1080, "out": 15}
+{"image": "data/hme_images/33821.jpg", "truth": "a _ n = (2) / (n + 1)", "guess": "a_n = \\frac{n}{n^2+1}", "source": "hme100k", "in": 1102, "out": 15}
+{"image": "data/hme_images/46779.jpg", "truth": "13 * 39 = 487", "guess": "13 x 39 = 487", "source": "hme100k", "in": 1096, "out": 11}
+{"image": "data/hme_images/82407.jpg", "truth": "SN^2 = SM^2 + MN^2", "guess": "SN^2 = SM^2 + MN^2", "source": "hme100k", "in": 1088, "out": 11}
+{"image": "data/hme_images/63482.jpg", "truth": "0 . 25 : 2 = 1 : 8 .", "guess": "0.25 : 2 = 1 : 8", "source": "hme100k", "in": 1112, "out": 13}
+{"image": "data/hme_images/6052.jpg", "truth": "O = 4a + 2b + c", "guess": "$0 = 4a + 2b + c$", "source": "hme100k", "in": 1119, "out": 13}
+{"image": "data/hme_images/1355.jpg", "truth": "HE = HG = FE = FG", "guess": "HE=HG=FE=FG", "source": "hme100k", "in": 1116, "out": 7}
+{"image": "data/hme_images/14432.jpg", "truth": "x / a - b / a = 2 - x / b + a / b", "guess": "\\frac{x}{a}-\\frac{b}{a}=2-\\frac{x}{b}+\\frac{a}{b}", "source": "hme100k", "in": 1078, "out": 27}
+{"image": "data/hme_images/60082.jpg", "truth": "53/25 * s3", "guess": "53÷25.....3", "source": "hme100k", "in": 1124, "out": 7}
+{"image": "data/hme_images/15489.jpg", "truth": "(58 . 5) / (2 . 3) = (n) / (4 . 6g)", "guess": "\\frac{38.5}{2.3}=\\frac{n}{4.69}", "source": "hme100k", "in": 1105, "out": 21}
+{"image": "data/hme_images/37668.jpg", "truth": "(ac + bd)^2 < = q64", "guess": "$(ac+bd)^2 \\leq 64$", "source": "hme100k", "in": 1088, "out": 12}
+{"image": "data/hme_images/12949.jpg", "truth": "200 . 96 * 1 . 5 = 301 . 44(m^3)", "guess": "200.96 x 1.5 = 301.44(m^3)", "source": "hme100k", "in": 1080, "out": 24}
+{"image": "data/hme_images/7286.jpg", "truth": "1/2 + (6 * 7/2 - 9) / (2) = a / 6 - 3 * 1/2", "guess": "\\frac{1}{2}+\\frac{6\\times\\frac{1}{2}-a}{2}=\\frac{a}{6}-3\\times\\frac{1}{2}", "source": "hme100k", "in": 1074, "out": 39}
+{"image": "data/hme_images/68392.jpg", "truth": "= 3/4 / [ 3/5 + 2/5 * 5/8 ]", "guess": "=\\frac{3}{4}\\div\\left[\\frac{3}{5}+\\frac{2}{5}\\times\\frac{5}{8}\\right]", "source": "hme100k", "in": 1128, "out": 33}
+{"image": "data/hme_images/56457.jpg", "truth": "79 / N * sa^2", "guess": "14÷N......a²", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/56123.jpg", "truth": "(2)(222 - 7) / 5 + 1", "guess": "(2) (222 - 7) ÷ 5 + )", "source": "hme100k", "in": 1128, "out": 16}
+{"image": "data/hme_images/51592.jpg", "truth": "c - a > 0", "guess": "c - a > 0", "source": "hme100k", "in": 1078, "out": 6}
+{"image": "data/hme_images/5887.jpg", "truth": "x / 4 - (2x - 1) / (12) > = q1/6 - x / 3", "guess": "\\frac{x}{4}-\\frac{2x-1}{12}\\ge\\frac{1}{6}-\\frac{x}{3}", "source": "hme100k", "in": 1124, "out": 31}
+{"image": "data/hme_images/77217.jpg", "truth": "t _ 1 = 3", "guess": "t_1=3", "source": "hme100k", "in": 1102, "out": 5}
+{"image": "data/hme_images/93489.jpg", "truth": "10 + 0 . 02m + (3) / (50)(400 - m) + 4 = 27 . 2", "guess": "$10 + 0.02m + \\frac{3}{50}(450-m) + 4 = 17.2$", "source": "hme100k", "in": 1124, "out": 35}
+{"image": "data/hme_images/10233.jpg", "truth": "13 + x = 1/2x + (47) / (2) .", "guess": "13 + x = \\frac{1}{2}x + \\frac{47}{2}", "source": "hme100k", "in": 1088, "out": 22}
+{"image": "data/hme_images/37259.jpg", "truth": "(a^2 + 2ab + b^2) / (a + b) = (1 / a + . 1 / b)", "guess": "\\frac{a^2+2ab+b^2}{a+b}=(\\frac{1}{a}+\\frac{1}{b})", "source": "hme100k", "in": 1119, "out": 30}
+{"image": "data/hme_images/72118.jpg", "truth": "= 3 * 72", "guess": "=3x7|2", "source": "hme100k", "in": 1095, "out": 6}
+{"image": "data/hme_images/62329.jpg", "truth": "0 . 8 : 4/5 = 1", "guess": "$0.8 \\div \\frac{4}{5} = 1$", "source": "hme100k", "in": 1080, "out": 17}
+{"image": "data/hme_images/15597.jpg", "truth": "AC^2 + AB^2 = BC^2", "guess": "AC^2 + AB^2 = BC^2", "source": "hme100k", "in": 1088, "out": 11}
+{"image": "data/hme_images/5392.jpg", "truth": "e < m < e^2", "guess": "e < m < e^2", "source": "hme100k", "in": 1086, "out": 7}
+{"image": "data/hme_images/33556.jpg", "truth": "a - 9b * 3 = 1 + - 314 = 81", "guess": "$9ab^2-3y+3H=81$", "source": "hme100k", "in": 1119, "out": 15}
+{"image": "data/hme_images/98754.jpg", "truth": "1/2 * 4 * 8 * (13) / (2) =", "guess": "\\frac{1}{2} \\times 4 \\times 8 \\times \\frac{13}{2} =", "source": "hme100k", "in": 1116, "out": 26}
+{"image": "data/hme_images/98876.jpg", "truth": "a _ 1 = - 5a _ 2 = 3", "guess": "a_1 = -5 a_2 = 3", "source": "hme100k", "in": 1102, "out": 12}
+{"image": "data/hme_images/89453.jpg", "truth": "uR = u - u _ 2 = 6V - 2 . 5v = 3 . 5V", "guess": "UR = U - UL = 6V - 2.5V = 3.5V", "source": "hme100k", "in": 1134, "out": 21}
+{"image": "data/hme_images/62887.jpg", "truth": "0 . 9 : 0 . 45 = 2 : 1", "guess": "0.9 = 0.45 = 2 : 1", "source": "hme100k", "in": 1112, "out": 15}
+{"image": "data/hme_images/36671.jpg", "truth": "k > 1/2k ! = q1", "guess": "k > \\frac{1}{2}, k \\neq 1", "source": "hme100k", "in": 1126, "out": 14}
+{"image": "data/hme_images/10957.jpg", "truth": "k^2x^2 + 4kx + 4 = 2 - 2/3x^2", "guess": "k^2x^2 + 4kx + y = 2 - \\frac{2}{3}x^2", "source": "hme100k", "in": 1092, "out": 26}
+{"image": "data/hme_images/11977.jpg", "truth": "(1) / (2x - y) = u", "guess": "\\frac{1}{2x-y} = u", "source": "hme100k", "in": 1128, "out": 12}
+{"image": "data/hme_images/45453.jpg", "truth": "P(A) = (2/3)^n - 1 * 1/3 = (2^n - 1) / (3n)", "guess": "P(A) = (\\frac{2}{3})^{n-1} \\times \\frac{1}{3} = \\frac{2^{n-1}}{3^{n}}", "source": "hme100k", "in": 1134, "out": 39}
+{"image": "data/hme_images/98087.jpg", "truth": "* CE = (BC) / (2)", "guess": "CE = BC / 2", "source": "hme100k", "in": 1104, "out": 6}
+{"image": "data/hme_images/88182.jpg", "truth": "x - y - 2 = 0", "guess": "x-y-2=0", "source": "hme100k", "in": 1074, "out": 7}
+{"image": "data/hme_images/45449.jpg", "truth": "(7) / (10) / (9 + 5) = (1) / (20)", "guess": "\\frac{7}{10}\\div(9+5)=\\frac{1}{20}", "source": "hme100k", "in": 1078, "out": 21}
+{"image": "data/hme_images/2232.jpg", "truth": "y = (4 - 4a)x - 4", "guess": "y = (4 - 4a)x - 4", "source": "hme100k", "in": 1090, "out": 13}
+{"image": "data/hme_images/19753.jpg", "truth": "x + 2y = 5", "guess": "x+2y=5", "source": "hme100k", "in": 1105, "out": 6}
+{"image": "data/hme_images/44779.jpg", "truth": "1/2x - 1 < = q7 - 3/2x", "guess": "\\frac{1}{2}x - 1 \\le 7 - \\frac{3}{2}x", "source": "hme100k", "in": 1112, "out": 24}
+{"image": "data/hme_images/60578.jpg", "truth": "(9) / (10) * 4 = (18) / (5)", "guess": "\\frac{9}{10} \\times 4 = \\frac{18}{5}", "source": "hme100k", "in": 1103, "out": 21}
+{"image": "data/hme_images/49141.jpg", "truth": "56 = 1 * 56", "guess": "50 = 1 x 50", "source": "hme100k", "in": 1128, "out": 9}
+{"image": "data/hme_images/93245.jpg", "truth": "x + 1 = (16) / (5)", "guess": "x + 1 = \\frac{16}{5}", "source": "hme100k", "in": 1124, "out": 13}
+{"image": "data/hme_images/68891.jpg", "truth": "= 81 - 4 * (- 3)", "guess": "=8|-4 x (-3)", "source": "hme100k", "in": 1080, "out": 8}
+{"image": "data/hme_images/53532.jpg", "truth": "53 - 3 = 5053/5 = * s3", "guess": "$53 - 3 = 50 \\quad 53 \\div 5 = \\dots 3$", "source": "hme100k", "in": 1050, "out": 25}
+{"image": "data/hme_images/64593.jpg", "truth": "- 2^2 * 9/4 + (- 3)^3 / (- (27) / (8)) - (- 1)^5", "guess": "-2^2 \\times \\frac{9}{4} + (-3)^3 \\div (-\\frac{27}{8}) - (-1)^5", "source": "hme100k", "in": 1080, "out": 33}
+{"image": "data/hme_images/78428.jpg", "truth": "(3) / (4 .) - 1/4 = 2/4", "guess": "\\frac{3}{4} - \\frac{1}{4} = \\frac{2}{4}", "source": "hme100k", "in": 1088, "out": 23}
+{"image": "data/hme_images/12741.jpg", "truth": "- 3n = 3/4", "guess": "-3n = \\frac{3}{4}", "source": "hme100k", "in": 1116, "out": 11}
+{"image": "data/hme_images/10297.jpg", "truth": "1023 < 1032 < 1203 < 1230 < 1302 < 1320 < 2013", "guess": "1023 < 1032 < 1203 < 1230 < 1302 < 1320 < 2013", "source": "hme100k", "in": 1122, "out": 40}
+{"image": "data/hme_images/22186.jpg", "truth": "1/2x^2 + 5x * 1000 = 0", "guess": "$\\frac{1}{2}x^2+5x-1000=0$", "source": "hme100k", "in": 1080, "out": 21}
+{"image": "data/hme_images/10539.jpg", "truth": "HC = 9 . AC = sqrt(12^2 + 9^2) = 15", "guess": "HC = 9. AC = \\sqrt{27^{2}} = 15", "source": "hme100k", "in": 1089, "out": 19}
+{"image": "data/hme_images/72602.jpg", "truth": "4 * 9 = 36", "guess": "4x9=36", "source": "hme100k", "in": 1126, "out": 6}
+{"image": "data/hme_images/85459.jpg", "truth": "f(n) = (2n) / ((n + 1)(n + 4)) = (2n) / (n^2 + 5n + 4) = (2) / (n + 4 / n + 5)", "guess": "f(n) = \\frac{2n}{(n+1)(n+4)} = \\frac{2n}{n^2+5n+4} = \\frac{2}{n+\\frac{4}{n}+5}", "source": "hme100k", "in": 1080, "out": 51}
+{"image": "data/hme_images/38111.jpg", "truth": "245/96 = (6g - 1g)x / 1 . 92g", "guess": "245 ÷ 96 = (6g - (g)x ÷ 1.92g", "source": "hme100k", "in": 1044, "out": 23}
+{"image": "data/hme_images/71234.jpg", "truth": "= - 17 + 1/5 = - 16 . 8", "guess": "= -17 \\frac{1}{5} = -16.8", "source": "hme100k", "in": 1119, "out": 17}
+{"image": "data/hme_images/86872.jpg", "truth": "t = 2", "guess": "t = 2", "source": "hme100k", "in": 1128, "out": 4}
+{"image": "data/hme_images/21206.jpg", "truth": "AC = 2AF = (48) / (5) = 93/5", "guess": "$AC = 2AF = \\frac{48}{5} = 9\\frac{3}{5}$", "source": "hme100k", "in": 1080, "out": 25}
+{"image": "data/hme_images/44270.jpg", "truth": "n - y = 1/2", "guess": "xy = 1/2", "source": "hme100k", "in": 1104, "out": 6}
+{"image": "data/hme_images/15391.jpg", "truth": "4/7 * (10) / (9)", "guess": "\\frac{4}{7} \\times \\frac{10}{9}", "source": "hme100k", "in": 1116, "out": 17}
+{"image": "data/hme_images/71788.jpg", "truth": "= - 3 + 39", "guess": "=-3+39", "source": "hme100k", "in": 1107, "out": 5}
+{"image": "data/hme_images/87079.jpg", "truth": "x = (14) / (5)", "guess": "x=\\frac{14}{5}", "source": "hme100k", "in": 1097, "out": 9}
+{"image": "data/hme_images/62181.jpg", "truth": "132 : 84 = 11 : 7", "guess": "132:84=11:7", "source": "hme100k", "in": 1095, "out": 11}
+{"image": "data/hme_images/1178.jpg", "truth": "((3y + 16) / (5))^2 - y^2 - 16 = 0", "guess": "(\\frac{3y+16}{5})^2 - y^2 - 16 = 0", "source": "hme100k", "in": 1095, "out": 23}
+{"image": "data/hme_images/80800.jpg", "truth": "7/9 - 1/9 = 6/9 = 7/3", "guess": "\\frac{7}{9} - \\frac{1}{9} = \\frac{6}{9} = \\frac{2}{3}", "source": "hme100k", "in": 1124, "out": 31}
+{"image": "data/hme_images/50724.jpg", "truth": "350/38 * s8", "guess": "350 ÷ 38 ... 8", "source": "hme100k", "in": 1119, "out": 10}
+{"image": "data/hme_images/21489.jpg", "truth": "(3x + 5)(x - 1) = 0", "guess": "(3x + 5)(x - 1) = 0", "source": "hme100k", "in": 1129, "out": 15}
+{"image": "data/hme_images/95394.jpg", "truth": "4pi = 4 = pi", "guess": "4π - 43π", "source": "hme100k", "in": 1128, "out": 7}
+{"image": "data/hme_images/67160.jpg", "truth": "= (14) / (25)", "guess": "-\\frac{14}{25}", "source": "hme100k", "in": 1112, "out": 9}
+{"image": "data/hme_images/78684.jpg", "truth": "a - c > b - c .", "guess": "a - c > b - c", "source": "hme100k", "in": 1119, "out": 7}
+{"image": "data/hme_images/67238.jpg", "truth": "= - 5/2a + b - c", "guess": "=-\\frac{5}{2}a+b-c", "source": "hme100k", "in": 1104, "out": 12}
+{"image": "data/hme_images/39895.jpg", "truth": "6 . 0g * (36) / (60) - (9 . 2g - 0 . 4g)", "guess": "$6.0g \\times \\frac{36}{60} - (19.2g - 0.4g)$", "source": "hme100k", "in": 1102, "out": 30}
+{"image": "data/hme_images/3363.jpg", "truth": "z = - 1/5 + (11) / (20)", "guess": "z = -5^{\\frac{1}{2}} + \\frac{11}{20}", "source": "hme100k", "in": 1122, "out": 21}
+{"image": "data/hme_images/85758.jpg", "truth": "(5x + 4) / (6) > = qslant7/8 - (1 - x) / (3)", "guess": "\\frac{5x+4}{6} \\geq \\frac{7}{8} - \\frac{1-x}{3}", "source": "hme100k", "in": 1128, "out": 29}
+{"image": "data/hme_images/76707.jpg", "truth": "1/260 = 30", "guess": "\\frac{1}{2}b_0 = 30", "source": "hme100k", "in": 1124, "out": 14}
+{"image": "data/hme_images/91716.jpg", "truth": "x = - (21) / (130)", "guess": "x = -\\frac{21}{130}", "source": "hme100k", "in": 1080, "out": 12}
+{"image": "data/hme_images/59678.jpg", "truth": "(m > 2)", "guess": "(m>2)", "source": "hme100k", "in": 1104, "out": 5}
+{"image": "data/hme_images/98564.jpg", "truth": "x = 1 * 5/2", "guess": "x=1\\frac{5}{2}", "source": "hme100k", "in": 1102, "out": 10}
+{"image": "data/hme_images/73245.jpg", "truth": "43 / x = () * s7", "guess": "43 ÷ x = ( ) · · · · · 7", "source": "hme100k", "in": 1104, "out": 14}
+{"image": "data/hme_images/80152.jpg", "truth": "x = - k + - 12sqrt(2)", "guess": "$x = -12 \\pm 14\\sqrt{2}$", "source": "hme100k", "in": 1089, "out": 16}
+{"image": "data/hme_images/98709.jpg", "truth": "3/7 + 2/7 + 3/7 = 8/78/9 - 7/9 + 2/9 = 1/3", "guess": "$\\frac{3}{7} + \\frac{2}{7} + \\frac{3}{7} = \\frac{8}{7} \\frac{8}{9} - \\frac{7}{9} + \\frac{2}{9} = \\frac{1}{3}$", "source": "hme100k", "in": 1116, "out": 62}
+{"image": "data/hme_images/73352.jpg", "truth": "b > 5", "guess": "$b \\vec{h}$", "source": "hme100k", "in": 1097, "out": 7}
+{"image": "data/hme_images/23331.jpg", "truth": "50x / 50 = 850/50", "guess": "50 - 50 = 85", "source": "hme100k", "in": 1104, "out": 10}
+{"image": "data/hme_images/55189.jpg", "truth": "209", "guess": "209", "source": "hme100k", "in": 1134, "out": 3}
+{"image": "data/hme_images/1968.jpg", "truth": "u = - 1/4x^2 + 3/2x + n", "guess": "y=-\\frac{1}{4}x^2+\\frac{3}{2}x+n", "source": "hme100k", "in": 1124, "out": 21}
+{"image": "data/hme_images/62345.jpg", "truth": "75 * 102 = 7650", "guess": "75 x 102 = 7650", "source": "hme100k", "in": 1116, "out": 13}
+{"image": "data/hme_images/95889.jpg", "truth": "1/3 - 1/4 = (1) / (12)", "guess": "\\frac{1}{3}-\\frac{1}{4}=\\frac{1}{12}", "source": "hme100k", "in": 1095, "out": 20}
+{"image": "data/hme_images/24187.jpg", "truth": "u = 6v", "guess": "u = by", "source": "hme100k", "in": 1105, "out": 3}
+{"image": "data/hme_images/75859.jpg", "truth": "(2 + 13) / (2) + 2 - m = 0", "guess": "\\frac{2 \\pm \\sqrt{3}}{2} + 2 - h = 0", "source": "hme100k", "in": 1107, "out": 21}
+{"image": "data/hme_images/70963.jpg", "truth": "= 18 + - 32 - - 60", "guess": "18+-32--60", "source": "hme100k", "in": 1104, "out": 8}
+{"image": "data/hme_images/28912.jpg", "truth": "5/7 = (5 * 4) / (7 * 4) = (20) / (28)", "guess": "\\frac{5}{7} = \\frac{5 \\times 4}{7 \\times 4} = \\frac{20}{28}", "source": "hme100k", "in": 1078, "out": 33}
+{"image": "data/hme_images/66234.jpg", "truth": "= 3/2 - 6 + 9", "guess": "= \\frac{3}{2} - 6 + 9", "source": "hme100k", "in": 1084, "out": 14}
+{"image": "data/hme_images/82222.jpg", "truth": "- z = K / 6", "guess": "z = \\frac{k}{b}", "source": "hme100k", "in": 1105, "out": 9}
+{"image": "data/hme_images/94546.jpg", "truth": "(7) / (10) - 1/8 = (28) / (40) - (5) / (40) = (23) / (40)", "guess": "\\frac{7}{10} - \\frac{1}{8} = \\frac{28}{40} - \\frac{5}{40} = \\frac{23}{40}", "source": "hme100k", "in": 1112, "out": 45}
+{"image": "data/hme_images/11615.jpg", "truth": "y = (32 - 8x) / (5)(0 < x < 4)", "guess": "y = \\frac{32 - 8x}{5} (0 < x < 4)", "source": "hme100k", "in": 1128, "out": 22}
+{"image": "data/hme_images/22837.jpg", "truth": "16a^2 * (c^2 - a^2) = 3c^4", "guess": "1b a^2 \\cdot (c^2 - a^2) = 3 c^4", "source": "hme100k", "in": 1088, "out": 22}
+{"image": "data/hme_images/74781.jpg", "truth": "x = 22/3", "guess": "$x_1=2\\frac{2}{3}$", "source": "hme100k", "in": 1104, "out": 13}
+{"image": "data/hme_images/36208.jpg", "truth": "66 * 20 = 1320(cm^2)", "guess": "$66 \\times 20 = 1320 (\\text{cm}^2)$", "source": "hme100k", "in": 1119, "out": 21}
+{"image": "data/hme_images/60855.jpg", "truth": "518 - 7 = 511", "guess": "518-7=511", "source": "hme100k", "in": 1078, "out": 9}
+{"image": "data/hme_images/12989.jpg", "truth": "(DE) / (BC) = (AD) / (AB)", "guess": "\\frac{DE}{BC}=\\frac{AD}{AB}", "source": "hme100k", "in": 1088, "out": 13}
+{"image": "data/hme_images/73511.jpg", "truth": "3 - 2 = 1", "guess": "3-2=1", "source": "hme100k", "in": 1124, "out": 5}
+{"image": "data/hme_images/61040.jpg", "truth": "a _ 3 = 0", "guess": "a3=0", "source": "hme100k", "in": 1104, "out": 4}
+{"image": "data/hme_images/39862.jpg", "truth": "(- k + a) / (2) - (- 2 - bk) / (3) = - 1", "guess": "-\\frac{-k+a}{2}-\\frac{-z-bk}{3}=-1", "source": "hme100k", "in": 1122, "out": 18}
+{"image": "data/hme_images/25458.jpg", "truth": "y = 3/2x", "guess": "y = \\frac{3}{2}x", "source": "hme100k", "in": 1104, "out": 10}
+{"image": "data/hme_images/27351.jpg", "truth": "x _ 2 = - 2 - sqrt(10)", "guess": "x_2=-2-\\sqrt{10}", "source": "hme100k", "in": 1074, "out": 11}
+{"image": "data/hme_images/33071.jpg", "truth": "t = 4s", "guess": "t=2s", "source": "hme100k", "in": 1102, "out": 4}
+{"image": "data/hme_images/62801.jpg", "truth": "1/2 : 2 = 2 : 3", "guess": "\\frac{1}{2} : z = 2 : 3", "source": "hme100k", "in": 1122, "out": 15}
+{"image": "data/hme_images/55108.jpg", "truth": "= 350/2", "guess": "= 350 ÷ 2", "source": "hme100k", "in": 1086, "out": 8}
+{"image": "data/hme_images/42492.jpg", "truth": "3/8 = 15/40", "guess": "3+8=15-4", "source": "hme100k", "in": 1119, "out": 8}
+{"image": "data/hme_images/23984.jpg", "truth": "3 . 6/0 . 8 = 4 . 5dm", "guess": "3.6 / 0.8 = 4.5 dm", "source": "hme100k", "in": 1064, "out": 14}
+{"image": "data/hme_images/18085.jpg", "truth": "k = (13) / (16)", "guess": "k = \\frac{13}{16}", "source": "hme100k", "in": 1128, "out": 11}
+{"image": "data/hme_images/57952.jpg", "truth": "9^2 = 81", "guess": "9^2 = 81", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/57475.jpg", "truth": "111 = 3n", "guess": "111 = 3n", "source": "hme100k", "in": 1084, "out": 7}
+{"image": "data/hme_images/4594.jpg", "truth": "20 * 20 = 400(cm", "guess": "20×20=400cm", "source": "hme100k", "in": 1140, "out": 10}
+{"image": "data/hme_images/32071.jpg", "truth": "a _ n = a _ 1 + (n(n - 1)) / (2) = 3 + (n^2 - n) / (2) = (n^2 - n + b) / (2)", "guess": "$a_n = a_1 + \\frac{n(n-1)}{2} = 3 + \\frac{n^2-n}{2} = \\frac{n^2-n+6}{2}$", "source": "hme100k", "in": 1064, "out": 49}
+{"image": "data/hme_images/62492.jpg", "truth": "(191 - 51) * 4 = 560", "guess": "(191 - 51) x 4 = 560", "source": "hme100k", "in": 1112, "out": 17}
+{"image": "data/hme_images/64670.jpg", "truth": "y = 6", "guess": "y = 6", "source": "hme100k", "in": 1116, "out": 4}
+{"image": "data/hme_images/72846.jpg", "truth": "2323", "guess": "2323", "source": "hme100k", "in": 1105, "out": 4}
+{"image": "data/hme_images/8126.jpg", "truth": "x = (15) / (18) - (14) / (18)", "guess": "x = \\frac{15}{18} - \\frac{14}{18}", "source": "hme100k", "in": 1107, "out": 21}
+{"image": "data/hme_images/97848.jpg", "truth": "a _ 1 = (1) / (29 : 6)", "guess": "a_1 = \\frac{1}{29,1b.}", "source": "hme100k", "in": 1128, "out": 15}
+{"image": "data/hme_images/93224.jpg", "truth": "a = (53) / (28)", "guess": "a = \\frac{153}{28}", "source": "hme100k", "in": 1095, "out": 12}
+{"image": "data/hme_images/11947.jpg", "truth": "OA = OC = OB = 1", "guess": "OA=OC=OB=1", "source": "hme100k", "in": 1116, "out": 7}
+{"image": "data/hme_images/44036.jpg", "truth": "1/4 : 1/6 = 1/6 : 1/9", "guess": "\\frac{1}{4} = \\frac{1}{6} = \\frac{1}{6} = \\frac{1}{9}", "source": "hme100k", "in": 1080, "out": 31}
+{"image": "data/hme_images/17690.jpg", "truth": "(3 . 6) / (x) = (0 . 8) / (1 . 2)", "guess": "\\frac{3.6}{x} = \\frac{0.8}{1.2}", "source": "hme100k", "in": 1105, "out": 21}
+{"image": "data/hme_images/132.jpg", "truth": "2x - 3y = k", "guess": "$2x-3y=K$", "source": "hme100k", "in": 1119, "out": 9}
+{"image": "data/hme_images/42905.jpg", "truth": "0 . 5 < 0 . 51 < 0 . 501 < 0 . 511", "guess": "$0.5 < 0.51 < 0.50 < 0.511$", "source": "hme100k", "in": 1103, "out": 24}
+{"image": "data/hme_images/8968.jpg", "truth": "(2) / (3 + 4) = (3n) / (3)", "guess": "\\frac{2}{3+4} = \\frac{n}{3}", "source": "hme100k", "in": 1124, "out": 17}
+{"image": "data/hme_images/66894.jpg", "truth": "= - 69", "guess": "=-69", "source": "hme100k", "in": 1105, "out": 3}
+{"image": "data/hme_images/55411.jpg", "truth": "(29) / (90) + (43) / (90)", "guess": "\\frac{29}{90}+\\frac{43}{90}", "source": "hme100k", "in": 1128, "out": 17}
+{"image": "data/hme_images/17190.jpg", "truth": "(x + 2)(x - 2) + 2(x + 1)(x + 2) = - 8", "guess": "(x+2)(x-2)+2(x+1)(x+2)=-8", "source": "hme100k", "in": 1054, "out": 20}
+{"image": "data/hme_images/12396.jpg", "truth": "(300) / (80) = (30) / (8) = (15) / (4)", "guess": "\\frac{300}{80} = \\frac{30}{8} = \\frac{15}{4}", "source": "hme100k", "in": 1080, "out": 28}
+{"image": "data/hme_images/77151.jpg", "truth": "- 3a^2 - (48) / (25) + 3 = 0", "guess": "-3a^2-\\frac{48}{25}+3=0", "source": "hme100k", "in": 1102, "out": 17}
+{"image": "data/hme_images/67349.jpg", "truth": "= - 1 * (- 5 + (25) / (12)) - 3", "guess": "=-1 * (-5 + \\frac{25}{12}) - 3", "source": "hme100k", "in": 1088, "out": 18}
+{"image": "data/hme_images/95392.jpg", "truth": "x^2 + x + 4 = (5) / (x^2 + x)", "guess": "x^2+x+4=\\frac{5}{x^2+x}", "source": "hme100k", "in": 1112, "out": 18}
+{"image": "data/hme_images/89749.jpg", "truth": "1 - (1 - (17) / (18)) / 2 = (35) / (36)", "guess": "$1 - (1 - \\frac{17}{18})^2 = \\frac{35}{36}$", "source": "hme100k", "in": 1080, "out": 26}
+{"image": "data/hme_images/63464.jpg", "truth": "111/3 = 37", "guess": "111 ÷ 3 = 37", "source": "hme100k", "in": 1140, "out": 10}
+{"image": "data/hme_images/68802.jpg", "truth": "= 36 - (44) / (3)", "guess": "=36-\\frac{44}{3}", "source": "hme100k", "in": 1126, "out": 11}
+{"image": "data/hme_images/2942.jpg", "truth": "1/2(OA + OB + OA + OC + OB + OC) > 1/2(AB + AC + BC)", "guess": "$\\frac{1}{2}(OA+OB+OA+OC+OB+OC)>\\frac{1}{2}(AB+AC+BC)$", "source": "hme100k", "in": 1048, "out": 31}
+{"image": "data/hme_images/11617.jpg", "truth": "(2x + 3) / (49) = (4x - 1) / (7) - (5) / (21)", "guess": "\\frac{2x+3}{49} = \\frac{4x-1}{7} - \\frac{5}{21}", "source": "hme100k", "in": 1078, "out": 31}
+{"image": "data/hme_images/67100.jpg", "truth": "= - a - 2c", "guess": "= -a - 2C", "source": "hme100k", "in": 1080, "out": 7}
+{"image": "data/hme_images/63579.jpg", "truth": "1 + 21 = 22", "guess": "| + 2 | = 22", "source": "hme100k", "in": 1095, "out": 9}
+{"image": "data/hme_images/9422.jpg", "truth": "> 0m^2 < 8k^2 + 4", "guess": "$\\Delta > 0, k^2 - 8k + 6$", "source": "hme100k", "in": 1074, "out": 17}
+{"image": "data/hme_images/13787.jpg", "truth": "2325 = (+ - 10b)", "guess": ") 3 ) 5 = ( ± 10 b )", "source": "hme100k", "in": 1090, "out": 14}
+{"image": "data/hme_images/76568.jpg", "truth": "S^L = ((5 - 7)^2 + (5 - 7)^2 + (5 - 7)^2 + (8 - 7)^2 + (9 - 7)^2) / (10)", "guess": "S^2 = \\frac{(5-7)^2+(5-7)^2+(5-7)^2+(8-7)^2+(9-7)^2}{10}", "source": "hme100k", "in": 1089, "out": 40}
+{"image": "data/hme_images/22644.jpg", "truth": "BE = sqrt(8^2 + 8^2) = 8sqrt(2)", "guess": "$BD = \\sqrt{8^2 + 8^2} = 8\\sqrt{2}$", "source": "hme100k", "in": 1134, "out": 23}
+{"image": "data/hme_images/57755.jpg", "truth": "(57 , 38) , (38 , 19)", "guess": "(57, 38), (38, 19)", "source": "hme100k", "in": 1090, "out": 16}
+{"image": "data/hme_images/33871.jpg", "truth": "kMH = 9/3", "guess": "KMH=\\frac{4}{3}", "source": "hme100k", "in": 1128, "out": 9}
+{"image": "data/hme_images/34227.jpg", "truth": "d _ n = (2h) / ((n + 1)(n + 4))", "guess": "dn = \\frac{2n}{(n+1)(n+4)}", "source": "hme100k", "in": 1126, "out": 16}
+{"image": "data/hme_images/74740.jpg", "truth": "x + 3x = 2 + 1 - 1", "guess": "x + 5x = 2 + 1", "source": "hme100k", "in": 1104, "out": 11}
+{"image": "data/hme_images/35330.jpg", "truth": "7 . 6/19 = 0 . 4m", "guess": "7.6 / 19 = 0.4 m", "source": "hme100k", "in": 1096, "out": 13}
+{"image": "data/hme_images/2333.jpg", "truth": "a^2 + b^2 = 5", "guess": "a+b^2=5", "source": "hme100k", "in": 1088, "out": 7}
+{"image": "data/hme_images/32349.jpg", "truth": "(1/5)(- 2) = 25(8/5x + (3) / (25)) - 2", "guess": "(\\frac{1}{5})(-2)=25(\\frac{8}{5}x+\\frac{3}{25})-2", "source": "hme100k", "in": 1064, "out": 29}
+{"image": "data/hme_images/72892.jpg", "truth": "2", "guess": "2", "source": "hme100k", "in": 1112, "out": 1}
+{"image": "data/hme_images/61200.jpg", "truth": "4 + 5 = 9", "guess": "4+5=9", "source": "hme100k", "in": 1128, "out": 5}
+{"image": "data/hme_images/50883.jpg", "truth": "49 = 7^2", "guess": "49 = 7^2", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/67352.jpg", "truth": "b + c < 0", "guess": "b + c < 0", "source": "hme100k", "in": 1126, "out": 6}
+{"image": "data/hme_images/54073.jpg", "truth": "(77 - 2) / 3 + 1 = 26", "guess": "(77-2)\\div3+1=26", "source": "hme100k", "in": 1089, "out": 13}
+{"image": "data/hme_images/15446.jpg", "truth": "2 、 PC > PB > PA", "guess": "2. $P_C > P_B > P_A$", "source": "hme100k", "in": 1119, "out": 15}
+{"image": "data/hme_images/39764.jpg", "truth": "38/3 = 122/3", "guess": "$38\\div3=12\\frac{2}{3}$", "source": "hme100k", "in": 1126, "out": 16}
+{"image": "data/hme_images/27586.jpg", "truth": "2((5y + 4) / (3) + (y - 1) / (4)) = 12(2 - (- 5y - 7) / (12))", "guess": "12(\\frac{5y+4}{3}+\\frac{y-1}{4})=12(2-\\frac{5y-7}{12})", "source": "hme100k", "in": 1130, "out": 35}
+{"image": "data/hme_images/69876.jpg", "truth": "40/2 = 20", "guess": "40÷2=20", "source": "hme100k", "in": 1116, "out": 7}
+{"image": "data/hme_images/10561.jpg", "truth": "P = m / V", "guess": "P = m / v", "source": "hme100k", "in": 1099, "out": 5}
+{"image": "data/hme_images/65946.jpg", "truth": "A = (69) / (4)", "guess": "A = 6 1/4", "source": "hme100k", "in": 1104, "out": 8}
+{"image": "data/hme_images/39952.jpg", "truth": "LHS = sqrt(3)", "guess": "LHS = \\sqrt{3}", "source": "hme100k", "in": 1095, "out": 8}
+{"image": "data/hme_images/56733.jpg", "truth": "88 - 81 = 7", "guess": "88 - 81 = 7", "source": "hme100k", "in": 1104, "out": 9}
+{"image": "data/hme_images/23948.jpg", "truth": "x _ 1 = - 4 * 2 = 2", "guess": "$x_1=-4\\quad x_2=2$", "source": "hme100k", "in": 1104, "out": 14}
+{"image": "data/hme_images/98565.jpg", "truth": "15000 * 10 = 150000(cm^3)", "guess": "15000 x 10 = 150000(cm3)", "source": "hme100k", "in": 1058, "out": 21}
+{"image": "data/hme_images/82245.jpg", "truth": "6sqrt(7) - 2", "guess": "6\\sqrt{7}-2", "source": "hme100k", "in": 1131, "out": 7}
+{"image": "data/hme_images/27871.jpg", "truth": "OB = OD , OC = OD", "guess": "OB=OD, OC=OD", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/10933.jpg", "truth": "y = (375) / (34)", "guess": "y = 375 / 34", "source": "hme100k", "in": 1116, "out": 10}
+{"image": "data/hme_images/65270.jpg", "truth": "20 + y = 60", "guess": "20+y=60", "source": "hme100k", "in": 1086, "out": 7}
+{"image": "data/hme_images/37447.jpg", "truth": "m = (1) / (10)b", "guess": "m = \\frac{1}{b} b", "source": "hme100k", "in": 1116, "out": 10}
+{"image": "data/hme_images/81946.jpg", "truth": "AB = sqrt(AC^2 + BC^2) = 5", "guess": "$AB=\\sqrt{AC^{2}+BC^{2}}=5$", "source": "hme100k", "in": 1104, "out": 15}
+{"image": "data/hme_images/28747.jpg", "truth": "sqrt(40) = 2sqrt(10)(m)", "guess": "F_{r0} = 2 \\pi d(m)", "source": "hme100k", "in": 1107, "out": 14}
+{"image": "data/hme_images/83386.jpg", "truth": ", AD / / BC , OB = OP", "guess": "AD||BC, OB=OD", "source": "hme100k", "in": 1128, "out": 7}
+{"image": "data/hme_images/3744.jpg", "truth": "2 * 100^2 = 20000", "guess": "2 x 100² = 20000", "source": "hme100k", "in": 1089, "out": 14}
+{"image": "data/hme_images/56549.jpg", "truth": "49 * 1 = 49", "guess": "49 x 1 = 49", "source": "hme100k", "in": 1084, "out": 9}
+{"image": "data/hme_images/97834.jpg", "truth": "((140 + 40)) / (180) / 2 = 90(kg)", "guess": "\\frac{(140+40)\\div2}{180}=90(kg)", "source": "hme100k", "in": 1126, "out": 22}
+{"image": "data/hme_images/51235.jpg", "truth": "= (69) / (48)", "guess": "=\\frac{69}{48}", "source": "hme100k", "in": 1113, "out": 9}
+{"image": "data/hme_images/52917.jpg", "truth": "6961 + 5 * 2 = 6971", "guess": "6961+5×2=6971", "source": "hme100k", "in": 1095, "out": 13}
+{"image": "data/hme_images/78940.jpg", "truth": "2a - 2b = 2(a - b)", "guess": "2a - 2b = 2(a - b)", "source": "hme100k", "in": 1116, "out": 14}
+{"image": "data/hme_images/57389.jpg", "truth": "293 / a * sb", "guess": "293 ÷ a . . . . . b", "source": "hme100k", "in": 1134, "out": 11}
+{"image": "data/hme_images/50237.jpg", "truth": "= - 2b + 3b - 3c - c + 3c + 1/2a - 3a", "guess": "=-2b+3b-x-c+3c+\\frac{1}{2}a-3a", "source": "hme100k", "in": 1116, "out": 24}
+{"image": "data/hme_images/31325.jpg", "truth": "2x - 2 < = q9", "guess": "$2x - 2 < 9$", "source": "hme100k", "in": 1074, "out": 10}
+{"image": "data/hme_images/96225.jpg", "truth": "x = 18/2", "guess": "x >= 18", "source": "hme100k", "in": 1080, "out": 5}
+{"image": "data/hme_images/21889.jpg", "truth": "sqrt(3)x + 3 = sqrt(2)x", "guess": "\\sqrt{3}x+3=\\sqrt{2}x", "source": "hme100k", "in": 1096, "out": 14}
+{"image": "data/hme_images/57638.jpg", "truth": "53/5 * s3", "guess": "53÷5-----3", "source": "hme100k", "in": 1140, "out": 6}
+{"image": "data/hme_images/29714.jpg", "truth": "56 . 52/3 = 18 . 84(cm^3", "guess": "$56.52 \\div 3 = 18.846 ( m^3$", "source": "hme100k", "in": 1080, "out": 23}
+{"image": "data/hme_images/21548.jpg", "truth": "6 * 2 . 7 * 0 . 06 = 0 . 972(m)", "guess": "$6 \\times 2.7 \\times 0.06 = 0.972 (\\text{cm})$", "source": "hme100k", "in": 1103, "out": 27}
+{"image": "data/hme_images/47894.jpg", "truth": "43 - 11 = 32", "guess": "43-1132", "source": "hme100k", "in": 1140, "out": 7}
+{"image": "data/hme_images/79354.jpg", "truth": "70 * 16 + 1200 = 2320(m)", "guess": "70 x 16 + 1200 = 320(m)", "source": "hme100k", "in": 1089, "out": 20}
+{"image": "data/hme_images/51016.jpg", "truth": "= - 3/2", "guess": "=-\\frac{3}{2}", "source": "hme100k", "in": 1131, "out": 7}
+{"image": "data/hme_images/23731.jpg", "truth": "432/46 = 90966/23 = 42", "guess": "432 ÷ 46 = 9 , 966 ÷ 23 = 42", "source": "hme100k", "in": 1128, "out": 23}
+{"image": "data/hme_images/43805.jpg", "truth": "l = 2sqrt(20 - 5) = 2sqrt(15)", "guess": "l = 2 \\sqrt{20-5} = 2 \\sqrt{15}", "source": "hme100k", "in": 1096, "out": 21}
+{"image": "data/hme_images/55204.jpg", "truth": "36", "guess": "36", "source": "hme100k", "in": 1097, "out": 2}
+{"image": "data/hme_images/15613.jpg", "truth": "4/5 * 25 = 20(cm", "guess": "\\frac{4}{5} \\times 25 = 20 \\text{ cm}", "source": "hme100k", "in": 1104, "out": 21}
+{"image": "data/hme_images/92704.jpg", "truth": "(44) / (73) = (z) / (7 . 3g)", "guess": "\\frac{44}{73}=\\frac{z}{739}", "source": "hme100k", "in": 1116, "out": 17}
+{"image": "data/hme_images/84024.jpg", "truth": "7(1/5m + 3n)", "guess": "7(\\frac{1}{5}m+3n)", "source": "hme100k", "in": 1124, "out": 13}
+{"image": "data/hme_images/32871.jpg", "truth": "(14) / (7) = 14/7 = 2", "guess": "\\frac{14}{7} = 14 \\div 7 = 2", "source": "hme100k", "in": 1078, "out": 19}
+{"image": "data/hme_images/82979.jpg", "truth": "(10) / (2) = 5", "guess": "\\frac{10}{t}=5", "source": "hme100k", "in": 1104, "out": 9}
+{"image": "data/hme_images/10131.jpg", "truth": "= ((x _ 1 + x _ 2)^2 - 2x _ 1x _ 2 + (x _ 1 + x _ 2)) / (x _ 1x _ 2 + (x _ 1 + x _ 2)) + 1 = (101) / (32)", "guess": "$$=\\frac{(x_1+x_2)^2-2x_1x_2+(x_1+x_2)+1}{x_1x_2+(x_1+x_2)+1} = \\frac{|0|}{32}$$", "source": "hme100k", "in": 1089, "out": 58}
+{"image": "data/hme_images/94296.jpg", "truth": "y _ 2 = 1/3", "guess": "1/2 = 1/3", "source": "hme100k", "in": 1116, "out": 8}
+{"image": "data/hme_images/53234.jpg", "truth": "3n - 1 = 110", "guess": "3n - 1 = 110", "source": "hme100k", "in": 1086, "out": 10}
+{"image": "data/hme_images/18465.jpg", "truth": "(x + 1) / (2) - (3x - 1) / (4) = 1", "guess": "\\frac{x+1}{2} - \\frac{3x-1}{4} = 1", "source": "hme100k", "in": 1078, "out": 23}
+{"image": "data/hme_images/71547.jpg", "truth": "= 1", "guess": "= |", "source": "hme100k", "in": 1116, "out": 2}
+{"image": "data/hme_images/84702.jpg", "truth": "800 * 5/4 = 1000(t)", "guess": "800 \\times 5 \\div 4 = 1000(t)", "source": "hme100k", "in": 1129, "out": 20}
+{"image": "data/hme_images/14703.jpg", "truth": "y = - 1/2x - 4", "guess": "y = -1/2 x - 4", "source": "hme100k", "in": 1144, "out": 10}
+{"image": "data/hme_images/59998.jpg", "truth": "2 + 1 = 3", "guess": "2+1=3", "source": "hme100k", "in": 1124, "out": 5}
+{"image": "data/hme_images/88219.jpg", "truth": "3 - x = 5/3(x^2 - 3x) .", "guess": "3 - x = \\frac{5}{3} (x^2 - 3x).", "source": "hme100k", "in": 1130, "out": 20}
+{"image": "data/hme_images/68889.jpg", "truth": "= 93", "guess": "=93", "source": "hme100k", "in": 1116, "out": 3}
+{"image": "data/hme_images/86003.jpg", "truth": "x = 7/9", "guess": "x = \\frac{7}{9}", "source": "hme100k", "in": 1105, "out": 9}
+{"image": "data/hme_images/90904.jpg", "truth": "1/6sqrt(13/5) * (- 5sqrt(33/5))", "guess": "\\frac{1}{6} \\sqrt{\\frac{3}{5}} \\times (-5 \\sqrt{3 \\frac{3}{5}})", "source": "hme100k", "in": 1112, "out": 31}
+{"image": "data/hme_images/37309.jpg", "truth": "5x + 9 = 5 * 3 + 9", "guess": "5x+9=5x3+24", "source": "hme100k", "in": 1078, "out": 11}
+{"image": "data/hme_images/18027.jpg", "truth": "(5) / (12) + (3) / (16) = (29) / (48)", "guess": "\\frac{5}{12} + \\frac{3}{16} = \\frac{29}{48}", "source": "hme100k", "in": 1084, "out": 27}
+{"image": "data/hme_images/13152.jpg", "truth": "y - (12) / (y) = 4", "guess": "y - 12/y = 4", "source": "hme100k", "in": 1084, "out": 10}
+{"image": "data/hme_images/85020.jpg", "truth": "OF + A7^- + + BO = AB", "guess": "07-tΔ7-+30=AB", "source": "hme100k", "in": 1130, "out": 11}
+{"image": "data/hme_images/54879.jpg", "truth": "25 - 17 = 8", "guess": "25-17=8", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/21554.jpg", "truth": "(m + 3)^1m + 2 ! = q0", "guess": "(m+3)^{|m|-2}\\neq0", "source": "hme100k", "in": 1112, "out": 12}
+{"image": "data/hme_images/7502.jpg", "truth": "(8) / (24) = 2/6 = 1/3", "guess": "\\frac{8}{24} = \\frac{2}{6} = \\frac{1}{3}", "source": "hme100k", "in": 1104, "out": 24}
+{"image": "data/hme_images/53716.jpg", "truth": "53/25 = 2 * s3", "guess": "53÷25=2•••3", "source": "hme100k", "in": 1080, "out": 10}
+{"image": "data/hme_images/88102.jpg", "truth": "x = 5/4", "guess": "x = 5/4", "source": "hme100k", "in": 1090, "out": 6}
+{"image": "data/hme_images/79003.jpg", "truth": "sqrt(2x - 1) > = q0", "guess": "\\sqrt{5x-4} \\ge 0", "source": "hme100k", "in": 1116, "out": 12}
+{"image": "data/hme_images/66691.jpg", "truth": "= - 171/5", "guess": "=-17", "source": "hme100k", "in": 1128, "out": 3}
+{"image": "data/hme_images/39677.jpg", "truth": "D = (m - 2) / (2)", "guess": "D=\\frac{m}{v}", "source": "hme100k", "in": 1090, "out": 8}
+{"image": "data/hme_images/72047.jpg", "truth": "= (13) / (10)", "guess": "-13 / -10", "source": "hme100k", "in": 1112, "out": 7}
+{"image": "data/hme_images/53618.jpg", "truth": "2/3 * 13 + 2/3 * 10 + 2/3", "guess": "\\frac{2}{3} \\times 13 + \\frac{2}{3} \\times 10 + \\frac{2}{3}", "source": "hme100k", "in": 1078, "out": 33}
+{"image": "data/hme_images/62659.jpg", "truth": "(2 + 6) * 0 = 0", "guess": "(2 + 6) x 0 = 0", "source": "hme100k", "in": 1112, "out": 12}
+{"image": "data/hme_images/72457.jpg", "truth": "(107 - 7) / 5 + 1 = 21", "guess": "(107-7)\\div 5+1=21", "source": "hme100k", "in": 1134, "out": 15}
+{"image": "data/hme_images/93624.jpg", "truth": "sqrt(2x - 4) - sqrt(x + 5) = 1", "guess": "\\sqrt{2x-4} - \\sqrt{x+5} = 1", "source": "hme100k", "in": 1089, "out": 19}
+{"image": "data/hme_images/72016.jpg", "truth": "(130 - 91) / m = * s0", "guess": "(130-91) \\div m = \\dots \\dots 0", "source": "hme100k", "in": 1124, "out": 18}
+{"image": "data/hme_images/55956.jpg", "truth": "= 2 * 5", "guess": "$\\simeq 2\\times 5$", "source": "hme100k", "in": 1080, "out": 9}
+{"image": "data/hme_images/87013.jpg", "truth": "x _ 2 = - 2 - sqrt(2)", "guess": "x_{2} = -2 - \\sqrt{2}", "source": "hme100k", "in": 1122, "out": 13}
+{"image": "data/hme_images/41446.jpg", "truth": "a _ 1 + a _ 2 + a _ 3 + a _ 4 + a _ 5 + a _ 6 + a _ 7 + a _ 8 + a _ 9 = . 0", "guess": "a_1+a_2+a_3+a_4+a_5+a_6+a_7+a_8+a_9=0", "source": "hme100k", "in": 1074, "out": 37}
+{"image": "data/hme_images/17824.jpg", "truth": "(a - 3) / (2) + (y - 2) / (3) = 4", "guess": "\\frac{a-3}{2} + \\frac{y-2}{3} = 4", "source": "hme100k", "in": 1096, "out": 22}
+{"image": "data/hme_images/70569.jpg", "truth": "= 1 * [ - 5 + (25) / (12) ] - 3", "guess": "= 1x [-5 + \\frac{25}{12}] - 3", "source": "hme100k", "in": 1074, "out": 19}
+{"image": "data/hme_images/54226.jpg", "truth": "245 / x * sa + 2", "guess": "245 = 7--- a+2", "source": "hme100k", "in": 1064, "out": 10}
+{"image": "data/hme_images/13384.jpg", "truth": "B(- 1 , - 2 , 0)", "guess": "$B(-1, -2, 0)$", "source": "hme100k", "in": 1129, "out": 11}
+{"image": "data/hme_images/63063.jpg", "truth": "981 - 500 = 481", "guess": "981 - 500 = 481", "source": "hme100k", "in": 1129, "out": 13}
+{"image": "data/hme_images/18536.jpg", "truth": "(2)S = 1/2 * CA * CB = 1/2 * AB * r", "guess": "(2) S = $\\frac{1}{2}$ x CA x CB = $\\frac{1}{2}$ $\\cdot$ AB $\\cdot$ h", "source": "hme100k", "in": 1091, "out": 32}
+{"image": "data/hme_images/66733.jpg", "truth": "y = 50", "guess": "y=30", "source": "hme100k", "in": 1124, "out": 4}
+{"image": "data/hme_images/59725.jpg", "truth": "1/4 / 1/6 = 11/2(21) / (4) - 11/2 = 33/4(h)", "guess": "$\\frac{1}{4} \\div \\frac{1}{6} - 3 \\frac{1}{2} \\cdot \\frac{2}{4} - 1 \\frac{1}{2} = 3 \\frac{3}{4} (x)$", "source": "hme100k", "in": 1080, "out": 58}
+{"image": "data/hme_images/22162.jpg", "truth": "4a - 5/2a < 5", "guess": "$4u-\\frac{5}{2}u<5$", "source": "hme100k", "in": 1129, "out": 14}
+{"image": "data/hme_images/61097.jpg", "truth": "410 + 350 = 760", "guess": "410 + 350 = 760", "source": "hme100k", "in": 1088, "out": 13}
+{"image": "data/hme_images/5451.jpg", "truth": "x^2 + 4xy + 4y^2 - (3x^2 - xy + 3xy - y^2) - 5y", "guess": "x^2+4xy+4y^2-(3x^2-xy+3xy-y^2)-5y", "source": "hme100k", "in": 1068, "out": 28}
+{"image": "data/hme_images/26911.jpg", "truth": "y = - 3/4x + b", "guess": "y = -\\frac{3}{4}x + b", "source": "hme100k", "in": 1088, "out": 12}
+{"image": "data/hme_images/10290.jpg", "truth": "2 - sqrt(3)", "guess": "2-\\sqrt{3}", "source": "hme100k", "in": 1080, "out": 6}
+{"image": "data/hme_images/60096.jpg", "truth": "1 *", "guess": "IX", "source": "hme100k", "in": 1124, "out": 1}
+{"image": "data/hme_images/77715.jpg", "truth": "2u - v = 7", "guess": "2u - v = 7", "source": "hme100k", "in": 1089, "out": 7}
+{"image": "data/hme_images/35706.jpg", "truth": "600/25 = (24)", "guess": "600 ÷ 25 = (24)", "source": "hme100k", "in": 1092, "out": 12}
+{"image": "data/hme_images/52149.jpg", "truth": "361 - 125 - 51 = 185", "guess": "361 - 125 - 51 = 185", "source": "hme100k", "in": 1116, "out": 17}
+{"image": "data/hme_images/92989.jpg", "truth": "3/2x + 2 = 2", "guess": "\\frac{3}{2}x+2=2", "source": "hme100k", "in": 1086, "out": 12}
+{"image": "data/hme_images/51137.jpg", "truth": "7 - 6 = 1", "guess": "7-b=7", "source": "hme100k", "in": 1090, "out": 5}
+{"image": "data/hme_images/13966.jpg", "truth": "3 . 2y^2 = 5 * 36^2 - 5 * 72y + 5y^2", "guess": "3. $2y^2 = 5 \\times 3b^2 - 5 \\times 72y + 5y^2$", "source": "hme100k", "in": 1103, "out": 33}
+{"image": "data/hme_images/16038.jpg", "truth": "1 . 5 * 0 . 4/1 . 5 * 0 . 4 = 0 . 16", "guess": "1.5 x 0.4 ÷ 1.5 x 0.4 = 0.16", "source": "hme100k", "in": 1102, "out": 24}
+{"image": "data/hme_images/75906.jpg", "truth": "x^2 = (1) / (16)", "guess": "x^2 = 1/T_b", "source": "hme100k", "in": 1088, "out": 10}
+{"image": "data/hme_images/35740.jpg", "truth": "(2 + 3k^2)x^2 + 12kx + 6 = 0", "guess": "(2+3k^2)x^2+12kx+6=0", "source": "hme100k", "in": 1080, "out": 19}
+{"image": "data/hme_images/52105.jpg", "truth": "26 = 13x", "guess": "26 = 13x", "source": "hme100k", "in": 1128, "out": 7}
+{"image": "data/hme_images/24932.jpg", "truth": "60 * 5 . 5 = 330km", "guess": "60 x 5.5 = 330 km", "source": "hme100k", "in": 1089, "out": 13}
+{"image": "data/hme_images/73091.jpg", "truth": "= 1 . 57", "guess": "= 1057", "source": "hme100k", "in": 1104, "out": 6}
+{"image": "data/hme_images/36364.jpg", "truth": "V = abh ; V = sh", "guess": "v = abh ; v = sh", "source": "hme100k", "in": 1088, "out": 7}
+{"image": "data/hme_images/78487.jpg", "truth": ": 200 * 100 = 20000(m^2)", "guess": "200 x 100 = 20000", "source": "hme100k", "in": 1068, "out": 15}
+{"image": "data/hme_images/92757.jpg", "truth": "2 + 3y = 5", "guess": "2+3y=5", "source": "hme100k", "in": 1088, "out": 6}
+{"image": "data/hme_images/3196.jpg", "truth": "x ! = q2k + x / 3", "guess": "x ≠ 2k + π/3", "source": "hme100k", "in": 1080, "out": 9}
+{"image": "data/hme_images/4495.jpg", "truth": "3/8 - 1/8 = 2/8 = 1/4", "guess": "\\frac{3}{8}-\\frac{1}{8}=\\frac{2}{8}=\\frac{1}{4}", "source": "hme100k", "in": 1080, "out": 25}
+{"image": "data/hme_images/98874.jpg", "truth": "(3 - 2x)^2 + (4 - x)^2 = (sqrt(5)x)^2", "guess": "(3 - x)^2 + (4 - x)^2 = (\\sqrt{5}x)^2", "source": "hme100k", "in": 1069, "out": 22}
+{"image": "data/hme_images/15079.jpg", "truth": "3000 = 3000cm", "guess": "3000 = 3000 cm", "source": "hme100k", "in": 1119, "out": 11}
+{"image": "data/hme_images/51636.jpg", "truth": "a _ 2 = 2", "guess": "$a_2 = 2$", "source": "hme100k", "in": 1102, "out": 8}
+{"image": "data/hme_images/98525.jpg", "truth": "1 . (6 * 2 + 6 * 4 + 4 * 2) * 2 = 88(cm^2)", "guess": "((6 x 2) + (6 x 4) + (4 x 2)) x 2 = 88 (cm^2)", "source": "hme100k", "in": 1069, "out": 32}
+{"image": "data/hme_images/15042.jpg", "truth": "a = 3 , b = 1 , c = - 1 , d = - 4", "guess": "$a = 3, b = 1, c = -1, d = -3,$", "source": "hme100k", "in": 1080, "out": 21}
+{"image": "data/hme_images/96746.jpg", "truth": "15 * 16 = 16 * 1525 * 7 * 4 = 25 * 4 * 7", "guess": "$15 \\times 16 = 16 \\times 15 \\quad 25 \\times 7 \\times 4 = 25 \\times 4 \\times 7$", "source": "hme100k", "in": 1050, "out": 43}
+{"image": "data/hme_images/59699.jpg", "truth": "18x - 6x =", "guess": "18x - 6x =", "source": "hme100k", "in": 1107, "out": 8}
+{"image": "data/hme_images/530.jpg", "truth": "3/5 [ 7/3x - 4 ] = 7/3x - 7", "guess": "\\frac{3}{5}[\\frac{7}{3}x-4] = \\frac{7}{3}x - 7", "source": "hme100k", "in": 1080, "out": 29}
+{"image": "data/hme_images/63703.jpg", "truth": "20 + y = 50", "guess": "20+y=50", "source": "hme100k", "in": 1124, "out": 7}
+{"image": "data/hme_images/19315.jpg", "truth": "x = (12) / (7)", "guess": "x = 12/5", "source": "hme100k", "in": 1112, "out": 7}
+{"image": "data/hme_images/74945.jpg", "truth": "(x) / (a + 2) + (y) / (b - 1) = 1", "guess": "\\frac{x}{a+2}+\\frac{y}{b-1}=1", "source": "hme100k", "in": 1104, "out": 18}
+{"image": "data/hme_images/70025.jpg", "truth": "c = a + 5", "guess": "C = oct 5", "source": "hme100k", "in": 1104, "out": 5}
+{"image": "data/hme_images/55996.jpg", "truth": "324 / x * s0", "guess": "324÷x……0", "source": "hme100k", "in": 1088, "out": 7}
+{"image": "data/hme_images/55382.jpg", "truth": "1000 - 848 = 152", "guess": "1000 - 848 = 152", "source": "hme100k", "in": 1102, "out": 14}
+{"image": "data/hme_images/44358.jpg", "truth": "(2x + 1) / (3) - x / 2 < = q1", "guess": "\\frac{2x+1}{3}-\\frac{x}{2}\\le 1", "source": "hme100k", "in": 1129, "out": 19}
+{"image": "data/hme_images/33544.jpg", "truth": "80 * 2 = 160(cm)60 * 2 = 120cm30 * 4 = 120cm", "guess": "80 x 2 = 160 cm 60 x 2 = 120 cm 30 x 4 = 120 cm", "source": "hme100k", "in": 1064, "out": 35}
+{"image": "data/hme_images/87377.jpg", "truth": "x = 4/3", "guess": "x = \\frac{4}{3}", "source": "hme100k", "in": 1104, "out": 9}
+{"image": "data/hme_images/44067.jpg", "truth": "6 * 8 = 48(cm^2)", "guess": "6 x 8 = 48 (cm²)", "source": "hme100k", "in": 1103, "out": 11}
+{"image": "data/hme_images/49808.jpg", "truth": "21 + 1 = 22", "guess": "21+1=22", "source": "hme100k", "in": 1112, "out": 7}
+{"image": "data/hme_images/58212.jpg", "truth": "8^2 = 64", "guess": "8^2 = 64", "source": "hme100k", "in": 1124, "out": 7}
+{"image": "data/hme_images/89009.jpg", "truth": "x = 0 . 1", "guess": "x = 0.1", "source": "hme100k", "in": 1099, "out": 6}
+{"image": "data/hme_images/51463.jpg", "truth": "1000 - 848 = 152", "guess": "1000-848=152", "source": "hme100k", "in": 1104, "out": 12}
+{"image": "data/hme_images/25137.jpg", "truth": "bc + b + 1 + (2cx) / (ac + c + 1) = 1", "guess": "bc+b+1+\\frac{acx}{ac+c+1}=1", "source": "hme100k", "in": 1080, "out": 18}
+{"image": "data/hme_images/95381.jpg", "truth": "3x + 11 = 1 + 2sqrt(5x - 4) + 5x - x", "guess": "3x+1 = 1 + 2\\sqrt{5+x} + 5-x", "source": "hme100k", "in": 1128, "out": 22}
+{"image": "data/hme_images/64556.jpg", "truth": "2030 - 2020 = 10", "guess": "2030 - 2020 = 10", "source": "hme100k", "in": 1104, "out": 14}
+{"image": "data/hme_images/67431.jpg", "truth": "(- 3/5) * (- 7/2) * (- 4/5) * 1/3", "guess": "$$(-\\frac{3}{5}) \\times (-\\frac{7}{2}) \\times (-\\frac{4}{5}) \\times \\frac{1}{3}$$", "source": "hme100k", "in": 1126, "out": 36}
+{"image": "data/hme_images/89725.jpg", "truth": "2y^2 + 2 + 4y - y^2 - y - 6 = 0", "guess": "2y^2+2+4y-y^2-y-6=0", "source": "hme100k", "in": 1134, "out": 19}
+{"image": "data/hme_images/47958.jpg", "truth": "33^2", "guess": "$33^2$", "source": "hme100k", "in": 1109, "out": 6}
+{"image": "data/hme_images/50958.jpg", "truth": "= 69", "guess": "= 69", "source": "hme100k", "in": 1107, "out": 4}
+{"image": "data/hme_images/51719.jpg", "truth": "= 36 - 235/6", "guess": "= 36 - 23 \\frac{5}{6}", "source": "hme100k", "in": 1096, "out": 15}
+{"image": "data/hme_images/6429.jpg", "truth": "x > - p / 4", "guess": "x > - \\frac{p}{q}", "source": "hme100k", "in": 1128, "out": 10}
+{"image": "data/hme_images/7429.jpg", "truth": "0 . 5 * 3000 = 1500(cm) = 15", "guess": "0.5 \\times 3000 = 1300(cm)", "source": "hme100k", "in": 1104, "out": 19}
+{"image": "data/hme_images/27348.jpg", "truth": "y = + - sqrt(3)", "guess": "y = ±√3", "source": "hme100k", "in": 1128, "out": 5}
+{"image": "data/hme_images/63131.jpg", "truth": "8", "guess": "8", "source": "hme100k", "in": 1104, "out": 1}
+{"image": "data/hme_images/93672.jpg", "truth": "BC = 2 - y", "guess": "BC = x - y", "source": "hme100k", "in": 1088, "out": 5}
+{"image": "data/hme_images/27427.jpg", "truth": "(18) / (48) = (10/6) / (48/6) = 3/8 , (30) / (76) < (1) / (48)", "guess": "$$\\frac{18}{48} = \\frac{18\\div 6}{48\\div 6} = \\frac{3}{8} = \\frac{30}{78} < \\frac{18}{48}$$", "source": "hme100k", "in": 1090, "out": 55}
+{"image": "data/hme_images/79586.jpg", "truth": "43 . 9kg > 43 . 6kg > 38 . 5kg", "guess": "$43.9\\text{ kg} > 43.6\\text{ kg} > 38.5\\text{ kg}$", "source": "hme100k", "in": 1047, "out": 32}
+{"image": "data/hme_images/52962.jpg", "truth": "100 = AB^2", "guess": "100 = AB²", "source": "hme100k", "in": 1078, "out": 6}
+{"image": "data/hme_images/14054.jpg", "truth": "(240) / (x)(x + 20) = 300", "guess": "\\frac{240}{x} (x+20) = 300", "source": "hme100k", "in": 1095, "out": 20}
+{"image": "data/hme_images/29337.jpg", "truth": "- (9x^2 - y^2) = 4x^2 - 12xy", "guess": "-(9x^2-y^2)=4x^2-12xy", "source": "hme100k", "in": 1054, "out": 18}
+{"image": "data/hme_images/16246.jpg", "truth": "x + 1 / x = 5/2", "guess": "x + \\frac{1}{x} = \\frac{5}{2}", "source": "hme100k", "in": 1128, "out": 17}
+{"image": "data/hme_images/38327.jpg", "truth": "(OE) / (OC) = (AO) / (DO)", "guess": "\\frac{OE}{OC} = \\frac{120}{50}", "source": "hme100k", "in": 1105, "out": 18}
+{"image": "data/hme_images/90985.jpg", "truth": "x = (7) / (12) - 3/8", "guess": "x = \\frac{7}{12} - \\frac{3}{8}", "source": "hme100k", "in": 1084, "out": 18}
+{"image": "data/hme_images/46853.jpg", "truth": "4 * 6 = 24", "guess": "4 x 6 = 24", "source": "hme100k", "in": 1128, "out": 8}
+{"image": "data/hme_images/67381.jpg", "truth": "= 1/2 - 1/8", "guess": "= \\frac{1}{2} - \\frac{1}{8}", "source": "hme100k", "in": 1102, "out": 16}
+{"image": "data/hme_images/91511.jpg", "truth": "(x) / (11) + (x) / (13) + (x) / (17) = 3 + (30) / (11) + (28) / (13) + (24) / (17)", "guess": "\\frac{x}{11}+\\frac{x}{13}+\\frac{x}{17}=3+\\frac{30}{11}+\\frac{28}{13}+\\frac{24}{17}", "source": "hme100k", "in": 1092, "out": 48}
+{"image": "data/hme_images/93989.jpg", "truth": "1/2 = (1 * 5)) / (2 * 5) = (5) / (10)", "guess": "1/2 = (1 x 5) / (2 x 5) = 5/10", "source": "hme100k", "in": 1140, "out": 23}
+{"image": "data/hme_images/13388.jpg", "truth": "y2 = - 1/2sqrt(10)", "guess": "y=-\\frac{1}{2}\\sqrt{10}", "source": "hme100k", "in": 1104, "out": 13}
+{"image": "data/hme_images/16620.jpg", "truth": "((x + 1)(- x + 1)) / ((- ax - 1)(ax - 1)) = 0", "guess": "$$\\frac{(x+1)(-x+1)}{(-ax-1)(ax-1)}=0$$", "source": "hme100k", "in": 1104, "out": 22}
+{"image": "data/hme_images/77304.jpg", "truth": "2x^2 + x = 2x^2 + 4x + 2", "guess": "2x^2+x=2x^2+4x+2", "source": "hme100k", "in": 1130, "out": 16}
+{"image": "data/hme_images/30310.jpg", "truth": "C * AF + 1/2OC * BE", "guess": "PL-AF + 1/2 OL-13E", "source": "hme100k", "in": 1077, "out": 13}
+{"image": "data/hme_images/19397.jpg", "truth": "(7 - 2y)^2 + 4y^2 - 7 + 2y + 2y = 24", "guess": "(7-2y)^2 + 4y^2 - 7 + 2y + 2y = 24", "source": "hme100k", "in": 1092, "out": 28}
+{"image": "data/hme_images/48085.jpg", "truth": "14 、 2 、 7", "guess": "142.7", "source": "hme100k", "in": 1128, "out": 5}
+{"image": "data/hme_images/25623.jpg", "truth": "(4a^2 - 9b^2) [ (2a - 3b)^2 + 12ab ] = 16a^4 - 81b^4", "guess": "$(4a^2 - 9b^2)[(2a - 3b)^2 + 12ab] = 16a^4 - 81b^4$", "source": "hme100k", "in": 1113, "out": 42}
+{"image": "data/hme_images/90327.jpg", "truth": "x < (25) / (8)", "guess": "x < \\frac{25}{8}", "source": "hme100k", "in": 1116, "out": 10}
+{"image": "data/hme_images/87165.jpg", "truth": "x = 1/5", "guess": "x = 1/5", "source": "hme100k", "in": 1104, "out": 6}
+{"image": "data/hme_images/25340.jpg", "truth": "0 < m < 1/4", "guess": "$x < m$", "source": "hme100k", "in": 1124, "out": 5}
+{"image": "data/hme_images/11669.jpg", "truth": "1/2 + 2(3 - a) = a - 3/2", "guess": "\\frac{1}{2} + 2(3-a) = a - \\frac{3}{2}", "source": "hme100k", "in": 1128, "out": 25}
+{"image": "data/hme_images/22775.jpg", "truth": "(40x) / (6) + (16) / (6) - (42 - 90x) / (6) = 0 - (130x - 26) / (6) =", "guess": "\\frac{40x}{6} + \\frac{18}{6} - \\frac{42 - 90x}{6} = 0 - \\frac{130x - 26}{6} =", "source": "hme100k", "in": 1047, "out": 51}
+{"image": "data/hme_images/18710.jpg", "truth": "y^2 + 10y + 25 - 3y - 2 = 0", "guess": "y^2+10y+25-3y-2=0", "source": "hme100k", "in": 1130, "out": 17}
+{"image": "data/hme_images/20680.jpg", "truth": "V = S / t = (1350) / (4 . 5) = 300km / h", "guess": "v=\\frac{s}{t}=\\frac{1350}{4.5}=300\\text{ km/h}", "source": "hme100k", "in": 1128, "out": 29}
+{"image": "data/hme_images/70456.jpg", "truth": "- x = - 1", "guess": "$\\hat{x}(-)$", "source": "hme100k", "in": 1126, "out": 6}
+{"image": "data/hme_images/72210.jpg", "truth": "53 - 3 = 50", "guess": "53-3=50", "source": "hme100k", "in": 1084, "out": 7}
+{"image": "data/hme_images/37951.jpg", "truth": "[ 4 * (- 2) ] - x - 5 * (- 2) = 0", "guess": "[4x(-2)]x-5x(-2)=0", "source": "hme100k", "in": 1129, "out": 14}
+{"image": "data/hme_images/66058.jpg", "truth": "= [ 5/8 - (3/6 + 2/6) * 3/4 ] * (23) / (16)", "guess": "= [ { 5 / 8 - ( 3 / 6 + 2 / 6 ) } \\times 3 / 4 ] \\times 2 3 / 1 6", "source": "hme100k", "in": 1122, "out": 42}
+{"image": "data/hme_images/86353.jpg", "truth": "35/80 = (35) / (80) = (7) / (16)", "guess": "35\\div80=\\frac{35}{80}=\\frac{7}{16}", "source": "hme100k", "in": 1080, "out": 22}
+{"image": "data/hme_images/26410.jpg", "truth": "x^2 + (1) / (x^2) + 2(x - 1 / x) = 1", "guess": "$x^2 + \\frac{1}{x^2} + 2\\left(x - \\frac{1}{x}\\right) = 1$", "source": "hme100k", "in": 1102, "out": 35}
+{"image": "data/hme_images/54333.jpg", "truth": "(130 - 91) / a = * s0", "guess": "(130-91)\\div a=\\dots 0", "source": "hme100k", "in": 1088, "out": 14}
+{"image": "data/hme_images/24242.jpg", "truth": "(- a + b) - (- a - b) - a", "guess": "(-a+b)-(-a-b)-a", "source": "hme100k", "in": 1092, "out": 11}
+{"image": "data/hme_images/41278.jpg", "truth": "5 * 5 = 25(dm^2)", "guess": "5 \\times 5 = 25 (dm^2)", "source": "hme100k", "in": 1077, "out": 14}
+{"image": "data/hme_images/67822.jpg", "truth": "- a = 1", "guess": "-a = 1", "source": "hme100k", "in": 1124, "out": 5}
+{"image": "data/hme_images/48076.jpg", "truth": "9101112", "guess": "9 10 11 12", "source": "hme100k", "in": 1116, "out": 10}
+{"image": "data/hme_images/77540.jpg", "truth": "f(x) = x^3 - 3x^2 + 2x", "guess": "f(x) = x^3 - 3x^2 + 2x", "source": "hme100k", "in": 1088, "out": 18}
+{"image": "data/hme_images/71047.jpg", "truth": "a = 3", "guess": "$a = 3$", "source": "hme100k", "in": 1088, "out": 6}
+{"image": "data/hme_images/19359.jpg", "truth": "sqrt((x - 2)^2 + 9) = sqrt((x + 4)^2) .", "guess": "\\frac{R-FC}{\\sqrt{(S-2)^{2}+9}}\\cdot\\sqrt{(S+4)^{2}}", "source": "hme100k", "in": 1078, "out": 27}
+{"image": "data/hme_images/56472.jpg", "truth": "(110 - 2) / 3 + 1 = 37", "guess": "(110 - 2) / 3 + 1 = 37", "source": "hme100k", "in": 1129, "out": 18}
+{"image": "data/hme_images/89990.jpg", "truth": "x^2 - 5/2x + 1 = 0", "guess": "x^2 - \\frac{5}{2}x + 1 = 0", "source": "hme100k", "in": 1122, "out": 18}
+{"image": "data/hme_images/84968.jpg", "truth": "(x + 1) / (2) - (5 - x) / (3) = 1", "guess": "\\frac{x+1}{2}-\\frac{5-x}{3}=1", "source": "hme100k", "in": 1112, "out": 18}
+{"image": "data/hme_images/71958.jpg", "truth": "3n = 111", "guess": "3n = 111", "source": "hme100k", "in": 1124, "out": 7}
+{"image": "data/hme_images/75792.jpg", "truth": "x _ 1 = 7/2 , x _ 2 = - 1", "guess": "x_1=\\frac{7}{2},x_2=-1", "source": "hme100k", "in": 1122, "out": 15}
+{"image": "data/hme_images/9381.jpg", "truth": "a ! = q + - 2", "guess": "$a \\neq \\pm 2$", "source": "hme100k", "in": 1104, "out": 9}
+{"image": "data/hme_images/28826.jpg", "truth": "x _ 3 = - 2 + sqrt(13)", "guess": "X_3 = -2 + \\sqrt{13}", "source": "hme100k", "in": 1078, "out": 13}
+{"image": "data/hme_images/42955.jpg", "truth": "(111) / (100) = (x) / (10g)", "guess": "\\frac{111}{100}=\\frac{x}{109}", "source": "hme100k", "in": 1124, "out": 19}
+{"image": "data/hme_images/28130.jpg", "truth": "1 / x + (1) / (x + 5) = 1/6", "guess": "文+x+5=6", "source": "hme100k", "in": 1124, "out": 7}
+{"image": "data/hme_images/1216.jpg", "truth": "P = W / t = (20J) / (5s) = 4w", "guess": "P = W/t = 20J/5s = 4W", "source": "hme100k", "in": 1134, "out": 17}
+{"image": "data/hme_images/40865.jpg", "truth": "(PG) / (PC) = sqrt(3)", "guess": "\\frac{PQ}{PC}=\\sqrt{3}", "source": "hme100k", "in": 1104, "out": 11}
+{"image": "data/hme_images/83994.jpg", "truth": "u + 6v = 1", "guess": "u+6v=1", "source": "hme100k", "in": 1124, "out": 6}
+{"image": "data/hme_images/9614.jpg", "truth": "(x - 3y)(x - y) = 0", "guess": "(x-3y)(x-y)=0", "source": "hme100k", "in": 1104, "out": 11}
+{"image": "data/hme_images/78619.jpg", "truth": "(x - a - b) / (c) + (x - b - c) / (a)", "guess": "\\frac{x-a-b}{c}+\\frac{x-b-c}{a}", "source": "hme100k", "in": 1086, "out": 21}
+{"image": "data/hme_images/38043.jpg", "truth": "0 . 5 < 0 . 501 < 0 . 51 < 0 . 511", "guess": "$0.5 \\le 0.501 < 0.51 < 0.511$", "source": "hme100k", "in": 1124, "out": 26}
+{"image": "data/hme_images/49124.jpg", "truth": "= 1/2 + 1/3 - 1/2 * 1/3", "guess": "=\\frac{1}{2}+\\frac{1}{3}-\\frac{1}{2}\\times\\frac{1}{3}", "source": "hme100k", "in": 1122, "out": 27}
+{"image": "data/hme_images/26584.jpg", "truth": "(m - 3)((3 - m) / (1 - 2m)) = 4", "guess": "(m-3)(\\frac{3-m}{1-2m})=4", "source": "hme100k", "in": 1074, "out": 17}
+{"image": "data/hme_images/80548.jpg", "truth": "- k^2 - 3k = 0", "guess": "-k^2-3k=0", "source": "hme100k", "in": 1095, "out": 9}
+{"image": "data/hme_images/72706.jpg", "truth": "83", "guess": "83", "source": "hme100k", "in": 1112, "out": 2}
+{"image": "data/hme_images/72936.jpg", "truth": "115 + y = 144", "guess": "15 + y = 144", "source": "hme100k", "in": 1128, "out": 9}
+{"image": "data/hme_images/6673.jpg", "truth": "200 + 100 + 200 = 500(t)", "guess": "200t+100+200=500t", "source": "hme100k", "in": 1102, "out": 17}
+{"image": "data/hme_images/73600.jpg", "truth": "= (11) / (7) +", "guess": "=\\frac{11}{7}+", "source": "hme100k", "in": 1116, "out": 8}
+{"image": "data/hme_images/89567.jpg", "truth": "(5 . 5 - 2 . 5)x + 48 * 5 . 5 = 480", "guess": "(5.5 - 2.5)x + 48 x 5.5 = 480", "source": "hme100k", "in": 1069, "out": 25}
+{"image": "data/hme_images/80276.jpg", "truth": "y = - 5/3 / 2", "guess": "y = -5 + \\frac{3}{2}", "source": "hme100k", "in": 1104, "out": 12}
+{"image": "data/hme_images/97221.jpg", "truth": "721/4 * 20 = 520", "guess": "$7\\frac{1}{4} \\times 20 = $", "source": "hme100k", "in": 1096, "out": 16}
+{"image": "data/hme_images/5377.jpg", "truth": "2/5 : 1/4 = 8/5", "guess": "2/5 : 1/4 = 8/5", "source": "hme100k", "in": 1095, "out": 13}
+{"image": "data/hme_images/91346.jpg", "truth": "2t + 2/3 < (3pi) / (2)", "guess": "2t + \\frac{z}{3} < \\frac{3z}{2}", "source": "hme100k", "in": 1124, "out": 19}
+{"image": "data/hme_images/21.jpg", "truth": "- (m + 2)^2 > = q0", "guess": "-(m+2)^2>=0", "source": "hme100k", "in": 1074, "out": 8}
+{"image": "data/hme_images/29233.jpg", "truth": "(BF) / (BE) = 3/9 = (CB) / (PB)", "guess": "$\\frac{BF}{BE} = \\frac{3}{4} - \\frac{1}{PB}$", "source": "hme100k", "in": 1105, "out": 23}
+{"image": "data/hme_images/23295.jpg", "truth": "E(x) = 240 * (1) / (36) + 300 * 1/9", "guess": "E(X) = 240 \\times \\frac{1}{36} + 300 \\times \\frac{1}{9}", "source": "hme100k", "in": 1077, "out": 33}
+{"image": "data/hme_images/60209.jpg", "truth": "[ 24 , 16 ] = 48", "guess": "[24, 16] = 48", "source": "hme100k", "in": 1112, "out": 12}
+{"image": "data/hme_images/822.jpg", "truth": "m > = q4", "guess": "m > 4", "source": "hme100k", "in": 1126, "out": 4}
+{"image": "data/hme_images/31965.jpg", "truth": "1/6x = - (19) / (6)", "guess": "\\frac{1}{6}x = -\\frac{19}{6}", "source": "hme100k", "in": 1128, "out": 17}
+{"image": "data/hme_images/96042.jpg", "truth": "2a _ 1 + 4d = (14) / (2)", "guess": "$2a_1+4d=\\frac{14}{3}$", "source": "hme100k", "in": 1104, "out": 16}
+{"image": "data/hme_images/23240.jpg", "truth": "2/3c^2 = 24", "guess": "-\\frac{2}{3}C^2=2W", "source": "hme100k", "in": 1107, "out": 13}
+{"image": "data/hme_images/38177.jpg", "truth": "G = mg = 6 * 10^3kg * 10N / kg = 6 * 10^4N", "guess": "G = mg = 6 \\times 10^3 \\, \\text{kg} \\times 10 \\, \\text{N/kg} = 6 \\times 10^4 \\, \\text{N}", "source": "hme100k", "in": 1102, "out": 48}
+{"image": "data/hme_images/14573.jpg", "truth": "1/2 : 1/3 = 1/4 : x", "guess": "1/2 : 1/3 = 1/4 : x", "source": "hme100k", "in": 1126, "out": 15}
+{"image": "data/hme_images/3055.jpg", "truth": "- x^2 - 3x", "guess": "-x^2-3x", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/28123.jpg", "truth": "b = 2", "guess": "b = 2", "source": "hme100k", "in": 1126, "out": 4}
+{"image": "data/hme_images/62071.jpg", "truth": "(2 + 6) * 0 = 0", "guess": "(2+6)x0=0", "source": "hme100k", "in": 1080, "out": 9}
+{"image": "data/hme_images/39171.jpg", "truth": "3 . 14 * 5^2 = 78 . 5cm^2", "guess": "$3.14 \\times 5^2 = 78.5 \\text{ cm}^2$", "source": "hme100k", "in": 1069, "out": 24}
+{"image": "data/hme_images/54806.jpg", "truth": "= 27", "guess": "=27", "source": "hme100k", "in": 1116, "out": 3}
+{"image": "data/hme_images/1756.jpg", "truth": "(1)BD = k * EC", "guess": "$BD = k \\cdot EC$", "source": "hme100k", "in": 1128, "out": 8}
+{"image": "data/hme_images/61292.jpg", "truth": "77 - 11 = 66", "guess": "77 - 11 = 66", "source": "hme100k", "in": 1080, "out": 10}
+{"image": "data/hme_images/64697.jpg", "truth": "8 - 3 < = qx < = q5", "guess": "8 -3 ≤ x ≤ 5", "source": "hme100k", "in": 1112, "out": 8}
+{"image": "data/hme_images/98913.jpg", "truth": "5/6 [ 2/5x + (12) / (5) - x ] + 3 = x - 2", "guess": "\\frac{1}{6}[\\frac{2}{5}x+\\frac{12}{5}-x]+3=x-2", "source": "hme100k", "in": 1074, "out": 29}
+{"image": "data/hme_images/57395.jpg", "truth": "337 - 229 = 108", "guess": "337 - 229 = 108", "source": "hme100k", "in": 1119, "out": 13}
+{"image": "data/hme_images/39071.jpg", "truth": "x + a = 2x - 4 - 2sqrt(2x - 4) + 1", "guess": "x+a = 2x-4 - 2\\sqrt{2x-4+1}", "source": "hme100k", "in": 1056, "out": 22}
+{"image": "data/hme_images/87963.jpg", "truth": "ly _ 3 = 4/3", "guess": "$y_{3} = \\frac{4}{3}$", "source": "hme100k", "in": 1082, "out": 13}
+{"image": "data/hme_images/7604.jpg", "truth": "7x - 3x = (25) / (15)", "guess": "$7x - 3x = \\frac{28}{15}$", "source": "hme100k", "in": 1086, "out": 17}
+{"image": "data/hme_images/34168.jpg", "truth": "alpha(x - 1) - a = 0", "guess": "a(x-1)-a=0", "source": "hme100k", "in": 1088, "out": 9}
+{"image": "data/hme_images/48004.jpg", "truth": "324 , 16 , 54", "guess": "324 \\ 6.54", "source": "hme100k", "in": 1129, "out": 9}
+{"image": "data/hme_images/9588.jpg", "truth": "2/1x = 4/3", "guess": "\\frac{2}{1}x=\\frac{4}{3}", "source": "hme100k", "in": 1080, "out": 15}
+{"image": "data/hme_images/92870.jpg", "truth": "2x^2 + x - (2x - 1)^2 = - 13", "guess": "2x^2+x-(2x-1)^2=-13", "source": "hme100k", "in": 1092, "out": 16}
+{"image": "data/hme_images/9206.jpg", "truth": "(240) / (6) = 40", "guess": "240 - 140 / 5", "source": "hme100k", "in": 1124, "out": 11}
+{"image": "data/hme_images/28619.jpg", "truth": "6x - 6 - 24 = 8x +", "guess": "$6x - 6 - 24 = 8x$", "source": "hme100k", "in": 1080, "out": 15}
+{"image": "data/hme_images/25793.jpg", "truth": "4y^2 - sqrt(2)y - 8y + sqrt(2) = 0", "guess": "4y^2-\\sqrt{2}y-8y+\\sqrt{2}=0", "source": "hme100k", "in": 1103, "out": 19}
+{"image": "data/hme_images/40924.jpg", "truth": "(7) / (10) > 2/5", "guess": "\\frac{4}{10}>\\frac{2}{5}", "source": "hme100k", "in": 1124, "out": 14}
+{"image": "data/hme_images/94129.jpg", "truth": "t = 3", "guess": "t=3", "source": "hme100k", "in": 1104, "out": 3}
+{"image": "data/hme_images/5201.jpg", "truth": "1/3 * 10^2 * 3 . 14 * 9 = 942(cm^3)", "guess": "$\\frac{1}{3} \\times 10^{2} \\times 3.14 \\times 9 = 942 (\\text{cm}^{3})$", "source": "hme100k", "in": 1088, "out": 38}
+{"image": "data/hme_images/79189.jpg", "truth": "4 . 506 < 4 . 56 < 4 . 565 < 5 . 65", "guess": "4.506 < 4.56 < 4.565 < 5.65", "source": "hme100k", "in": 1135, "out": 24}
+{"image": "data/hme_images/51474.jpg", "truth": "- 6^2 * (- 11/2)^2 - 3^2 / (- 11/2)^2 * (- 3)", "guess": "-6^2\\times(-1\\frac{1}{2})^2-3^2\\div(-1\\frac{1}{2})^2\\times(-3)", "source": "hme100k", "in": 1116, "out": 37}
+{"image": "data/hme_images/34998.jpg", "truth": "(10 + 7 - 5) / (17) = 12", "guess": "10+7-5=12", "source": "hme100k", "in": 1102, "out": 9}
+{"image": "data/hme_images/20721.jpg", "truth": "(a _ n) / (a _ n - 1) = (n) / (n - 1) , (a _ n - 1) / (a _ n - 2) = (n - 1) / (n - 2 .)", "guess": "$\\frac{a_n}{a_{n-1}} = \\frac{n}{n-1}, \\frac{a_{n-1}}{a_{n-2}} = \\frac{n-1}{n-2}$", "source": "hme100k", "in": 1060, "out": 50}
+{"image": "data/hme_images/44406.jpg", "truth": "8 / (10) / (9)", "guess": "$8 \\div \\frac{10}{9}$", "source": "hme100k", "in": 1090, "out": 12}
+{"image": "data/hme_images/91538.jpg", "truth": "(AM) / (AE) = (AC) / (AM)", "guess": "$\\frac{\\partial M}{AE} = \\frac{\\partial C}{\\partial M}$", "source": "hme100k", "in": 1116, "out": 18}
+{"image": "data/hme_images/10248.jpg", "truth": "GF^2 + CF^2 = CG^2", "guess": "GF^2 + CF^2 = CG^2", "source": "hme100k", "in": 1060, "out": 11}
+{"image": "data/hme_images/92397.jpg", "truth": "51/2 - 3 = a + 1/4", "guess": "$5\\frac{1}{2}-3=a+\\frac{1}{4}$", "source": "hme100k", "in": 1088, "out": 19}
+{"image": "data/hme_images/2571.jpg", "truth": "DM = 1/2BE", "guess": "DM = \\frac{1}{2}BE", "source": "hme100k", "in": 1104, "out": 10}
+{"image": "data/hme_images/33408.jpg", "truth": "2 * 2 = 4dm^2", "guess": "2 x 2 = 4 dm²", "source": "hme100k", "in": 1112, "out": 9}
+{"image": "data/hme_images/56471.jpg", "truth": "300 / x * sy", "guess": "300 ÷ x ....... y", "source": "hme100k", "in": 1102, "out": 7}
+{"image": "data/hme_images/54924.jpg", "truth": "245 - 2 = 243", "guess": "245 - 2 = 243", "source": "hme100k", "in": 1064, "out": 11}
+{"image": "data/hme_images/17082.jpg", "truth": "(3x - x^2) / (x^2 - 1) + (1) / (1 - x) = 2", "guess": "\\frac{3x-x^2}{x^2-1}+\\frac{1}{1-x}=2", "source": "hme100k", "in": 1096, "out": 25}
+{"image": "data/hme_images/31808.jpg", "truth": "1/2x - 5 < = q3 - 3/2x", "guess": "\\frac{1}{2}x - 5 \\le 3 - \\frac{3}{2}x", "source": "hme100k", "in": 1096, "out": 24}
+{"image": "data/hme_images/79718.jpg", "truth": "(m + n) / (m) + (9m) / (n) * = 1 + n / m + (9m) / (n) > = q1 + b", "guess": "\\frac{m+n}{m}+\\frac{9m}{n}=1+\\frac{n}{m}+\\frac{9m}{n}\\ge1+6", "source": "hme100k", "in": 1130, "out": 35}
+{"image": "data/hme_images/83083.jpg", "truth": "(AF) / (AC) = 1/3", "guess": "\\frac{AF}{AC}=\\frac{1}{3}", "source": "hme100k", "in": 1099, "out": 13}
+{"image": "data/hme_images/12463.jpg", "truth": "(12) / (9) = 4/3", "guess": "\\frac{12}{9} = \\frac{4}{3}", "source": "hme100k", "in": 1116, "out": 16}
+{"image": "data/hme_images/62619.jpg", "truth": "44 - 1 = 43x + 8", "guess": "441 = 43x + 8", "source": "hme100k", "in": 1103, "out": 11}
+{"image": "data/hme_images/78359.jpg", "truth": "x - 3 + 6x = 9/4", "guess": "x - 3 + 6x = \\frac{9}{4}", "source": "hme100k", "in": 1086, "out": 16}
+{"image": "data/hme_images/75918.jpg", "truth": "y = - 7/5", "guess": "y = - 7/5", "source": "hme100k", "in": 1105, "out": 7}
+{"image": "data/hme_images/12793.jpg", "truth": "k = E / h = (mg) / (R)", "guess": "k=\\frac{F}{h}=\\frac{mg}{R}", "source": "hme100k", "in": 1084, "out": 14}
+{"image": "data/hme_images/15742.jpg", "truth": "(1) / (10) / 1/5 = 1/2", "guess": "\\frac{1}{10} \\div \\frac{1}{5} = \\frac{1}{2}", "source": "hme100k", "in": 1126, "out": 25}
+{"image": "data/hme_images/42772.jpg", "truth": "133dm^3 = ((133)) / ((1000))m^3", "guess": "$133 dm^3 = \\frac{(133)}{(1000)} m^3$", "source": "hme100k", "in": 1089, "out": 24}
+{"image": "data/hme_images/22611.jpg", "truth": "42/2)^2 * 3 . 14 * 20 = 22 . 608(mL)", "guess": "(42 \\div 2)^2 \\times 3.14 \\times 20 = 27608\\text{ cm}^3", "source": "hme100k", "in": 1054, "out": 34}
+{"image": "data/hme_images/74043.jpg", "truth": "y = 7", "guess": "y=7", "source": "hme100k", "in": 1104, "out": 3}
+{"image": "data/hme_images/18243.jpg", "truth": "y = 1/2", "guess": "y = \\frac{1}{2}", "source": "hme100k", "in": 1124, "out": 9}
+{"image": "data/hme_images/92886.jpg", "truth": "(AB) / (AD) = (DC) / (OD)", "guess": "\\frac{AB}{AD} = \\frac{OC}{OD}", "source": "hme100k", "in": 1124, "out": 15}
+{"image": "data/hme_images/39294.jpg", "truth": "b^2 - 4ac > 10", "guess": "$b^2-4ac > 0$", "source": "hme100k", "in": 1095, "out": 11}
+{"image": "data/hme_images/53366.jpg", "truth": "3n = 111", "guess": "3n = 111", "source": "hme100k", "in": 1104, "out": 7}
+{"image": "data/hme_images/83801.jpg", "truth": "9y = 3", "guess": "$4y = 3$", "source": "hme100k", "in": 1128, "out": 7}
+{"image": "data/hme_images/62828.jpg", "truth": "= 4/3", "guess": "=\\frac{4}{3}", "source": "hme100k", "in": 1140, "out": 7}
+{"image": "data/hme_images/63343.jpg", "truth": "71 - 33 = 38", "guess": "71 - 33 = 38", "source": "hme100k", "in": 1140, "out": 10}
+{"image": "data/hme_images/61233.jpg", "truth": "= (10) / (8) - 1/8 - 6/8", "guess": "=\\frac{16}{8}-\\frac{7}{8}-\\frac{6}{8}", "source": "hme100k", "in": 1104, "out": 20}
+{"image": "data/hme_images/57379.jpg", "truth": "10/5 = 2", "guess": "10 ÷ 5 = 2", "source": "hme100k", "in": 1080, "out": 8}
+{"image": "data/hme_images/48279.jpg", "truth": "540", "guess": "540", "source": "hme100k", "in": 1140, "out": 3}
+{"image": "data/hme_images/42557.jpg", "truth": "34/5 = ((19)) / ((5))", "guess": "$3\\frac{4}{5}=\\frac{(19)}{(5)}$", "source": "hme100k", "in": 1104, "out": 16}
+{"image": "data/hme_images/46781.jpg", "truth": "= 3", "guess": "=3", "source": "hme100k", "in": 1086, "out": 2}
+{"image": "data/hme_images/31226.jpg", "truth": "x = (3) / (28) *", "guess": "x = 3/28", "source": "hme100k", "in": 1105, "out": 7}
+{"image": "data/hme_images/20222.jpg", "truth": "x = 1(7) / (13)", "guess": "x = 1 \\frac{7}{13}", "source": "hme100k", "in": 1095, "out": 12}
+{"image": "data/hme_images/88736.jpg", "truth": "(a + 3)(a - b)", "guess": "(a+b)(a-b)", "source": "hme100k", "in": 1080, "out": 9}
+{"image": "data/hme_images/83229.jpg", "truth": "= 6400 + 2200 + 400 + 1000 = 10000(cm^2)", "guess": "= 6400 + 2200 + 400 + 1000 = 10000 (cm²)", "source": "hme100k", "in": 1095, "out": 33}
+{"image": "data/hme_images/9413.jpg", "truth": "1/2 : 1/3 = 3/2", "guess": "\\frac{1}{2} : \\frac{1}{3} = \\frac{3}{2}", "source": "hme100k", "in": 1107, "out": 23}
+{"image": "data/hme_images/39006.jpg", "truth": "3 * 2 * 4 * 2 = 48(m^3)", "guess": "3 × 2 × 4 × 2 = 48 cm³", "source": "hme100k", "in": 1064, "out": 16}
+{"image": "data/hme_images/83933.jpg", "truth": "(OH) / (EA) = (OB) / (EC) = 1/2", "guess": "\\frac{OH}{EH}=\\frac{OB}{EC}=\\frac{1}{2}", "source": "hme100k", "in": 1112, "out": 19}
+{"image": "data/hme_images/50686.jpg", "truth": "b + a = 9", "guess": "bza=9", "source": "hme100k", "in": 1095, "out": 4}
+{"image": "data/hme_images/71110.jpg", "truth": "b = a + 4", "guess": "b = a + 4", "source": "hme100k", "in": 1124, "out": 6}
+{"image": "data/hme_images/48544.jpg", "truth": "74 - 2 = 72", "guess": "74 - 2 = 72", "source": "hme100k", "in": 1122, "out": 9}
+{"image": "data/hme_images/316.jpg", "truth": "73 - 7 = 66", "guess": "73-7=66", "source": "hme100k", "in": 1095, "out": 7}
+{"image": "data/hme_images/75920.jpg", "truth": "(x - 1) / (4) - 1 = (2x + 1) / (6)", "guess": "\\frac{x-1}{4}-1=\\frac{2x+1}{6}", "source": "hme100k", "in": 1119, "out": 20}
+{"image": "data/hme_images/78787.jpg", "truth": "0 . 75 * 2 = 1 . 5(m^2)", "guess": "$0.75 \\times 2 = 1.5\\text{ cm}^2)$", "source": "hme100k", "in": 1128, "out": 21}
+{"image": "data/hme_images/14582.jpg", "truth": "2/5x = 3/4 * 1/2", "guess": "\\frac{2}{5}x = \\frac{3}{4}\\times\\frac{1}{2}", "source": "hme100k", "in": 1126, "out": 24}
+{"image": "data/hme_images/93799.jpg", "truth": "8/34(1 + 2y + y^2) - y^2 = 4", "guess": "$4(1+2y+y^2)-y^2=4$", "source": "hme100k", "in": 1116, "out": 18}
+{"image": "data/hme_images/73988.jpg", "truth": "(x + 1) / 3 * s0", "guess": "(x+1)^3.....。", "source": "hme100k", "in": 1064, "out": 8}
+{"image": "data/hme_images/84870.jpg", "truth": "x + 1 = - 4", "guess": "x + 1 = -4", "source": "hme100k", "in": 1122, "out": 7}
+{"image": "data/hme_images/24573.jpg", "truth": "AD = AB + AD = 6", "guess": "AD = AB + AD = 6", "source": "hme100k", "in": 1064, "out": 8}
+{"image": "data/hme_images/86327.jpg", "truth": "x = (2 - 2k)x + k", "guess": "y = (2 - 2k)x + k", "source": "hme100k", "in": 1060, "out": 12}
+{"image": "data/hme_images/65822.jpg", "truth": "c - b > 0", "guess": "c-b>0", "source": "hme100k", "in": 1122, "out": 5}
+{"image": "data/hme_images/14291.jpg", "truth": "35 * (4) / (25) = (35 * 4) / (25) = (140) / (25) = (28) / (5)", "guess": "35 \\times \\frac{4}{25} = \\frac{35 \\times 4}{25} = \\frac{140}{25} = \\frac{28}{5}", "source": "hme100k", "in": 1060, "out": 46}
+{"image": "data/hme_images/91276.jpg", "truth": "3/2x^3y^2 - 6x^2y^2 + 3xy^3", "guess": "\\frac{3}{2}x^3y^2-6x^2y^2+3xy^3", "source": "hme100k", "in": 1074, "out": 26}
+{"image": "data/hme_images/60139.jpg", "truth": "500 / b * sa", "guess": "500 ÷ b = a", "source": "hme100k", "in": 1080, "out": 7}
+{"image": "data/hme_images/78305.jpg", "truth": "24 - 12 = 12(mL)", "guess": "24 - 12 = 12 (mL)", "source": "hme100k", "in": 1056, "out": 13}
+{"image": "data/hme_images/50824.jpg", "truth": "y = 7", "guess": "y = 7", "source": "hme100k", "in": 1128, "out": 4}
+{"image": "data/hme_images/60632.jpg", "truth": "195 - 19 = 176", "guess": "1.95-19=1.76", "source": "hme100k", "in": 1112, "out": 12}
+{"image": "data/hme_images/1382.jpg", "truth": "144 * 5 = 576(m^2)", "guess": "$144 \\times 5 = 720 \\text{ cm}^2$", "source": "hme100k", "in": 1077, "out": 20}
+{"image": "data/hme_images/75847.jpg", "truth": "4 * 3 * 3 = 36(cm^3)", "guess": "$4 \\times 3 \\times 3 = 36(\\text{cm}^3)$", "source": "hme100k", "in": 1064, "out": 21}
+{"image": "data/hme_images/65490.jpg", "truth": "a / 8 * s3", "guess": "$a \\div 8 \\dots 3$", "source": "hme100k", "in": 1086, "out": 11}
+{"image": "data/hme_images/38515.jpg", "truth": "3x - 2 = (3 + sqrt(x + 13))^2", "guess": "3x - 2 = (3 + \\sqrt{x + 3})^2", "source": "hme100k", "in": 1103, "out": 18}
+{"image": "data/hme_images/22113.jpg", "truth": "(5) / (3V) - (3) / (2v) = (1) / (6V)", "guess": "\\frac{5}{3v} - \\frac{3}{2v} = \\frac{1}{6v}", "source": "hme100k", "in": 1088, "out": 26}
+{"image": "data/hme_images/34074.jpg", "truth": "OG = 1/2x", "guess": "$94 = \\xi x$", "source": "hme100k", "in": 1124, "out": 8}
+{"image": "data/hme_images/9683.jpg", "truth": "a^2 + b^2 > = q2ab", "guess": "a^2+b^2\\geq 2ab", "source": "hme100k", "in": 1122, "out": 12}
+{"image": "data/hme_images/92305.jpg", "truth": "x = - 2/9", "guess": "x=-\\frac{2}{7}", "source": "hme100k", "in": 1126, "out": 8}
+{"image": "data/hme_images/66664.jpg", "truth": "A : - 1 + 3 * 7 = 20", "guess": "A:4+3x7=20", "source": "hme100k", "in": 1112, "out": 10}
+{"image": "data/hme_images/25846.jpg", "truth": "e = m / v", "guess": "\\rho = \\frac{m}{v}", "source": "hme100k", "in": 1116, "out": 10}
+{"image": "data/hme_images/73483.jpg", "truth": "23", "guess": "23", "source": "hme100k", "in": 1090, "out": 2}
+{"image": "data/hme_images/51007.jpg", "truth": "= 4 + 3 - 6 + 9", "guess": "= 4 + 3 - 6 + 9", "source": "hme100k", "in": 1112, "out": 12}
+{"image": "data/hme_images/50173.jpg", "truth": "(324 - 216) / a * s0", "guess": "(324 - 216) \\div 9 = 0", "source": "hme100k", "in": 1102, "out": 17}
+{"image": "data/hme_images/40311.jpg", "truth": "x _ 2 = - 5 , x _ 3 = - 2 , x _ 4 = - 1", "guess": "$x_2=-5, x_3=-2, x_4=-1$", "source": "hme100k", "in": 1068, "out": 19}
+{"image": "data/hme_images/73558.jpg", "truth": "x : 1 、 2 、 7 、 14", "guess": "$x: 1, 2, 7, 14$", "source": "hme100k", "in": 1080, "out": 16}
+{"image": "data/hme_images/29089.jpg", "truth": "(- 1) / (2) - m = (- 3) / (3) - 5/6", "guess": "\\frac{-1}{2}-m=\\frac{-3}{3}-\\frac{5}{6}", "source": "hme100k", "in": 1088, "out": 21}
+{"image": "data/hme_images/86694.jpg", "truth": "0 < = q6x + 10 * 10(x - 1) < 6", "guess": "$0 \\leq 6x + 10 - b(x+1) < 6$", "source": "hme100k", "in": 1068, "out": 22}
+{"image": "data/hme_images/31668.jpg", "truth": "x - 1 < 2x - 8", "guess": "x < 2x - 8", "source": "hme100k", "in": 1078, "out": 8}
+{"image": "data/hme_images/54670.jpg", "truth": "= 44", "guess": "24", "source": "hme100k", "in": 1082, "out": 2}
+{"image": "data/hme_images/12282.jpg", "truth": "0 . 65x - 0 . 65 = 0 . 37x + 0 . 37 - 0 . 18", "guess": "$0.65x - 0.65 = 0.37x + 0.37 - 0.18$", "source": "hme100k", "in": 1074, "out": 32}
+{"image": "data/hme_images/70581.jpg", "truth": "2012/27 * s14", "guess": "2012÷24.....14", "source": "hme100k", "in": 1122, "out": 10}
+{"image": "data/hme_images/37621.jpg", "truth": "x _ 1 = 2 , x _ 2 =", "guess": "x_1=2, x_2=", "source": "hme100k", "in": 1088, "out": 10}
+{"image": "data/hme_images/62302.jpg", "truth": "1 * (3 - 3) = 0", "guess": "1 x (3-3) = 0", "source": "hme100k", "in": 1096, "out": 10}
+{"image": "data/hme_images/24382.jpg", "truth": "(6/2)^2 * 3 . 14 * 6 * 1/3 = 56 . 52(dm^3)", "guess": "$(6\\div2)^{2}\\times3.14\\times6\\times\\frac{1}{6}=56.52(\\text{dm}^{3})$", "source": "hme100k", "in": 1113, "out": 37}
+{"image": "data/hme_images/2961.jpg", "truth": "925/5 =", "guess": "925 ÷ 5 =", "source": "hme100k", "in": 1086, "out": 7}
+{"image": "data/hme_images/62960.jpg", "truth": "5/8 : (15) / (2) = 1 : 12", "guess": "\\frac{5}{8}:\\frac{15}{2}=1:12", "source": "hme100k", "in": 1107, "out": 18}
+{"image": "data/hme_images/27701.jpg", "truth": "y = (12) / (7)", "guess": "y = 12 / 7", "source": "hme100k", "in": 1124, "out": 8}
+{"image": "data/hme_images/47410.jpg", "truth": "26", "guess": "26", "source": "hme100k", "in": 1104, "out": 2}
+{"image": "data/hme_images/37191.jpg", "truth": "0 . 5 < 0 . 501 < 0 . 51 < 0 . 511", "guess": "$0.5 < 0.501 < 0.51 < 0.511$", "source": "hme100k", "in": 1091, "out": 25}
+{"image": "data/hme_images/34445.jpg", "truth": "x ! = q1x = - 3C2/3", "guess": "$x \\neq 1 \\quad x = -3 \\quad ( \\quad )^2$", "source": "hme100k", "in": 1116, "out": 21}
+{"image": "data/hme_images/63396.jpg", "truth": "6 + 6 + 6 = 18", "guess": "b + b + b = 18", "source": "hme100k", "in": 1080, "out": 9}
+{"image": "data/hme_images/62103.jpg", "truth": "6 * 66 = 396", "guess": "6 x 66 = 396", "source": "hme100k", "in": 1122, "out": 10}
+{"image": "data/hme_images/281.jpg", "truth": "x > = q2", "guess": "$x > 2$", "source": "hme100k", "in": 1102, "out": 6}
+{"image": "data/hme_images/67112.jpg", "truth": "= 72 / (- 33/5) = - (72 / (18) / (5)) = - 20", "guess": "= 72 \\div (-\\frac{18}{5}) = -(72 \\div \\frac{18}{5}) = -20", "source": "hme100k", "in": 1116, "out": 32}
+{"image": "data/hme_images/38937.jpg", "truth": "150 - 25 = 125(cm^2)", "guess": "150 - 25 = 125 (cm2)", "source": "hme100k", "in": 1144, "out": 16}
+{"image": "data/hme_images/31815.jpg", "truth": "m = + - 1", "guess": "m = ±1", "source": "hme100k", "in": 1095, "out": 4}
+{"image": "data/hme_images/48842.jpg", "truth": "3232", "guess": "3732", "source": "hme100k", "in": 1124, "out": 4}
+{"image": "data/hme_images/10859.jpg", "truth": "x - 10 = 2sqrt(x + 5)", "guess": "x+10 = 2\\sqrt{x+7}", "source": "hme100k", "in": 1074, "out": 14}
+{"image": "data/hme_images/15539.jpg", "truth": "x _ 1 = 4 , x _ 2 = - (11) / (4)", "guess": "$x_1=4, x_2=-\\frac{11}{4}$", "source": "hme100k", "in": 1080, "out": 18}
+{"image": "data/hme_images/48365.jpg", "truth": "1234567", "guess": "1 2 3 4 5 6 7", "source": "hme100k", "in": 1130, "out": 13}
+{"image": "data/hme_images/85226.jpg", "truth": "x^2 - 5/2x + (25) / (16) = (1) / (16)", "guess": "x^2-\\frac{5}{2}x+\\frac{25}{16}=\\frac{1}{16}", "source": "hme100k", "in": 1130, "out": 27}
+{"image": "data/hme_images/65386.jpg", "truth": "= ((7) / (12) - 5/2)x - 24", "guess": "=(\\frac{7}{12}-\\frac{5}{2})\\times-24", "source": "hme100k", "in": 1104, "out": 18}
+{"image": "data/hme_images/84551.jpg", "truth": "y - (11) / (- 4))", "guess": "y(\\frac{1}{6})", "source": "hme100k", "in": 1112, "out": 8}
+{"image": "data/hme_images/59235.jpg", "truth": "49 + 4 = 53", "guess": "49 + 4 = 53", "source": "hme100k", "in": 1112, "out": 9}
+{"image": "data/hme_images/64157.jpg", "truth": "x = (13) / (2)", "guess": "x = 13/2", "source": "hme100k", "in": 1099, "out": 7}
+{"image": "data/hme_images/77838.jpg", "truth": "x = 2/3", "guess": "x = 5/3", "source": "hme100k", "in": 1105, "out": 6}
+{"image": "data/hme_images/39595.jpg", "truth": "y = 9/2", "guess": "y=\\frac{1}{z}", "source": "hme100k", "in": 1113, "out": 8}
+{"image": "data/hme_images/66262.jpg", "truth": "a = - 5", "guess": "a_1 = -5", "source": "hme100k", "in": 1107, "out": 6}
+{"image": "data/hme_images/71045.jpg", "truth": "B = - 13", "guess": "$\\beta = -13$", "source": "hme100k", "in": 1122, "out": 7}
+{"image": "data/hme_images/191.jpg", "truth": "b^2 - 3a^2 = 4a^2b^2", "guess": "b^2 - 3a^2 = 4a^2b^2", "source": "hme100k", "in": 1064, "out": 18}
+{"image": "data/hme_images/24704.jpg", "truth": "5y + 6y = 33", "guess": "5y+6x=33", "source": "hme100k", "in": 1116, "out": 8}
+{"image": "data/hme_images/70693.jpg", "truth": "= a - c", "guess": "= $a-c$", "source": "hme100k", "in": 1119, "out": 6}
+{"image": "data/hme_images/57704.jpg", "truth": "1/16 = (1) / (16)", "guess": "$1\\div16=\\frac{1}{16}$", "source": "hme100k", "in": 1128, "out": 14}
+{"image": "data/hme_images/16588.jpg", "truth": "y _ 2 = - sqrt(3)", "guess": "y_2=-\\sqrt{3}", "source": "hme100k", "in": 1102, "out": 8}
+{"image": "data/hme_images/9009.jpg", "truth": "sqrt(2)x _ 2 = - sqrt(2)x _ 3 = 1x _ 4 = - 1", "guess": "$-5X_2 = -5X_3 = 1, X_4 = 1$", "source": "hme100k", "in": 1102, "out": 22}
+{"image": "data/hme_images/36935.jpg", "truth": "y _ 1 = sqrt(3)", "guess": "y=\\sqrt{3}", "source": "hme100k", "in": 1104, "out": 6}
+{"image": "data/hme_images/50935.jpg", "truth": "545 / b * sa", "guess": "545 ÷ b = ... a", "source": "hme100k", "in": 1092, "out": 8}
+{"image": "data/hme_images/65312.jpg", "truth": "= 14 * 110", "guess": "= 14 x 110", "source": "hme100k", "in": 1074, "out": 9}
+{"image": "data/hme_images/60833.jpg", "truth": "91 / a * sc", "guess": "91 ≤ a · · · · · · c", "source": "hme100k", "in": 1119, "out": 11}
+{"image": "data/hme_images/3321.jpg", "truth": "6 + 8 = 14(mL)", "guess": "6+8=14mL", "source": "hme100k", "in": 1080, "out": 7}
+{"image": "data/hme_images/8908.jpg", "truth": "(4k^2 + 1)x^2 + 8sqrt(3)k^2x + 12k^2 - 4 = 0 .", "guess": "$(4k^2+1)x^2+8\\sqrt{3}k^2x+12k^2-4=0$", "source": "hme100k", "in": 1140, "out": 33}
+{"image": "data/hme_images/15957.jpg", "truth": "x _ 1 = 5/3", "guess": "∫ x_1 = \\frac{5}{3}", "source": "hme100k", "in": 1104, "out": 12}
+{"image": "data/hme_images/48947.jpg", "truth": "= 8x", "guess": "=8<", "source": "hme100k", "in": 1105, "out": 3}
+{"image": "data/hme_images/97798.jpg", "truth": "OD = 1/2BD", "guess": "OD = \\frac{1}{2}BD", "source": "hme100k", "in": 1140, "out": 10}
+{"image": "data/hme_images/78784.jpg", "truth": "x = (40) / (13)", "guess": "x = 40/13", "source": "hme100k", "in": 1124, "out": 8}
+{"image": "data/hme_images/55274.jpg", "truth": "a = 3", "guess": "a = 3", "source": "hme100k", "in": 1090, "out": 4}
+{"image": "data/hme_images/9755.jpg", "truth": "x > = q5/2", "guess": "x>y⁵", "source": "hme100k", "in": 1116, "out": 4}
+{"image": "data/hme_images/87460.jpg", "truth": "y^2 = (1) / (b^2 + 1)", "guess": "y' = \\frac{1}{x^2+1}", "source": "hme100k", "in": 1095, "out": 14}
+{"image": "data/hme_images/78664.jpg", "truth": "1 . 8 * 12 . 56/3 = 7 . 536m^3", "guess": "18 x 12 x 6 x 3 = 7,776 m³", "source": "hme100k", "in": 1080, "out": 21}
+{"image": "data/hme_images/92474.jpg", "truth": "m _ 1 = 5/2sqrt(3)m _ 2 = - 2/3sqrt(3)", "guess": "$m_{1} = \\frac{5}{2}\\sqrt{3} \\quad m_{2} = -\\frac{2}{3}\\sqrt{3}$", "source": "hme100k", "in": 1116, "out": 35}
+{"image": "data/hme_images/62244.jpg", "truth": "5/8 : (5) / (18) = 9 : 4", "guess": "\\frac{5}{8}:\\frac{5}{18}=9:4", "source": "hme100k", "in": 1124, "out": 17}
+{"image": "data/hme_images/54350.jpg", "truth": "45 + 2^2 = 49", "guess": "45+2^2=49", "source": "hme100k", "in": 1116, "out": 9}
+{"image": "data/hme_images/54062.jpg", "truth": "6 * 2 = 12", "guess": "6 x 2 = 12", "source": "hme100k", "in": 1116, "out": 8}
+{"image": "data/hme_images/44216.jpg", "truth": "AD^2 = DF^2 + AF^2", "guess": "AD^2=DF^2+AF^2", "source": "hme100k", "in": 1077, "out": 11}
+{"image": "data/hme_images/62416.jpg", "truth": "7 * 3 = 21", "guess": "7 x 3 = 21", "source": "hme100k", "in": 1116, "out": 8}
+{"image": "data/hme_images/7037.jpg", "truth": "((x - 2)^2 + y^2) / ((x - 3)^2) = 2/3", "guess": "\\frac{(x-2)^2+y^2}{(x-3)^2}=\\frac{2}{3}", "source": "hme100k", "in": 1088, "out": 25}
+{"image": "data/hme_images/84072.jpg", "truth": "y _ 1 = 4 , y _ 2 = 20", "guess": "y_1=4,y_2=20", "source": "hme100k", "in": 1129, "out": 12}
+{"image": "data/hme_images/226.jpg", "truth": "(m + n)^2 = m^2 + 2mn + n^2 = 9", "guess": "(m+n)^2 = m^2+2mn+n^2=9", "source": "hme100k", "in": 1104, "out": 19}
+{"image": "data/hme_images/85221.jpg", "truth": "25 * 444 = 25 * 400 + 25 * 40 + 25 * 4", "guess": "25 x 444 = 25 x 400 + 25 x 40 + 25 x 4", "source": "hme100k", "in": 1094, "out": 31}
+{"image": "data/hme_images/9846.jpg", "truth": "y = 0", "guess": "y;0,1", "source": "hme100k", "in": 1090, "out": 5}
+{"image": "data/hme_images/39956.jpg", "truth": "y _ CE = - 1/2x + 2", "guess": "y_{CE} = -\\frac{1}{2}x + 2", "source": "hme100k", "in": 1096, "out": 16}
+{"image": "data/hme_images/90543.jpg", "truth": "16 - 16x + 4x^2 = 4(3x - 2)", "guess": "16-16x+4x^2=4(3x-2)", "source": "hme100k", "in": 1113, "out": 19}
+{"image": "data/hme_images/95350.jpg", "truth": "x^2 + (25) / (36)y^2 = 16 - 8x + x^2 + 9 - 5y + (25) / (36)y^2", "guess": "x^2+\\frac{25}{36}y^2=16-8x+x^2+9-5y+\\frac{25}{36}y^2", "source": "hme100k", "in": 1128, "out": 42}
+{"image": "data/hme_images/61727.jpg", "truth": "(1) [ 7 ]", "guess": "(1) [7]", "source": "hme100k", "in": 1122, "out": 6}
+{"image": "data/hme_images/76524.jpg", "truth": "4/9 = (4 * 2) / (9 * 2) = (8) / (18)", "guess": "\\frac{4}{9} = \\frac{4 \\times 2}{9 \\times 2} = \\frac{8}{18}", "source": "hme100k", "in": 1116, "out": 32}
+{"image": "data/hme_images/390.jpg", "truth": "6(t _ 1 - 2/3) + 5((16) / (3) - 1/3 - t _ 1) = 24", "guess": "$6\\left(t_1-\\frac{2}{3}\\right)+3\\left(\\frac{16}{3}-\\frac{1}{3}-t_1\\right)=24$", "source": "hme100k", "in": 1116, "out": 43}
+{"image": "data/hme_images/76984.jpg", "truth": "12 : 1 . 2 = 12/1 . 2 = 10", "guess": "$12:1.2=12\\div1.2=10$", "source": "hme100k", "in": 1102, "out": 19}
+{"image": "data/hme_images/19886.jpg", "truth": "(484 - 124) / 90 = 4", "guess": "(484 - 127) = 90 = 4", "source": "hme100k", "in": 1116, "out": 17}
+{"image": "data/hme_images/88548.jpg", "truth": "S = 2pirh", "guess": "S=2πrh", "source": "hme100k", "in": 1086, "out": 5}
+{"image": "data/hme_images/66960.jpg", "truth": "= - 6", "guess": "= -6", "source": "hme100k", "in": 1099, "out": 3}
+{"image": "data/hme_images/87628.jpg", "truth": "x < 1 - (2x - 3) / (k)", "guess": "x < 1 - \\frac{2x - 3}{13}", "source": "hme100k", "in": 1116, "out": 17}
+{"image": "data/hme_images/22440.jpg", "truth": "0 . 9 : 0 . 3 = 3/4 : 1/4", "guess": "0.9:0.3 = \\frac{3}{4}:\\frac{1}{4}", "source": "hme100k", "in": 1080, "out": 21}
+{"image": "data/hme_images/13589.jpg", "truth": "2x - 7 < 3x - 3", "guess": "2x - 7 < 3x - 3", "source": "hme100k", "in": 1130, "out": 12}
+{"image": "data/hme_images/56581.jpg", "truth": "(a + 1) / 5 * s0", "guess": "(a+1)\\div5\\dots0", "source": "hme100k", "in": 1104, "out": 10}
+{"image": "data/hme_images/98972.jpg", "truth": "56 - 50 = 612 + 12 + =", "guess": "56 - 50 = 6, 12 + 12 + =", "source": "hme100k", "in": 1064, "out": 19}
+{"image": "data/hme_images/61742.jpg", "truth": "5 * 6 = 30", "guess": "5 x 6 = 30", "source": "hme100k", "in": 1082, "out": 8}
+{"image": "data/hme_images/25070.jpg", "truth": "x - 3y = - 2", "guess": "x - 3y = -2", "source": "hme100k", "in": 1095, "out": 8}
+{"image": "data/hme_images/63948.jpg", "truth": "= 99 + 98 + 97 + 96 + * s + 3 + 2 + 1", "guess": "= 99 + 98 + 97 + 96 + ... + 3 + 2 + 1", "source": "hme100k", "in": 1077, "out": 27}
+{"image": "data/hme_images/42620.jpg", "truth": "30/120 = (30) / (120) = 1/4", "guess": "$30 \\div 120 = \\frac{30}{120} = \\frac{1}{4}$", "source": "hme100k", "in": 1095, "out": 28}
+{"image": "data/hme_images/12011.jpg", "truth": "4 . 56 < 4 . 506 < 4 . 565 < 5 . 65", "guess": "$4.56<4.506<4.565<5.15$", "source": "hme100k", "in": 1068, "out": 23}
+{"image": "data/hme_images/9878.jpg", "truth": "(3) / (a^2) + (y^2) / (b^2) = 1", "guess": "\\frac{3}{a^2}+\\frac{y^2}{b^2}=1", "source": "hme100k", "in": 1128, "out": 20}
+{"image": "data/hme_images/40773.jpg", "truth": "1/3 [ 1/4x - 1/2 + 3 ] = 7", "guess": "\\frac{1}{3}[\\frac{1}{4}x-\\frac{1}{2}+3]=7", "source": "hme100k", "in": 1096, "out": 24}
+{"image": "data/hme_images/64225.jpg", "truth": "= 10 * 11 * 39/6", "guess": "=10x11x39÷6", "source": "hme100k", "in": 1074, "out": 11}
+{"image": "data/hme_images/36097.jpg", "truth": "3x + 6 = x + 3 + 1 + 3sqrt(x + 3)", "guess": "$3x + 6 = x + 3 + 1 + 2\\sqrt{x+3}$", "source": "hme100k", "in": 1056, "out": 24}
+{"image": "data/hme_images/13699.jpg", "truth": "(1) / (18) + (1) / (12) - (1) / (10) = (7) / (180)", "guess": "\\frac{1}{18} - \\frac{1}{12} - \\frac{1}{10} = -\\frac{1}{180}", "source": "hme100k", "in": 1088, "out": 36}
+{"image": "data/hme_images/16047.jpg", "truth": "60 * 3/4 = (3 * 60) / (4) = (180) / (4) = (90) / (2) = 45", "guess": "60 \\times \\frac{3}{4} = \\frac{3 \\times 60}{4} = \\frac{180}{4} = \\frac{90}{2} = 45", "source": "hme100k", "in": 1104, "out": 47}
+{"image": "data/hme_images/93496.jpg", "truth": "100/4 = 25cm^2", "guess": "$100 \\div 4 = 25\\text{ cm}^2$", "source": "hme100k", "in": 1102, "out": 19}
+{"image": "data/hme_images/76798.jpg", "truth": "x = - 2 + - 2sqrt(2)", "guess": "x = -1 ± 2\\sqrt{2}", "source": "hme100k", "in": 1078, "out": 12}
+{"image": "data/hme_images/91478.jpg", "truth": "(1) / (x - y) = b", "guess": "\\frac{1}{x-y}=b", "source": "hme100k", "in": 1131, "out": 10}
+{"image": "data/hme_images/74756.jpg", "truth": "(DE) / (OD) = (BD) / (DE)", "guess": "\\frac{DE}{AD} = \\frac{BD}{DE}", "source": "hme100k", "in": 1095, "out": 15}
+{"image": "data/hme_images/31482.jpg", "truth": "(1) / (x + y) = b", "guess": "\\frac{1}{x+y}=b", "source": "hme100k", "in": 1080, "out": 10}
+{"image": "data/hme_images/28085.jpg", "truth": "y = 1/4x^2 - x - 5/4 = 1/4(x - 2)^2 - 9/4", "guess": "y = \\frac{1}{4} x^2 - x - \\frac{5}{4} = \\frac{1}{4} (x - 2)^2 - \\frac{9}{4}", "source": "hme100k", "in": 1056, "out": 45}
+{"image": "data/hme_images/12657.jpg", "truth": "x = 3/4", "guess": "x = 3/4", "source": "hme100k", "in": 1104, "out": 6}
+{"image": "data/hme_images/66741.jpg", "truth": "A : 7 * 3 = 21", "guess": "A: 7 x 3 = 21", "source": "hme100k", "in": 1112, "out": 11}
+{"image": "data/hme_images/75657.jpg", "truth": "2x + 4y - 28 - 2x + 3y - 2z = 1", "guess": "2x + 4y - 2z - 2x + 3y - 2z = 1", "source": "hme100k", "in": 1088, "out": 25}
+{"image": "data/hme_images/15076.jpg", "truth": "9/4 = 21/4", "guess": "$9\\div4=2\\frac{1}{4}$", "source": "hme100k", "in": 1096, "out": 14}
+{"image": "data/hme_images/80777.jpg", "truth": "* BE = EF = FG = CB = sqrt(8) = 2sqrt(2)cm", "guess": "BE = EF = FG = CB = \\sqrt{8} = 2\\sqrt{2} cm", "source": "hme100k", "in": 1135, "out": 22}
+{"image": "data/hme_images/93899.jpg", "truth": "1 - (1) / (10) * p = (49) / (50)", "guess": "$1 - \\frac{1}{50} \\times p = -\\frac{49}{50}$", "source": "hme100k", "in": 1086, "out": 24}
+{"image": "data/hme_images/5935.jpg", "truth": "(GC) / (GF) = (CE) / (EB) = 1", "guess": "\\frac{GL}{Gr} = \\frac{CB}{DB} = 1", "source": "hme100k", "in": 1112, "out": 18}
+{"image": "data/hme_images/51661.jpg", "truth": "429 - 5 = 424", "guess": "429-5=424", "source": "hme100k", "in": 1112, "out": 9}
+{"image": "data/hme_images/60606.jpg", "truth": "53 - 3 = 50", "guess": "53 - 3 = 50", "source": "hme100k", "in": 1078, "out": 9}
+{"image": "data/hme_images/75461.jpg", "truth": "x _ 1 = a , x _ 2 = (a + 1) / (a - 1)", "guess": "x1 = a, x2 = (a + 1) / (a - 1)", "source": "hme100k", "in": 1078, "out": 21}
+{"image": "data/hme_images/8854.jpg", "truth": "AB^2 + AO^2 = BO^2", "guess": "AB^{2} + AO^{2} = BO^{2}", "source": "hme100k", "in": 1112, "out": 14}
+{"image": "data/hme_images/56023.jpg", "truth": "a1 = 12", "guess": "$a( = 12$", "source": "hme100k", "in": 1112, "out": 8}
+{"image": "data/hme_images/6415.jpg", "truth": "- 1 - sqrt(2)", "guess": "-1-\\sqrt{2}", "source": "hme100k", "in": 1116, "out": 7}
+{"image": "data/hme_images/80815.jpg", "truth": "3/5x = 0 . 6", "guess": "\\frac{3}{5}\\lambda=0.6", "source": "hme100k", "in": 1107, "out": 12}
+{"image": "data/hme_images/60730.jpg", "truth": "(52 , 28) = 4", "guess": "(52, 28) = 4", "source": "hme100k", "in": 1102, "out": 11}
+{"image": "data/hme_images/64013.jpg", "truth": "= + 46", "guess": "=4b", "source": "hme100k", "in": 1104, "out": 3}
+{"image": "data/hme_images/59446.jpg", "truth": "53 - 3 = 50", "guess": "53 - 3 = 50", "source": "hme100k", "in": 1129, "out": 9}
+{"image": "data/hme_images/59150.jpg", "truth": "800/80 = 10(cm)", "guess": "800÷80=10(cm)", "source": "hme100k", "in": 1129, "out": 12}
+{"image": "data/hme_images/90149.jpg", "truth": "7/20 = (7) / (20)", "guess": "7 ÷ 20 = \\frac{7}{20}", "source": "hme100k", "in": 1102, "out": 14}
+{"image": "data/hme_images/56193.jpg", "truth": "429 / b * sa + 5", "guess": "$429 \\div b - - - a + 5$", "source": "hme100k", "in": 1080, "out": 15}
+{"image": "data/hme_images/37339.jpg", "truth": "3 [ 4(5x + 1) - 8 ] - 0 = 72/2", "guess": "3[4(5x+1)-8]-6=72-2", "source": "hme100k", "in": 1129, "out": 17}
+{"image": "data/hme_images/21848.jpg", "truth": "18 . 84/2 / 3 = 18 . 84(dm^3)", "guess": "$18.84 \\div \\frac{2}{3} = 18.84 \\cdot \\frac{3}{2}$", "source": "hme100k", "in": 1077, "out": 31}
+{"image": "data/hme_images/40272.jpg", "truth": "(12) / (x) + (12) / (x + 1) = 7", "guess": "\\frac{12}{x} + \\frac{12}{x+1} = 7", "source": "hme100k", "in": 1080, "out": 22}
+{"image": "data/hme_images/89696.jpg", "truth": "x _ 4 = 1 + sqrt(5)", "guess": "x_4=1+\\sqrt{5}", "source": "hme100k", "in": 1137, "out": 10}
+{"image": "data/hme_images/8309.jpg", "truth": "(3 + m) / (8) ! = q1", "guess": "\\frac{3+m}{8}\\neq1", "source": "hme100k", "in": 1124, "out": 11}
+{"image": "data/hme_images/41061.jpg", "truth": "18 . 84/3 . 14/2 = 3(m)", "guess": "18.84÷3.14÷2=3(m)", "source": "hme100k", "in": 1103, "out": 17}
+{"image": "data/hme_images/96524.jpg", "truth": "d = 4", "guess": "d = 4", "source": "hme100k", "in": 1124, "out": 4}
+{"image": "data/hme_images/58487.jpg", "truth": "300/19 = 16 * s - 4", "guess": "300÷19=16.....4", "source": "hme100k", "in": 1078, "out": 11}
+{"image": "data/hme_images/67660.jpg", "truth": "= - 2 + - 4", "guess": "=-2+-4", "source": "hme100k", "in": 1096, "out": 4}
+{"image": "data/hme_images/75929.jpg", "truth": "y = - 1/3", "guess": "y=-\\frac{1}{3}", "source": "hme100k", "in": 1116, "out": 8}
+{"image": "data/hme_images/14194.jpg", "truth": "x - 3/5 + 3/5 = 1/4 + 3/5", "guess": "x - \\frac{3}{5} + \\frac{3}{5} = \\frac{1}{4} + \\frac{3}{5}", "source": "hme100k", "in": 1128, "out": 33}
+{"image": "data/hme_images/29779.jpg", "truth": "CE = AC = 1/2AB = 2", "guess": "$CZ = AC = \\frac{1}{2}AB = 2$", "source": "hme100k", "in": 1116, "out": 17}
+{"image": "data/hme_images/19419.jpg", "truth": "h = 1 . 5m", "guess": "$h=1.5\\text{ m}$", "source": "hme100k", "in": 1086, "out": 11}
+{"image": "data/hme_images/86057.jpg", "truth": "x _ 2 = - 2", "guess": "x_2 = -2", "source": "hme100k", "in": 1102, "out": 6}
+{"image": "data/hme_images/83203.jpg", "truth": "51/2 - 3 = a + 1/4", "guess": "5 \\frac{1}{2} - 3 = a + \\frac{1}{4}", "source": "hme100k", "in": 1129, "out": 21}
+{"image": "data/hme_images/6439.jpg", "truth": "36m^2 - 4m^2 - 32m", "guess": "36bm^2 - 4m^2 - 32m", "source": "hme100k", "in": 1112, "out": 16}

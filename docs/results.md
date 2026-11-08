@@ -1,0 +1,150 @@
+# Results: the handwriting reader
+
+Date: 2026-11-07. What was trained, on what, what it cost, and how it compares
+to the hosted models the app can use. All numbers below are measured from the
+logs and result files in `training/` unless marked *estimate*.
+
+## The task
+
+Image in, text out. Each example is one **cropped handwritten math line**
+(a JPEG, longest side 640 px) and the target is that line as **plain keyboard
+text** (`2x + 4 = 10`, `(x - 1)/(x + 2)`, `sqrt(3)`), not LaTeX: HME100K's
+LaTeX labels were converted during data preparation so the reader produces
+exactly what the app's SymPy gate parses. Output is 10 to 20 tokens per line.
+
+So for every model the cost is almost entirely **input (image) tokens**; the
+text prompt is one sentence and the output is a handful of tokens. Hosted
+models sometimes answered in LaTeX anyway; the scorer converts those before
+comparing, so they are not penalised for it.
+
+## Data
+
+| | Lines | Source |
+|---|---|---|
+| Training | **20,016** | 20,000 HME100K + 16 crops from our own phone photos |
+| Test (held out) | **1,005** | 1,000 HME100K + 5 of our own crops |
+
+- HME100K: the Hugging Face copy `SoyVitou/Latex-Math-HME100K` (2.3 GB; 151 MB
+  of it kept as 21,000 re-encoded JPEGs). Lines were sampled at random
+  (seed 7) after dropping chemistry-style labels and LaTeX the converter could
+  not express in plain text (`training/prepare_data.py`).
+- Our own crops: 21 lines cut from the labelled photos in `test_images/` by
+  the bounding boxes the app returned, paired with the **label** text, not
+  the model's reading. A quarter of them are held out.
+- Train and test never share an image.
+
+## Models trained
+
+All on [Tinker](https://thinkingmachines.ai/tinker/) with the
+`tinker-cookbook` supervised loop (`training/train_lora.py`).
+
+| Run | Purpose | Lines | Steps | Cost |
+|---|---|---|---|---|
+| `smoke-*` | prove the pipeline end to end | 8 | 2 | cents |
+| `run-20261107-141351` | first real attempt; data prep was still running, so it saw 16 lines | 16 | 2 | cents |
+| **`full-20k`** | **the model** | **20,016** | **2,502** | **$1.88** |
+
+### The model: `full-20k`
+
+| Parameter | Value |
+|---|---|
+| Base model | `Qwen/Qwen3.5-4B` (open weights; vision-language) |
+| Method | LoRA, rank 16 |
+| Renderer | `qwen3_5_disable_thinking` (no thinking tokens; the answer is the text) |
+| Prompt | "Read this handwritten math line and write it as plain keyboard text, exactly as written. Reply with the text only." |
+| Image size | longest side 640 px (≈ 90 image tokens per line; prompt total 101–133 tokens, mean 111) |
+| Epochs | 1 (every training line seen once) |
+| Batch size | 8 lines |
+| Steps | 2,502 |
+| Learning rate | 1e-4, linear decay |
+| Optimiser | Adam, β1 0.9, β2 0.95, ε 1e-8 |
+| Tokens trained | 2,549,811 |
+| Train loss (mean NLL per target token) | 0.27 over the first 50 steps → 0.087 over the last 50 |
+| Held-out loss at the end | 0.082 NLL (0.091 bits per byte), evaluated every 50 steps on the test set |
+| Checkpoints | every 100 steps + final; `tinker://99e96671-ed98-565e-8488-4d2552d03191:train:0/sampler_weights/final` |
+| Wall-clock | 2 h 9 min (14:46 → 16:55) |
+| **Cost** | **$1.88** = 2.55 M trained tokens × $0.737 / M (Tinker's rate for this model; read from the run's `cost/cumulative_usd`) |
+
+The loss curve is monotone: no sign of over-fitting within one epoch, and the
+held-out loss tracks the training loss. A second epoch was not run.
+
+## Reader comparison
+
+Six readers on the same 1,005 held-out lines (`training/compare_readers.py`).
+Exact match after normalisation (spaces, case, `²`/`^2`, `×`/`*`, `√`/`sqrt`,
+brackets round single tokens, LaTeX → plain); "equiv" adds lines SymPy finds
+mathematically equal; CER is character error rate; intervals are Wilson 95%.
+
+| Reader | Weights | HME100K exact (n=1000) | 95% CI | Equiv | CER | Our crops (n=5) |
+|---|---|---|---|---|---|---|
+| **Qwen3.5-4B + LoRA `full-20k`** | open | **76.5%** | [73.8, 79.0] | 76.7% | 0.036 | 4/5 |
+| Gemini 3.6 Flash (the app's reader) | closed | 57.9% | [54.8, 60.9] | 58.6% | 0.119 | 3/5 |
+| Qwen3.5-4B base (no fine-tune) | open | 52.0% | [48.9, 55.1] | 52.8% | 0.113 | 4/5 |
+| Gemini 3.5 Flash-lite (the app's fallback) | closed | 51.1% | [48.0, 54.2] | 51.9% | 0.171 | 4/5 |
+| Claude Sonnet 5.5 | closed | 49.1% | [46.0, 52.2] | 50.6% | 0.662 | 5/5 |
+
+Fine-tuning moved the 4B model from 52.0% to 76.5% (+24.5 points) and past the
+app's own reader by 18.6 points; the intervals do not overlap. The error mix
+changed as well: the base model's largest bucket after "other" was
+*fraction bar / bracket* (119 misses); the LoRA has 21.
+
+### What the comparison cost (1,005 lines per reader)
+
+| Reader | Input tokens | Output tokens | Price basis (per M tokens) | Cost |
+|---|---|---|---|---|
+| Qwen3.5-4B base (Tinker) | ~111,800 | ~15,600 | $0.33 prefill / $1.005 sample | **$0.05** *estimate*¹ |
+| Qwen3.5-4B + LoRA (Tinker) | ~111,800 | ~15,600 | same | **$0.05** *estimate*¹ |
+| Gemini 3.5 Flash-lite | 1,108,823 | 15,157 | $0.30 / $2.50 | **$0.37** |
+| Gemini 3.6 Flash | 1,108,823 | 13,289 | $0.75 / $3.75 (later list) · $1.50 / $7.50 (July launch) | **$0.88** · $1.76 |
+| Claude Sonnet 5.5 | 82,415 | 19,383 | $2 / $10 | **$0.36** |
+
+¹ The Tinker rows were run before token usage was being logged; the token
+counts are the measured prompt length (mean 111 tokens per line, from the same
+renderer) and the target length (mean 16), priced at the rates in the training
+log. The other three rows are token counts the APIs reported.
+
+Why a line costs ten times more on Gemini than on Claude or Qwen: Gemini
+charges about **1,100 image tokens** for one of these small crops (fixed
+tiling), Claude about **80**, and Qwen's image processor about **90**. Output
+tokens are the same handful everywhere.
+
+### Total spend
+
+| | |
+|---|---|
+| Data preparation | $0 (local) |
+| Training: smoke + partial runs | < $0.05 |
+| Training: `full-20k` | $1.88 |
+| Reader comparison, five rows | $1.71 (with 3.6 Flash at the later list price; $2.59 at the launch price) |
+| Earlier spot evaluations (295 base lines, 45 Gemini lines, …) | < $0.20 |
+| **Everything in this document** | **≈ $3.9** (≈ $4.7 at the launch price) |
+
+## How to read the numbers
+
+- The LoRA was trained on 20,000 lines from the same dataset it is tested on,
+  so it learned HME100K's text conventions. The hosted models are zero-shot and
+  lose points on notation the scorer does not fold (`4x6` for `4 * 6`,
+  spacing, bracket style) and on ground-truth lines that are themselves
+  garbled in the dataset. The gap over Gemini is therefore an **upper bound**;
+  the direction is not in doubt.
+- Claude's high CER (0.66) comes from a few dozen lines where it described the
+  picture ("The image shows a small 6 above…") instead of transcribing it.
+  Those count as wrong, as they should.
+- Five crops from our own photos cannot rank readers (every interval spans
+  40 points). They show that nothing is broken on real phone photos, no more.
+- Exact match is strict: a reading that is right except for one bracket is a
+  miss. "Equiv" (SymPy) recovers some of those; the rest of the gap between
+  exact and equiv is readings that parse to a different expression.
+
+## Reproduce
+
+    cd training && source .venv/bin/activate
+    python prepare_data.py --hf SoyVitou/Latex-Math-HME100K --train-n 20000 --test-n 1000
+    python train_lora.py --model Qwen/Qwen3.5-4B --rank 16 --epochs 1 --lr 1e-4 --batch 8 --run-name full-20k
+    python compare_readers.py --reader base --reader lora:<sampler path> \
+        --reader gemini:gemini-3.6-flash --reader gemini:gemini-3.5-flash-lite \
+        --reader claude:claude-sonnet-5-5 --limit 1000
+    python compare_readers.py --score-only     # tables, cost lines and the total, from results/
+
+Per-line outputs for every reader are in `training/results/*.jsonl`
+(image, truth, guess, source, and token usage where the API reported it).

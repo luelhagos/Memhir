@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+google-genai
+python-dotenv
+pillow
+sympy
+opencv-python-headless  # RTSP camera mode only
+numpy

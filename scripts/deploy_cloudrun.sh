@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Deploy Memhir (browser / Home mode) to Google Cloud Run.
+#
+#   scripts/deploy_cloudrun.sh                       # uses the current gcloud project
+#   PROJECT=my-project REGION=us-east1 scripts/deploy_cloudrun.sh
+#
+# One-time, before the first deploy (the key never goes into the image or the repo):
+#   gcloud services enable run.googleapis.com cloudbuild.googleapis.com secretmanager.googleapis.com artifactregistry.googleapis.com
+#   printf '%s' "$GEMINI_API_KEY" | gcloud secrets create gemini-key --data-file=-
+#   # later key rotations:  printf '%s' "$NEW_KEY" | gcloud secrets versions add gemini-key --data-file=-
+#
+# The Cloud Run service account needs to read the secret; the script grants it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+SERVICE=${SERVICE:-memhir}
+REGION=${REGION:-us-east1}
+PROJECT=${PROJECT:-$(gcloud config get-value project 2>/dev/null)}
+GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.6-flash}
+GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL:-gemini-3.5-flash-lite}
+[ -n "$PROJECT" ] || { echo "no gcloud project: set PROJECT=... or run gcloud config set project ..."; exit 1; }
+
+echo "project $PROJECT, region $REGION, service $SERVICE"
+PROJECT_NUMBER=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')
+RUNTIME_SA="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
+gcloud secrets add-iam-policy-binding gemini-key --project "$PROJECT" \
+  --member "serviceAccount:${RUNTIME_SA}" --role roles/secretmanager.secretAccessor --quiet >/dev/null
+
+gcloud run deploy "$SERVICE" \
+  --project "$PROJECT" \
+  --source . \
+  --region "$REGION" \
+  --allow-unauthenticated \
+  --min-instances 1 \
+  --max-instances "${MAX_INSTANCES:-3}" \
+  --cpu 1 \
+  --memory 1Gi \
+  --timeout 300 \
+  --set-secrets "GEMINI_API_KEY=gemini-key:latest" \
+  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}"
+
+URL=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format 'value(status.url)')
+echo
+echo "deployed: $URL"
+echo "health:   $(curl -s "$URL/healthz")"
+echo "phone:    open $URL on the phone (HTTPS, so the camera works without USB); laptop screen: $URL/?screen"
+echo "note: /latest (the laptop screen) is per-instance state; with more than one instance the screen can"
+echo "      miss checks. For a demo use --max-instances 1 (MAX_INSTANCES=1 re-run) or keep one phone at a time."

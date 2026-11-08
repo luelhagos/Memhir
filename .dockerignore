@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+cache/
+test_images/
+training/
+docs/
+scripts/
+*.jpeg
+*.jpg
+*.png
+crop_preview*.jpg
+.git/

@@ -1,0 +1,198 @@
+{
+  "typed_01.png": [
+    {
+      "text": "3x + 5 = 20",
+      "verdict": "correct"
+    },
+    {
+      "text": "3x = 15",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 5",
+      "verdict": "correct"
+    }
+  ],
+  "typed_02.png": [
+    {
+      "text": "2x + 6 = 10",
+      "verdict": "correct"
+    },
+    {
+      "text": "2x = 10 + 6",
+      "verdict": "error"
+    },
+    {
+      "text": "2x = 16",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 8",
+      "verdict": "correct"
+    }
+  ],
+  "typed_03.png": [
+    {
+      "text": "5x - 7 = 3x + 9",
+      "verdict": "correct"
+    },
+    {
+      "text": "5x - 3x = 9 + 7",
+      "verdict": "correct"
+    },
+    {
+      "text": "2x = 16",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 8",
+      "verdict": "correct"
+    }
+  ],
+  "typed_04.png": [
+    {
+      "text": "4(x - 3) = 20",
+      "verdict": "correct"
+    },
+    {
+      "text": "4x - 3 = 20",
+      "verdict": "error"
+    },
+    {
+      "text": "4x = 23",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 23/4",
+      "verdict": "correct"
+    }
+  ],
+  "typed_05.png": [
+    {
+      "text": "-3(x - 4) = 18",
+      "verdict": "correct"
+    },
+    {
+      "text": "-3x + 12 = 18",
+      "verdict": "correct"
+    },
+    {
+      "text": "-3x = 6",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 2",
+      "verdict": "error"
+    }
+  ],
+  "typed_06.png": [
+    {
+      "text": "x/3 + 2 = 5",
+      "verdict": "correct"
+    },
+    {
+      "text": "x + 6 = 15",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 9",
+      "verdict": "correct"
+    }
+  ],
+  "typed_07.png": [
+    {
+      "text": "2(3x + 1) - 4 = 16",
+      "verdict": "correct"
+    },
+    {
+      "text": "6x + 2 - 4 = 16",
+      "verdict": "correct"
+    },
+    {
+      "text": "6x - 2 = 16",
+      "verdict": "correct"
+    },
+    {
+      "text": "6x = 14",
+      "verdict": "error"
+    },
+    {
+      "text": "x = 14/6",
+      "verdict": "correct"
+    }
+  ],
+  "typed_08.png": [
+    {
+      "text": "x^2 + 6x + 9 = 0",
+      "verdict": "correct"
+    },
+    {
+      "text": "(x + 3)^2 = 0",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = -3",
+      "verdict": "correct"
+    }
+  ],
+  "typed_09.png": [
+    {
+      "text": "(x + 3)^2 = 25",
+      "verdict": "correct"
+    },
+    {
+      "text": "x^2 + 9 = 25",
+      "verdict": "error"
+    },
+    {
+      "text": "x^2 = 16",
+      "verdict": "correct"
+    }
+  ],
+  "typed_10.png": [
+    {
+      "text": "(3/4)x = 9",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 9 * 4/3",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = 12",
+      "verdict": "correct"
+    }
+  ],
+  "typed_11.png": [
+    {
+      "text": "12 - 2x = 4",
+      "verdict": "correct"
+    },
+    {
+      "text": "-2x = 4 - 12",
+      "verdict": "correct"
+    },
+    {
+      "text": "-2x = -8",
+      "verdict": "correct"
+    },
+    {
+      "text": "x = -4",
+      "verdict": "error"
+    }
+  ],
+  "typed_12.png": [
+    {
+      "text": "9x - 4 = 5x + 12",
+      "verdict": "correct"
+    },
+    {
+      "text": "4x = 8",
+      "verdict": "error"
+    },
+    {
+      "text": "x = 2",
+      "verdict": "correct"
+    }
+  ]
+}

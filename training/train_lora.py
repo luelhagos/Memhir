@@ -1,0 +1,126 @@
+"""LoRA fine-tune of a Qwen vision model on Tinker: handwritten math line crop -> plain text.
+
+Built on the tinker-cookbook supervised loop and renderer, the same machinery as
+the VLM classifier recipe, with three changes: our JSONL dataset, a free-text
+target instead of a class label, and the non-thinking Qwen3.5 renderer.
+
+    export TINKER_API_KEY=...
+    python train_lora.py --model Qwen/Qwen3.5-4B --rank 16 --epochs 1 --lr 1e-4 --batch 8
+    python train_lora.py --smoke            # 2 steps on a few lines, to prove the pipeline end to end
+
+Checkpoints: sampler weights every --save-every steps and at the end, under
+log_path (printed), as tinker://<run_id>/sampler_weights/<name>.
+"""
+
+import argparse
+import asyncio
+import json
+import math
+import random
+from pathlib import Path
+
+import chz
+import tinker
+from PIL import Image, ImageOps
+from tinker_cookbook.image_processing_utils import get_image_processor, resize_image
+from tinker_cookbook.renderers import ImagePart, Message, TextPart, TrainOnWhat, get_renderer
+from tinker_cookbook.supervised import train
+from tinker_cookbook.supervised.common import datum_from_model_input_weights
+from tinker_cookbook.supervised.types import SupervisedDataset, SupervisedDatasetBuilder
+from tinker_cookbook.tokenizer_utils import get_tokenizer
+
+HERE = Path(__file__).resolve().parent
+PROMPT = "Read this handwritten math line and write it as plain keyboard text, exactly as written. Reply with the text only."
+RENDERER = "qwen3_5_disable_thinking"
+MAX_IMAGE_SIDE = 640
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+class LineDataset(SupervisedDataset):
+    """One handwritten line crop in, its plain text out."""
+
+    def __init__(self, rows: list[dict], model_name: str, batch_size: int, max_length: int = 2048, seed: int = 0):
+        self.rows = rows
+        self.batch_size = batch_size
+        self.max_length = max_length
+        tokenizer = get_tokenizer(model_name)
+        self.renderer = get_renderer(name=RENDERER, tokenizer=tokenizer, image_processor=get_image_processor(model_name))
+        self.set_epoch(seed)
+
+    def example(self, row: dict) -> tinker.Datum:
+        image = resize_image(ImageOps.exif_transpose(Image.open(HERE / row["image"])).convert("RGB"), max_size=MAX_IMAGE_SIDE)
+        messages = [
+            Message(role="user", content=[ImagePart(type="image", image=image), TextPart(type="text", text=PROMPT)]),
+            Message(role="assistant", content=[TextPart(type="text", text=row["text"] + "\n")]),
+        ]
+        model_input, weights = self.renderer.build_supervised_example(messages=messages, train_on_what=TrainOnWhat.LAST_ASSISTANT_MESSAGE)
+        return datum_from_model_input_weights(model_input, weights, max_length=self.max_length)
+
+    def get_batch(self, index: int) -> list[tinker.Datum]:
+        rows = self.order[index * self.batch_size:(index + 1) * self.batch_size]
+        return [self.example(self.rows[i]) for i in rows]
+
+    def __len__(self) -> int:
+        return math.ceil(len(self.rows) / self.batch_size)
+
+    def set_epoch(self, seed: int = 0) -> None:
+        self.order = list(range(len(self.rows)))
+        random.Random(seed).shuffle(self.order)
+
+
+@chz.chz
+class LineDatasetBuilder(SupervisedDatasetBuilder):
+    model_name: str
+    train_path: str
+    test_path: str
+    batch_size: int = 8
+    limit: int | None = None
+
+    def __call__(self) -> tuple[SupervisedDataset, SupervisedDataset | None]:
+        train_rows = load_jsonl(HERE / self.train_path)[: self.limit]
+        test_rows = load_jsonl(HERE / self.test_path)[: self.limit]
+        return (LineDataset(train_rows, self.model_name, self.batch_size),
+                LineDataset(test_rows, self.model_name, self.batch_size) if test_rows else None)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="Qwen/Qwen3.5-4B")
+    ap.add_argument("--rank", type=int, default=16)
+    ap.add_argument("--epochs", type=int, default=1)
+    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--save-every", type=int, default=100)
+    ap.add_argument("--train", default="data/train.jsonl")
+    ap.add_argument("--test", default="data/test.jsonl")
+    ap.add_argument("--run-name", default=None, help="log folder name; default: a timestamp (a fresh run never resumes an old one)")
+    ap.add_argument("--limit", type=int, default=None, help="train on the first N lines of train.jsonl only")
+    ap.add_argument("--smoke", action="store_true", help="2 steps on 8 lines: proves the pipeline, trains nothing useful")
+    args = ap.parse_args()
+
+    builder = LineDatasetBuilder(model_name=args.model, train_path=args.train, test_path=args.test,
+                                 batch_size=4 if args.smoke else args.batch, limit=8 if args.smoke else args.limit)
+    import time
+    run_name = args.run_name or ("smoke-" if args.smoke else "run-") + time.strftime("%Y%m%d-%H%M%S")
+    print(f"log folder: logs/{run_name}  (training lines: {len(load_jsonl(HERE / args.train))}, limit: {args.limit})")
+    config = train.Config(
+        log_path=str(HERE / "logs" / run_name),
+        model_name=args.model,
+        recipe_name="memhir-handwriting",
+        renderer_name=RENDERER,
+        dataset_builder=builder,
+        learning_rate=args.lr,
+        lora_rank=args.rank,
+        num_epochs=args.epochs,
+        save_every=args.save_every,
+        eval_every=50,
+        max_steps=2 if args.smoke else None,
+    )
+    asyncio.run(train.main(config))
+
+
+if __name__ == "__main__":
+    main()
