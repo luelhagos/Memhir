@@ -64,7 +64,7 @@ camera frame -> settle detection -> Gemini reads and judges -> SymPy second opin
 | Cues | voice hint, caption, screen flash, vibration | private to the student: caption, vibration, a desk light; no voice |
 | Who sees what | the student | the student sees their cue; the teacher sees which desks need a visit, the line, the kind of mistake, and after class where the whole class slipped |
 | Identity | none | desk numbers, never names |
-| Data kept | the last frame, in memory, for the laptop mirror; results cached for reliability | transcribed lines and verdicts; frames go to the model for the check and are not stored |
+| Data kept | the last frame, in memory, for the laptop mirror; results cached for reliability | the last frame is held in memory for the laptop mirror; only transcribed lines and verdicts are written to disk; frames go to the model for the check and are not stored |
 
 The classroom layer (`TEACHIFY_UI=1`) adds, on top of the same engine: per-desk
 alerts the teacher works through (open, then "On my way", then resolved, with a

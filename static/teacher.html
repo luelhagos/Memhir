@@ -18,6 +18,8 @@
     .pill { font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 4px 12px; color: var(--muted); }
     .pill.on { color: var(--go); border-color: var(--go); background: var(--go-soft); }
     #classControls select { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink); }
+    body.readonly .acts, body.readonly .demo, body.readonly #classControls { opacity: 0.45; }
+    body.readonly::after { content: "Read-only view. Open the dashboard with the teacher token to act."; display: block; position: fixed; left: 0; right: 0; bottom: 0; padding: 6px; text-align: center; font-size: 13px; background: var(--high); border-top: 1px solid var(--ink); }
     .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
     .stat b { display: block; font: 700 52px/1 var(--serif); white-space: nowrap; }
     .stat span { font-size: 16px; color: var(--muted); }
@@ -135,7 +137,10 @@
   const t = k => (T[LANG] && T[LANG][k]) || k;
   const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
   const refresh = () => fetch("/api/state", { cache: "no-store" }).then(r => r.json()).then(render).catch(() => {});
-  const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  const TOKEN = new URLSearchParams(location.search).get("token");
+  const withToken = url => url + (TOKEN ? (url.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(TOKEN) : "");
+  const post = (url, body) => fetch(withToken(url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+    .then(r => { if (r.status === 403) $("simNote").textContent = t("Read-only: open the dashboard with the teacher token to act."); return r; });
   const ago = s => s < 60 ? Math.round(s) + " s" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h";
 
   function tileState(x) {
@@ -194,6 +199,7 @@
     for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
   }
   function syncSettings(s) {
+    document.body.classList.toggle("readonly", Boolean(s.token_required) && !TOKEN);
     if (s.settings && s.settings.lang !== LANG) applyLang(s.settings.lang);
     const sel = $("classModel");
     const want = Object.entries(s.models || {}).map(([id, name]) => `<option value="${id}">${esc(name)}</option>`).join("") + `<option value="">${esc(t("default"))}</option>`;
@@ -234,14 +240,12 @@
     if (act === "yes") post(`/api/alert/${id}/feedback`, { helpful: true });
     if (act === "no") post(`/api/alert/${id}/feedback`, { helpful: false });
   });
-  const TOKEN = new URLSearchParams(location.search).get("token");
-  const demoUrl = path => path + (TOKEN ? "?token=" + encodeURIComponent(TOKEN) : "");
   $("sim").onclick = async () => {
-    const r = await (await post(demoUrl("/api/demo/simulate"))).json();
-    $("simNote").textContent = r.students ? `Simulating ${r.students} desks…` : (r.detail || "Nothing to simulate (or the demo token is missing).");
+    const r = await (await post("/api/demo/simulate")).json();
+    $("simNote").textContent = r.students ? `Simulating ${r.students} desks…` : (r.detail || t("Read-only: open the dashboard with the teacher token to act."));
     setTimeout(() => { $("simNote").textContent = ""; }, 8000);
   };
-  $("reset").onclick = () => { if (confirm("Start a new lesson? Every desk, alert and the heatmap are cleared.")) post(demoUrl("/api/demo/reset")); };
+  $("reset").onclick = () => { if (confirm("Start a new lesson? Every desk, alert and the heatmap are cleared.")) post("/api/demo/reset"); };
 
   // Polling is the source of truth (works behind any proxy); the event stream only makes updates instant.
   refresh();

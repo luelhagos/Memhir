@@ -759,7 +759,7 @@ def snapshot() -> dict:
     return {"now": now, "students": students, "alerts": ordered, "clusters": clusters(),
             "self_corrected": class_stats["self_corrected"], "median_fix_s": median_fix, "devices": devs, "heatmap": heatmap(verdicts),
             "unresolved": sum(1 for a in alerts.values() if a["status"] != "resolved"),
-            "settings": dict(class_settings), "models": MODEL_CHOICES,
+            "settings": dict(class_settings), "models": MODEL_CHOICES, "token_required": bool(DEMO_TOKEN),
             "ai": {"gemini": {"configured": bool(os.getenv("GEMINI_API_KEY")), "model": MODEL, "last_ok": True},
                    "reader": {"configured": bool(READER_URL)}}}
 
@@ -1246,8 +1246,9 @@ def api_get_settings() -> dict:
 
 
 @app.post("/api/class/settings")
-def api_set_settings(body: ClassSettings) -> dict:
+def api_set_settings(body: ClassSettings, token: str | None = None) -> dict:
     require_teachify()
+    require_demo_token(token)
     if body.lang is not None:
         class_settings["lang"] = body.lang if body.lang in LANGUAGE_NAMES else "en"
     if body.model is not None:
@@ -1295,8 +1296,9 @@ def get_alert(alert_id: int) -> dict:
 
 
 @app.post("/api/alert/{alert_id}/ack")
-def api_ack(alert_id: int) -> dict:
+def api_ack(alert_id: int, token: str | None = None) -> dict:
     require_teachify()
+    require_demo_token(token)
     alert = get_alert(alert_id)
     alert["status"] = "coming"
     set_led(alert["desk"], "coming")
@@ -1305,8 +1307,9 @@ def api_ack(alert_id: int) -> dict:
 
 
 @app.post("/api/alert/{alert_id}/resolve")
-def api_resolve(alert_id: int) -> dict:
+def api_resolve(alert_id: int, token: str | None = None) -> dict:
     require_teachify()
+    require_demo_token(token)
     alert = get_alert(alert_id)
     alert["status"] = "resolved"
     alert["resolved_by"] = "teacher"
@@ -1317,8 +1320,9 @@ def api_resolve(alert_id: int) -> dict:
 
 
 @app.post("/api/alert/{alert_id}/feedback")
-def api_feedback(alert_id: int, body: FeedbackBody) -> dict:
+def api_feedback(alert_id: int, body: FeedbackBody, token: str | None = None) -> dict:
     require_teachify()
+    require_demo_token(token)
     get_alert(alert_id)["feedback"] = body.helpful
     publish()
     return {"ok": True}
@@ -1417,8 +1421,9 @@ def export_lesson_json() -> dict:
 
 
 def require_demo_token(token: str | None) -> None:
+    """Teacher actions (alerts, settings, demo, reset) need ?token=... when DEMO_TOKEN is set; reads never do."""
     if DEMO_TOKEN and token != DEMO_TOKEN:
-        raise HTTPException(403, "demo controls need the token")
+        raise HTTPException(403, "this action needs the teacher token (?token=...)")
 
 
 @app.post("/api/demo/simulate")
@@ -1447,13 +1452,13 @@ def api_simulate(desks_n: int = 5, token: str | None = None) -> dict:
 @app.post("/api/demo/reset")
 def api_reset(token: str | None = None) -> dict:
     require_teachify()
-    require_demo_token(token)
-    return class_reset()
+    return class_reset(token)
 
 
 @app.post("/class/reset")
-def class_reset() -> dict:
+def class_reset(token: str | None = None) -> dict:
     """New lesson: forget every desk and start the heatmap afresh (the log file keeps the history)."""
+    require_demo_token(token)
     desks.clear()
     verdicts.clear()
     alerts.clear()

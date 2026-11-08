@@ -157,6 +157,27 @@ def main():
         check(not snap["students"] and not snap["alerts"] and snap["self_corrected"] == 0, "demo reset clears desks, alerts and counters")
     finally:
         srv.terminate(); srv.wait()
+    # with DEMO_TOKEN set: reads open, actions need ?token=, the dashboard says it is read-only
+    locked = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", str(port), "--log-level", "warning"], cwd=ROOT,
+                              env=dict(env, DEMO_TOKEN="t3st"))
+    try:
+        for _ in range(60):
+            try:
+                get(base + "/health"); break
+            except Exception:
+                time.sleep(0.5)
+        def code(path, method="POST"):
+            try:
+                return urllib.request.urlopen(urllib.request.Request(base + path, data=b"{}" if method == "POST" else None,
+                                              headers={"Content-Type": "application/json"}, method=method)).status
+            except urllib.error.HTTPError as exc:
+                return exc.code
+        check(code("/api/state", "GET") == 200 and json.loads(get(base + "/api/state")[2]).get("token_required") is True, "token set: reads open, snapshot says token_required")
+        check(code("/api/demo/reset") == 403 and code("/class/reset") == 403 and code("/api/class/settings") == 403, "token set: reset, old reset and settings refused without it")
+        check(code("/api/demo/reset?token=t3st") == 200 and code("/api/class/settings?token=t3st") == 200, "token set: actions work with ?token=")
+        check(code("/api/alert/1/ack?token=wrong") == 403, "token set: wrong token refused")
+    finally:
+        locked.terminate(); locked.wait()
     print(f"\n{len(FAILS)} failure(s)" if FAILS else "\nall checks passed")
     sys.exit(1 if FAILS else 0)
 
