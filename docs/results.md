@@ -119,6 +119,42 @@ tokens are the same handful everywhere.
 | Earlier spot evaluations (295 base lines, 45 Gemini lines, …) | < $0.20 |
 | **Everything in this document** | **≈ $3.9** (≈ $4.7 at the launch price) |
 
+## Round 2 and the time it all took
+
+Round 2 continued from round 1's weights on 36,000 new lines (8,500 unused
+HME100K lines, 21,000 MathWriting, 6,500 synthetic; the same LoRA rank 16,
+lr 1e-4 linear, batch 16, one pass). Tinker's free checkpoint storage filled
+at step 2,101 of 2,250 and closed the run; the learning rate was already at
+6.6e-6, so checkpoint `002100` is the round-2 model. It is kept as a PEFT
+adapter in `training/adapter/round2-002100/` (139 MB).
+
+| Test set (n = 1,000 each) | Gemini 3.6 Flash | Round 1 LoRA | Round 2 LoRA |
+|---|---|---|---|
+| HME100K held-out (in domain for both LoRAs) | 57.9% | 76.5% | **78.3%** [75.6, 80.7] |
+| MathWriting (stylus ink; round 1 never saw it) | 58.5% | 38.9% | *running* |
+| Synthetic, 28 handwriting fonts | 88.8% | *running* | *running* |
+
+The MathWriting row is the honest one: outside its training domain, round 1
+reads worse than Gemini; round 2 trained on that domain and is being scored.
+
+### Time and cost
+
+| Step | Wall-clock | Cost |
+|---|---|---|
+| Round 1 data: download the HF copy of HME100K, convert 21,000 lines, crop our photos | ~15 min | $0 |
+| Round 1 training: 20,016 lines, 2,502 steps | 2 h 08 min (14:46 to 16:55, 7 Nov) | $1.88 |
+| Round 1 comparison: 5 readers x 1,005 lines (the three hosted rows in parallel) | ~1 h 10 min | $1.71 |
+| Round 2 data: 21,000 synthetic lines rendered, MathWriting downloaded (1.2 GB), 85,000-line train2 assembled | ~25 min (03:30 to 03:55, 8 Nov) | $0 |
+| Batch-size benchmark (20 steps) | 2 min | $0.03 |
+| Round 2 training: 36,000 lines, 2,101 steps at batch 16 | 2 h 12 min (04:04 to 06:16, 8 Nov) | $3.13 |
+| Gemini baseline on the two new test sets | ~35 min | $1.74 |
+| Round 2 comparison: both LoRAs on three test sets | ~1 h (running) | ~$0.25 |
+| **Total** | **~7 h 30 min of machine time** | **~$8.75** |
+
+Checkpoint housekeeping: Tinker's free tier holds a limited number of
+checkpoints; the per-100-step saves of both runs (96 files) were deleted
+afterwards, keeping round 1 `final` and round 2 `002100`.
+
 ## How to read the numbers
 
 - The LoRA was trained on 20,000 lines from the same dataset it is tested on,
