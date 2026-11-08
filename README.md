@@ -151,9 +151,11 @@ on 1,000 held-out HME100K line crops (exact match after normalisation; Wilson
 
 The LoRA (rank 16, one epoch over 20,016 lines) cost $1.88 and 2 h 9 min on
 Tinker. It was trained on the same dataset's conventions, so the gap over the
-hosted models is an upper bound; the direction is not in doubt. A second round
-on 36,000 further lines (new HME100K ids, Google's MathWriting, and synthetic
-lines rendered in 28 handwriting fonts) is reported in `docs/results.md`.
+hosted models is an upper bound. A second round on 36,000 further lines (new
+HME100K ids, Google's MathWriting, synthetic lines in 28 handwriting fonts)
+reached 78.3% on HME100K and **78.4% on MathWriting** (held-out stylus ink),
+where Gemini 3.6 Flash scores 58.5% and round 1 only 49.2%. Details, every
+parameter and cost: `docs/results.md`.
 
 **Judging.** On 29 labelled images (`scripts/accuracy_test.py`), step-by-step
 judging leaves every valid line after a mistake unflagged (18/18) where

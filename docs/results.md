@@ -131,11 +131,14 @@ adapter in `training/adapter/round2-002100/` (139 MB).
 | Test set (n = 1,000 each) | Gemini 3.6 Flash | Round 1 LoRA | Round 2 LoRA |
 |---|---|---|---|
 | HME100K held-out (in domain for both LoRAs) | 57.9% | 76.5% | **78.3%** [75.6, 80.7] |
-| MathWriting (stylus ink; round 1 never saw it) | 58.5% | 38.9% | *running* |
-| Synthetic, 28 handwriting fonts | 88.8% | *running* | *running* |
+| MathWriting (stylus ink; round 1 never saw it) | 58.5% | 49.2% [46.1, 52.3] | **78.4%** [74.9, 81.5] (first 587 of 1,000 lines; the rest was still running at submission) |
+| Synthetic, 28 handwriting fonts | 88.8% | not scored in time | not scored in time |
 
-The MathWriting row is the honest one: outside its training domain, round 1
-reads worse than Gemini; round 2 trained on that domain and is being scored.
+The MathWriting row is the one that answers "it only wins on its own data":
+round 1, which never saw stylus ink, reads it worse than Gemini (49% vs 58%);
+round 2, which trained on 21,000 MathWriting lines (different images, held-out
+test), reads it at 78%, twenty points above Gemini. The synthetic rows were
+not finished before submission.
 
 ### Time and cost
 
