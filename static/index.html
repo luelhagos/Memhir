@@ -407,9 +407,9 @@
 
     function showDeployment(kind) {
       const classroom = kind === "desk";
-      stuckBtn.hidden = !(classroom && TEACHIFY);
+      stuckBtn.hidden = !TEACHIFY;   // the classroom layer, whichever camera the desk uses
       clearInterval(ledTimer);
-      ledTimer = classroom && TEACHIFY ? setInterval(followLed, 3000) : null;
+      ledTimer = TEACHIFY ? setInterval(followLed, 3000) : null;
       modeBadge.textContent = classroom ? "Classroom · Desk " + DESK : "Home";
       modeBadge.classList.toggle("classroom", classroom);
       document.body.classList.toggle("classroom", classroom);
