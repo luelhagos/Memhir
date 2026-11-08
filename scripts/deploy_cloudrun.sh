@@ -25,11 +25,8 @@ PROJECT=${PROJECT:-$(gcloud config get-value project 2>/dev/null)}
 GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.6-flash}
 GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL:-gemini-3.5-flash-lite}
 [ -n "$PROJECT" ] || { echo "no gcloud project: set PROJECT=... or run gcloud config set project ..."; exit 1; }
-# Classroom deploys lock the teacher's actions behind a token: DEMO_TOKEN from the shell or .env.
-if [ -n "${TEACHIFY_UI:-}" ]; then
-  DEMO_TOKEN="${DEMO_TOKEN:-$(grep -E '^DEMO_TOKEN=' .env 2>/dev/null | cut -d= -f2-)}"
-  [ -n "$DEMO_TOKEN" ] || { echo "TEACHIFY_UI=1 needs DEMO_TOKEN (add DEMO_TOKEN=<secret> to .env, e.g. $(python3 -c 'import secrets; print(secrets.token_urlsafe(12))'))"; exit 1; }
-fi
+# Optional: DEMO_TOKEN (shell or .env) locks the teacher's actions behind ?token=...; unset, the dashboard is open.
+DEMO_TOKEN="${DEMO_TOKEN:-$(grep -E '^DEMO_TOKEN=' .env 2>/dev/null | cut -d= -f2-)}"
 
 echo "project $PROJECT, region $REGION, service $SERVICE"
 PROJECT_NUMBER=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')
@@ -51,13 +48,13 @@ gcloud run deploy "$SERVICE" \
   --timeout 300 \
   --no-cpu-throttling \
   --set-secrets "GEMINI_API_KEY=gemini-key:latest${TINKER_MODEL:+,TINKER_API_KEY=tinker-key:latest}" \
-  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}${TEACHIFY_UI:+,TEACHIFY_UI=${TEACHIFY_UI},DEMO_TOKEN=${DEMO_TOKEN}}${TINKER_MODEL:+,TINKER_MODEL=${TINKER_MODEL}}"
+  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}${TEACHIFY_UI:+,TEACHIFY_UI=${TEACHIFY_UI}}${DEMO_TOKEN:+,DEMO_TOKEN=${DEMO_TOKEN}}${TINKER_MODEL:+,TINKER_MODEL=${TINKER_MODEL}}"
 
 URL=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format 'value(status.url)')
 echo
 echo "deployed: $URL"
 echo "health:   $(curl -s "$URL/health")"       # /healthz is swallowed by Cloud Run's front end; /health reaches the app
 echo "phone:    open $URL on the phone (HTTPS, so the camera works without USB); laptop screen: $URL/?screen"
-[ -n "${DEMO_TOKEN:-}" ] && echo "teacher:  $URL/teacher?token=$DEMO_TOKEN   (bookmark this; without the token the dashboard is read-only)"
+if [ -n "${DEMO_TOKEN:-}" ]; then echo "teacher:  $URL/teacher?token=$DEMO_TOKEN   (without the token the dashboard is read-only)"; else echo "teacher:  $URL/teacher   (open; set DEMO_TOKEN to lock the teacher's actions)"; fi
 echo "note: /latest (the laptop screen) is per-instance state; with more than one instance the screen can"
 echo "      miss checks. For a demo use --max-instances 1 (MAX_INSTANCES=1 re-run) or keep one phone at a time."
