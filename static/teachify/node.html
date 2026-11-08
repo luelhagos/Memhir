@@ -61,9 +61,14 @@ function applyLed(key) {
   $("label").textContent = t.label;
   $("sub").textContent = t.sub;
 }
-const es = new EventSource("/api/stream");
-es.onmessage = (e) => { const d = JSON.parse(e.data).devices[DEVICE]; applyLed(d ? d.led : "idle"); };
-es.onerror = () => setInterval(() => fetch(`/api/device/${DEVICE}`).then(r => r.json()).then(d => applyLed(d.led)).catch(() => {}), 3000);
+const poll = () => fetch(`/api/device/${DEVICE}`, { cache: "no-store" }).then(r => r.json()).then(d => applyLed(d.led)).catch(() => {});
+poll();
+setInterval(poll, 2000);
+try {
+  const es = new EventSource("/api/stream");
+  es.onmessage = (e) => { try { const d = JSON.parse(e.data).devices[DEVICE]; applyLed(d ? d.led : "idle"); } catch (err) { /* polling carries on */ } };
+  es.onerror = () => es.close();
+} catch (err) { /* polling only */ }
 </script>
 </body>
 </html>

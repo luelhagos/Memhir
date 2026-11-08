@@ -191,14 +191,15 @@
   };
   $("reset").onclick = () => { if (confirm("Start a new lesson? Every desk, alert and the heatmap are cleared.")) post(demoUrl("/api/demo/reset")); };
 
-  // Live updates over server-sent events; plain polling if the stream is unavailable.
-  let polling = null;
-  function startStream() {
+  // Polling is the source of truth (works behind any proxy); the event stream only makes updates instant.
+  const refresh = () => fetch("/api/state", { cache: "no-store" }).then(r => r.json()).then(render).catch(() => {});
+  refresh();
+  setInterval(refresh, 2000);
+  try {
     const es = new EventSource("/api/stream");
-    es.onmessage = e => render(JSON.parse(e.data));
-    es.onerror = () => { es.close(); if (!polling) polling = setInterval(() => fetch("/api/state", { cache: "no-store" }).then(r => r.json()).then(render).catch(() => {}), 2000); };
-  }
-  startStream();
+    es.onmessage = e => { try { render(JSON.parse(e.data)); } catch (err) { /* polling carries on */ } };
+    es.onerror = () => es.close();
+  } catch (err) { /* no EventSource: polling only */ }
 </script>
 </body>
 </html>
