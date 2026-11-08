@@ -39,6 +39,7 @@ from sources.rtsp_source import RtspSource, apply_crop, looks_grayscale, parse_c
 
 PHOTOS = [ROOT / "test_images" / "test2_f.jpeg", ROOT / "test_images" / "camera_auto1.jpeg",
           ROOT / "test_images" / "New_test_images" / "1.jpeg"]
+PHOTOS = [p for p in PHOTOS if p.exists()] or sorted((ROOT / "test_images" / "typed").glob("typed_0[1-3].png"))   # the committed pages when the photos are absent
 FRAME_W, FRAME_H = 1920, 1080   # the Tapo's 1080p stream
 CROP = (300, 60, 1300, 960)
 FAILS: list[str] = []

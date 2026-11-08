@@ -36,7 +36,8 @@ load_dotenv()
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.6-flash")
 MAX_SIDE = 1600  # px; longer photos are downscaled before sending
-THINKING_BUDGET = 1024  # tokens; 0 = fastest, higher = more careful judging
+THINKING_BUDGET = int(os.getenv("THINKING_BUDGET", "1024"))  # tokens; 0 = fastest, higher = more careful judging
+DEMO_TOKEN = os.getenv("DEMO_TOKEN", "").strip()   # when set, /api/demo/* need ?token=... (the dashboard passes its own ?token)
 TIMEOUT_MS = 10_000  # per model; give up on a slow model and try the fallback sooner
 VERDICTS = {"correct", "consistent", "error", "unclear"}
 MISTAKES = ["none", "sign", "arithmetic", "distribution", "dropped term",
@@ -1383,10 +1384,16 @@ def export_lesson_json() -> dict:
             "self_corrected": snap["self_corrected"], "median_fix_s": snap["median_fix_s"], "checks": snap["heatmap"]["checks"]}
 
 
+def require_demo_token(token: str | None) -> None:
+    if DEMO_TOKEN and token != DEMO_TOKEN:
+        raise HTTPException(403, "demo controls need the token")
+
+
 @app.post("/api/demo/simulate")
-def api_simulate(desks_n: int = 5) -> dict:
+def api_simulate(desks_n: int = 5, token: str | None = None) -> dict:
     """Run labelled test pages through the real pipeline as desks 2..N+1, in the background."""
     require_teachify()
+    require_demo_token(token)
     pages = sorted((Path(__file__).parent / "test_images" / "typed").glob("typed_*.png"))
     pages += sorted((Path(__file__).parent / "test_images" / "New_test_images").glob("*.jpeg"))
     pages = [p for p in pages if p.exists()][:desks_n]
@@ -1406,8 +1413,9 @@ def api_simulate(desks_n: int = 5) -> dict:
 
 
 @app.post("/api/demo/reset")
-def api_reset() -> dict:
+def api_reset(token: str | None = None) -> dict:
     require_teachify()
+    require_demo_token(token)
     return class_reset()
 
 

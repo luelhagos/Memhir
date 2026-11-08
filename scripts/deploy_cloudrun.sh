@@ -38,6 +38,7 @@ gcloud run deploy "$SERVICE" \
   --cpu 1 \
   --memory 1Gi \
   --timeout 300 \
+  --no-cpu-throttling \
   --set-secrets "GEMINI_API_KEY=gemini-key:latest" \
   --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}${TEACHIFY_UI:+,TEACHIFY_UI=${TEACHIFY_UI}}"
 

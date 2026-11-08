@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PHOTO = ROOT / "test_images" / "test2_f.jpeg"
+PHOTO = next(p for p in (ROOT / "test_images" / "test2_f.jpeg", ROOT / "test_images" / "typed" / "typed_02.png") if p.exists())
 READINGS = ["5x - 7 = 3x + 19", "5x - 3x = 19 + 7", "2x = 26", "x = 13"]   # on purpose not what the photo says
 STUB = r'''
 import json, sys

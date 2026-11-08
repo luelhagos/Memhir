@@ -64,7 +64,7 @@ camera frame -> settle detection -> Gemini reads and judges -> SymPy second opin
 | Cues | voice hint, caption, screen flash, vibration | private to the student: caption, vibration, a desk light; no voice |
 | Who sees what | the student | the student sees their cue; the teacher sees which desks need a visit, the line, the kind of mistake, and after class where the whole class slipped |
 | Identity | none | desk numbers, never names |
-| Data kept | nothing | transcribed lines and verdicts; frames are discarded after the check and never leave the room |
+| Data kept | the last frame, in memory, for the laptop mirror; results cached for reliability | transcribed lines and verdicts; frames go to the model for the check and are not stored |
 
 The classroom layer (`TEACHIFY_UI=1`) adds, on top of the same engine: per-desk
 alerts the teacher works through (open, then "On my way", then resolved, with a
@@ -72,6 +72,9 @@ Helpful / Off-target rating), a student "I'm stuck" button and a desk light,
 "N desks have the same issue" reteach banners, a heatmap of confirmed errors by
 problem and kind of mistake, time to fix, and lesson exports. An alert closes
 itself when the desk's next check no longer shows the slip.
+
+Memhir is the product and the engine; the classroom layer follows the
+Teachify design and keeps its API contract.
 
 Deliberately out of scope: giving answers, cheating or attention detection,
 and gamification (points, streaks, timers on students).

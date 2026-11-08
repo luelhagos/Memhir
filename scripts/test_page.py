@@ -23,7 +23,7 @@ from pathlib import Path
 import websockets
 
 ROOT = Path(__file__).resolve().parent.parent
-PHOTO = ROOT / "test_images" / "test2_f.jpeg"
+PHOTO = next(p for p in (ROOT / "test_images" / "test2_f.jpeg", ROOT / "test_images" / "typed" / "typed_02.png") if p.exists())
 PORT = 9339
 
 

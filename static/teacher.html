@@ -182,12 +182,14 @@
     if (act === "yes") post(`/api/alert/${id}/feedback`, { helpful: true });
     if (act === "no") post(`/api/alert/${id}/feedback`, { helpful: false });
   });
+  const TOKEN = new URLSearchParams(location.search).get("token");
+  const demoUrl = path => path + (TOKEN ? "?token=" + encodeURIComponent(TOKEN) : "");
   $("sim").onclick = async () => {
-    const r = await (await post("/api/demo/simulate")).json();
-    $("simNote").textContent = r.students ? `Simulating ${r.students} desks…` : (r.detail || "Nothing to simulate.");
+    const r = await (await post(demoUrl("/api/demo/simulate"))).json();
+    $("simNote").textContent = r.students ? `Simulating ${r.students} desks…` : (r.detail || "Nothing to simulate (or the demo token is missing).");
     setTimeout(() => { $("simNote").textContent = ""; }, 8000);
   };
-  $("reset").onclick = () => { if (confirm("Start a new lesson? Every desk, alert and the heatmap are cleared.")) post("/api/demo/reset"); };
+  $("reset").onclick = () => { if (confirm("Start a new lesson? Every desk, alert and the heatmap are cleared.")) post(demoUrl("/api/demo/reset")); };
 
   // Live updates over server-sent events; plain polling if the stream is unavailable.
   let polling = null;
