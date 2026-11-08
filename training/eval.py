@@ -103,7 +103,7 @@ async def tinker_reader(model_path: str, base_model: str):
 
 
 def report(rows: list[dict], guesses: list[str]) -> None:
-    for source in ("ours", "hme100k"):
+    for source in sorted({r["source"] for r in rows}, key=lambda s: (s != "ours", s)):
         pairs = [(r["text"], g) for r, g in zip(rows, guesses) if r["source"] == source]
         if not pairs:
             continue

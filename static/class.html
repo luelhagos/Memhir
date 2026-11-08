@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memhir · Teacher view</title>
+  <style>
+    :root { --fine: #d1fae5; --fine-ink: #065f46; --error: #fee2e2; --error-ink: #991b1b; --unclear: #f3f4f6; --unclear-ink: #4b5563; --idle: #fafafa; --idle-ink: #9ca3af; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem 1.25rem; color: #111827; background: #fff; }
+    h1 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+    h1 span { font-size: 0.8rem; font-weight: normal; color: #4a1d7a; background: #f3e8ff; border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.5rem; vertical-align: middle; }
+    #summary { color: #374151; margin: 0 0 1rem; }
+    #summary b.alert { color: var(--error-ink); }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+    .desk { border-radius: 10px; padding: 0.6rem 0.7rem; min-height: 92px; border: 1px solid #e5e7eb; }
+    .desk h2 { margin: 0 0 0.2rem; font-size: 1rem; display: flex; justify-content: space-between; }
+    .desk .what { font-size: 0.85rem; line-height: 1.3; }
+    .desk .since { font-size: 0.78rem; opacity: 0.8; }
+    .fine { background: var(--fine); color: var(--fine-ink); } .error { background: var(--error); color: var(--error-ink); border-color: #fca5a5; }
+    .unclear { background: var(--unclear); color: var(--unclear-ink); } .idle { background: var(--idle); color: var(--idle-ink); }
+    .error.fresh { animation: pulse 1.2s ease-in-out 3; } @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.25); } }
+    table { border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid #e5e7eb; padding: 0.35rem 0.6rem; text-align: center; }
+    td.p { text-align: left; font-family: ui-monospace, monospace; }
+    td.n0 { color: #d1d5db; } td.n1 { background: #fef3c7; } td.n2 { background: #fde68a; } td.n3 { background: #f59e0b; color: #fff; } td.n4 { background: #b45309; color: #fff; }
+    #empty { color: #6b7280; }
+    footer { margin-top: 1.5rem; font-size: 0.8rem; color: #6b7280; }
+    button { font: inherit; padding: 0.3rem 0.7rem; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Memhir · Teacher view <span>Classroom</span></h1>
+  <p id="summary">Waiting for the first check...</p>
+  <div id="grid"></div>
+  <h2 style="font-size:1.05rem; margin:0 0 0.4rem">Where the class slipped <small style="font-weight:normal; color:#6b7280">(confirmed errors, by problem and kind of mistake)</small></h2>
+  <div id="heat"><p id="empty">No confirmed errors yet.</p></div>
+  <footer>Read-only. Built from each desk's transcribed lines and verdicts; no photos are stored or shown. Step records assist grading; the teacher decides.
+    <button id="reset" title="New lesson: clear every desk and the heatmap">New lesson</button></footer>
+  <script>
+    const grid = document.getElementById("grid"), heat = document.getElementById("heat"), summary = document.getElementById("summary");
+    const seenErrors = new Set();
+
+    function ago(seconds) {
+      if (seconds < 60) return Math.round(seconds) + " s";
+      if (seconds < 3600) return Math.round(seconds / 60) + " min";
+      return (seconds / 3600).toFixed(1) + " h";
+    }
+
+    function deskCard(d, now) {
+      const card = document.createElement("div");
+      card.className = "desk " + d.status;
+      const key = d.desk + ":" + d.error_since;
+      if (d.status === "error" && !seenErrors.has(key)) { card.classList.add("fresh"); seenErrors.add(key); }
+      const h = document.createElement("h2");
+      h.textContent = "Desk " + d.desk;
+      const tag = document.createElement("small");
+      tag.textContent = { fine: "on track", error: "needs a look", unclear: "not sure", idle: "idle" }[d.status];
+      h.append(tag);
+      const what = document.createElement("div");
+      what.className = "what";
+      if (d.status === "error") {
+        what.textContent = "line " + d.error_line + ": " + d.error_text + (d.mistake ? " (" + d.mistake + ")" : "");
+      } else if (d.status === "idle") {
+        what.textContent = d.last_seen ? "last check " + ago(now - d.last_seen) + " ago" : "no checks yet";
+      } else {
+        what.textContent = d.problem ? d.problem + " · " + d.lines_done + " line" + (d.lines_done === 1 ? "" : "s") : "";
+      }
+      card.append(h, what);
+      if (d.status === "error" && d.error_since) {
+        const since = document.createElement("div");
+        since.className = "since";
+        since.textContent = "unresolved for " + ago(now - d.error_since);
+        card.append(since);
+      }
+      return card;
+    }
+
+    function heatTable(hm) {
+      if (!hm.problems.length) { heat.innerHTML = '<p id="empty">No confirmed errors yet.</p>'; return; }
+      const table = document.createElement("table");
+      const head = document.createElement("tr");
+      head.append(...["Problem", ...hm.kinds, "Total"].map(t => { const th = document.createElement("th"); th.textContent = t; return th; }));
+      table.append(head);
+      for (const row of hm.problems) {
+        const tr = document.createElement("tr");
+        const p = document.createElement("td"); p.className = "p"; p.textContent = row.problem; tr.append(p);
+        for (const k of hm.kinds) {
+          const n = row.counts[k] || 0;
+          const td = document.createElement("td"); td.textContent = n || "·"; td.className = "n" + Math.min(4, n); tr.append(td);
+        }
+        const tot = document.createElement("td"); tot.textContent = row.total; tr.append(tot);
+        table.append(tr);
+      }
+      heat.replaceChildren(table);
+    }
+
+    async function refresh() {
+      try {
+        const data = await (await fetch("/class", { cache: "no-store" })).json();
+        grid.replaceChildren(...data.desks.map(d => deskCard(d, data.now)));
+        const active = data.desks.filter(d => d.status !== "idle").length;
+        summary.innerHTML = `${data.desks.length} desk${data.desks.length === 1 ? "" : "s"}, ${active} active · ` +
+          (data.unresolved ? `<b class="alert">${data.unresolved} with an unresolved error</b>` : "no unresolved errors") +
+          ` · ${data.heatmap.checks} checks this lesson`;
+        heatTable(data.heatmap);
+      } catch (err) {
+        summary.textContent = "Waiting for the server... (" + err.message + ")";
+      }
+    }
+    document.getElementById("reset").addEventListener("click", async () => {
+      if (!confirm("Start a new lesson? Every desk and the heatmap are cleared.")) return;
+      await fetch("/class/reset", { method: "POST" });
+      seenErrors.clear();
+      refresh();
+    });
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>

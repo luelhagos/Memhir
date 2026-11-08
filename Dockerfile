@@ -11,6 +11,7 @@ RUN pip install -r requirements.txt
 COPY main.py .
 COPY static/ static/
 COPY sources/ sources/
+COPY test_images/typed/ test_images/typed/
 
 # Secrets (GEMINI_API_KEY) come from the environment at run time; nothing is baked in.
 # Cloud Run sets $PORT. One worker: /latest and the result cache are per-process state.

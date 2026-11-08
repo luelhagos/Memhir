@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memhir · Desk node</title>
+<!-- The Teachify desk-node page, without the 3D twin. -->
+<link rel="stylesheet" href="/static/teachify/style.css">
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  #view { flex: 1; min-height: 0; position: relative; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .info { padding: 10px 12px; background: var(--card); border-top: 1.5px solid var(--ink); }
+  .state { font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--ink); }
+  .sub { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
+  .acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .btn { padding: 5px 9px; font-size: 13px; }
+  .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: var(--card); padding: 5px 9px; font-size: 13px; font-weight: 600; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  details { margin-top: 8px; font-size: 12px; }
+  summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+  .files { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; }
+  .files a { color: var(--ink); }
+  .err { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="view" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px">
+  <div id="bigdot" style="width:120px;height:120px;border-radius:50%;border:3px solid var(--ink);background:#2a2f36;box-shadow:0 0 0 0 transparent;transition:background .3s, box-shadow .3s"></div>
+  <div style="color:var(--muted);font-size:13px">Desk light · <span id="deskName">desk-07</span></div>
+</div>
+<div class="info">
+  <div class="state"><span class="dot" id="dot"></span><span id="label">Ready</span></div>
+  <div class="sub" id="sub">Tap the mount or Send a photo. A real capture sends the same event.</div>
+  <div class="acts">
+    <button class="btn" id="press">Send a photo</button>
+  </div>
+</div>
+<script>
+const DEVICE = "desk-" + String(new URLSearchParams(location.search).get("desk") || "1").padStart(2, "0");
+const LED = {
+  idle: { css: "#2a2f36", label: "Ready", sub: "Press Send a photo. A real capture sends the same event." },
+  waiting: { css: "#ffa21f", label: "Waiting for teacher", sub: "The alert is on the teacher's dashboard." },
+  coming: { css: "#2f7bff", label: "Teacher is on the way", sub: "The teacher tapped \"On my way\"." },
+  resolved: { css: "#19c37d", label: "Resolved", sub: "Returning to ready." },
+};
+const $ = (id) => document.getElementById(id);
+$("deskName").textContent = DEVICE;
+const capture = () => fetch(`/api/device/${DEVICE}/press`, {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "virtual" }),
+});
+$("press").onclick = capture;
+function applyLed(key) {
+  const t = LED[key] || LED.idle;
+  $("dot").style.background = t.css;
+  $("bigdot").style.background = t.css;
+  $("bigdot").style.boxShadow = key === "idle" ? "0 0 0 0 transparent" : `0 0 40px 8px ${t.css}`;
+  $("label").textContent = t.label;
+  $("sub").textContent = t.sub;
+}
+const es = new EventSource("/api/stream");
+es.onmessage = (e) => { const d = JSON.parse(e.data).devices[DEVICE]; applyLed(d ? d.led : "idle"); };
+es.onerror = () => setInterval(() => fetch(`/api/device/${DEVICE}`).then(r => r.json()).then(d => applyLed(d.led)).catch(() => {}), 3000);
+</script>
+</body>
+</html>

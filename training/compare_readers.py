@@ -241,7 +241,7 @@ def error_type(truth: str, guess: str) -> str:
 
 
 def score(rows: list[dict], guesses: list[str], name: str) -> None:
-    for source in ("ours", "hme100k"):
+    for source in sorted({r["source"] for r in rows}, key=lambda s: (s != "ours", s)):
         pairs = [(r["text"], g) for r, g in zip(rows, guesses) if r["source"] == source]
         if not pairs:
             continue

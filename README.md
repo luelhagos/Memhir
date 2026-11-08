@@ -1,71 +1,211 @@
 # Memhir
 
-*Your mentor, beside you as you work.* ("Memhir" means teacher.)
+**Your mentor, beside you as you work.** *Memhir* (መምህር) means "teacher".
 
-A tutor that watches handwritten math through a camera, stays quiet while the
-work is right, and at the first wrong step points at that line and gives a
-short hint, never the answer. One Gemini call per check reads the page and
-judges each step against the line above; SymPy re-checks every algebra step
-from the transcribed text, and only an error both agree on is spoken.
+Memhir watches a student's handwritten math through a camera, stays quiet while
+the work is right, and at the first wrong step points at that line and gives a
+short hint. It never gives the answer. One engine serves two settings: a phone
+propped over a notebook at home, and a fixed camera on every desk at school
+with a live dashboard for the teacher.
 
-**One engine, two deployments.**
-*Home*: a phone propped over the notebook (`MEMHIR_SOURCE=browser`, default);
-voice hints, captions, flash, vibration; hints in English, Spanish or Tigrinya.
-*Classroom*: a fixed camera over each desk (`MEMHIR_SOURCE=rtsp`,
-`MEMHIR_RTSP_URL`, `MEMHIR_CROP`); cues private to the student, no voice;
-frames stay on the classroom server. No answers given, no cheating detection.
+**Live demo:** https://memhir-demo-piscgxlfuq-uc.a.run.app
+(open `/?desk=1` on a phone; `/teacher` or `/stage?desk=1` on a laptop)
 
-## Run it
+## Contents
 
-    python -m venv .venv && source .venv/bin/activate
-    pip install -r requirements.txt
-    echo 'GEMINI_API_KEY=...' > .env         # optional: GEMINI_MODEL, GEMINI_FALLBACK_MODEL
-    uvicorn main:app --reload                # open http://127.0.0.1:8000
+1. [How it works](#how-it-works)
+2. [Two deployments](#two-deployments)
+3. [Quick start](#quick-start)
+4. [Configuration](#configuration)
+5. [Pages and API](#pages-and-api)
+6. [Results](#results)
+7. [Training the handwriting reader](#training-the-handwriting-reader)
+8. [Tests](#tests)
+9. [Deploying](#deploying)
+10. [Repository layout](#repository-layout)
+11. [Data, models and licence](#data-models-and-licence)
 
-On an Android phone over USB: `scripts/phone_link.sh`, then open
-`http://localhost:8000` in Chrome on the phone. Laptop second screen:
-`http://127.0.0.1:8000/?screen`.
+## How it works
+
+```
+camera frame -> settle detection -> Gemini reads and judges -> SymPy second opinion -> policy -> cues
+(phone or       (the pen has        every line, each against    re-derives each step     (hint,     (voice, caption,
+ desk camera)    lifted)             the line above; two hints   from the text; agree     escalate,  buzz, flash,
+                                     and a box per line          or disagree              cool-down)  desk light)
+```
+
+- **Settle detection.** The page compares a small greyscale copy of the frame
+  every second with the previous one and with the last-checked frame. A check
+  is sent only when the page has changed and then held still, so a hand that is
+  still writing never triggers one.
+- **Step-conditional judgement.** One model call reads every line and judges
+  each one only against the line directly above it. Only the line where a
+  mistake first appears is flagged; later lines that follow correctly from it
+  are marked *consistent* and never spoken about. The prompt transcribes first
+  and judges second, and is told never to correct while transcribing.
+- **Neuro-symbolic gate.** Where two consecutive lines are plain algebra, SymPy
+  solves both and checks that the step preserves the solution set (with
+  variable bindings, numeric substitution, crossed-out lines, restarts and
+  operation annotations such as `-7  -7` handled). The verdict is spoken only
+  when the model and SymPy agree; a disagreement becomes "not sure, take another
+  look"; a misread line can be corrected by the student with one tap and is
+  re-judged from the corrected text.
+- **Hints, never answers.** Hints escalate on repeated attempts at the same line
+  (a nudge, then a specific pointer, then an offer to work it through together).
+  The full solution is shown only after two hints or on request, one step at a
+  time. Hints are produced in the student's language (English, Spanish,
+  Tigrinya).
+
+## Two deployments
+
+| | Home: personal tutor | Classroom: a camera on every desk |
+|---|---|---|
+| Camera | the phone, propped over the notebook | a fixed camera above each desk (RTSP), pen and paper unchanged |
+| Cues | voice hint, caption, screen flash, vibration | private to the student: caption, vibration, a desk light; no voice |
+| Who sees what | the student | the student sees their cue; the teacher sees which desks need a visit, the line, the kind of mistake, and after class where the whole class slipped |
+| Identity | none | desk numbers, never names |
+| Data kept | nothing | transcribed lines and verdicts; frames are discarded after the check and never leave the room |
+
+The classroom layer (`TEACHIFY_UI=1`) adds, on top of the same engine: per-desk
+alerts the teacher works through (open, then "On my way", then resolved, with a
+Helpful / Off-target rating), a student "I'm stuck" button and a desk light,
+"N desks have the same issue" reteach banners, a heatmap of confirmed errors by
+problem and kind of mistake, time to fix, and lesson exports. An alert closes
+itself when the desk's next check no longer shows the slip.
+
+Deliberately out of scope: giving answers, cheating or attention detection,
+and gamification (points, streaks, timers on students).
+
+## Quick start
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+echo 'GEMINI_API_KEY=your-key' > .env
+TEACHIFY_UI=1 uvicorn main:app --reload
+```
+
+Open http://127.0.0.1:8000 on the laptop, or on a phone. A phone needs a
+secure context for its camera: either the deployed HTTPS URL, or over USB with
+`scripts/phone_link.sh` and `http://localhost:8000` on the phone.
+
+For a desk camera, add `MEMHIR_RTSP_URL` and `MEMHIR_CROP` (below); the phone
+then offers *Camera: Phone / Desk*.
+
+## Configuration
+
+All settings are environment variables (a `.env` file is read).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `GEMINI_API_KEY` | required | Google AI Studio key |
+| `GEMINI_MODEL` | `gemini-3.6-flash` | the model that reads and judges |
+| `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | tried when the main model refuses or times out |
+| `TEACHIFY_UI` | `0` | `1` turns on the classroom layer: dashboard, alerts, desk lights, exports, `/api/*` |
+| `MEMHIR_SOURCE` | `browser` | default camera: `browser` (phone) or `rtsp` (desk camera) |
+| `MEMHIR_RTSP_URL` | unset | `rtsp://USER:PASS@CAMERA_IP:554/stream1`; when set, the page offers the camera switch |
+| `MEMHIR_CROP` | unset | `x,y,w,h` in pixels of the camera frame: the sheet of paper (`scripts/pick_crop.py` helps) |
+| `MEMHIR_READER_URL` | unset | the fine-tuned handwriting reader's sidecar (`training/serve_reader.py`); when set, every check is re-read by it |
+
+## Pages and API
+
+| Page | Purpose |
+|---|---|
+| `/` | the student: live camera, checks, hints, ask a question, "do it together". `?desk=N` names the desk; `?screen` is a read-only laptop mirror |
+| `/teacher` | the class dashboard (classroom layer) |
+| `/stage?desk=N` | three panes for a projector: one student's screen, the dashboard, the desk node |
+| `/node?desk=N` | the desk light and button |
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /check` `{image, mode, hint_lang, desk, model, reader}` | read and judge one frame; returns lines with verdict, reason, hints, mistake kind, box, confidence |
+| `POST /rejudge` `{lines}` | re-judge from corrected text, no photo |
+| `POST /ask`, `/solve`, `/practice` | a question about the work; the step-by-step walkthrough; similar questions |
+| `GET /source`, `GET /health` | what the server offers; liveness |
+| `GET /api/state`, `GET /api/stream` | the class snapshot; the same over server-sent events |
+| `POST /api/alert/{id}/ack` · `/resolve` · `/feedback` | the teacher's actions on an alert |
+| `GET /api/device/{id}`, `POST /api/device/{id}/press` | the desk light; the desk button or "I'm stuck" |
+| `GET /api/export/lesson.csv` · `reteach.csv` · `lesson.json` | the lesson's slip episodes; what to reteach; everything |
+| `POST /api/demo/simulate`, `/api/demo/reset` | replay saved pages as extra desks; new lesson |
+
+`/api/*`, `/node` and `/stage` exist only with `TEACHIFY_UI=1`.
 
 ## Results
 
-Handwriting reader comparison on 1,000 held-out HME100K line crops
-(`training/compare_readers.py`; exact match after normalisation, Wilson 95% CI):
+**Handwriting reader.** We fine-tuned an open 4B vision model to transcribe
+handwritten math lines and compared it with the hosted models the app can use,
+on 1,000 held-out HME100K line crops (exact match after normalisation; Wilson
+95% intervals; full write-up with data, parameters and costs in
+[`docs/results.md`](docs/results.md)).
 
-| Reader | Exact | 95% CI | CER | Cost for 1,005 lines |
-|---|---|---|---|---|
-| **Qwen3.5-4B + our LoRA** (open weights) | **76.5%** | [73.8, 79.0] | 0.036 | ~$0.05 |
-| Gemini 3.6 Flash (the app's reader) | 57.9% | [54.8, 60.9] | 0.119 | $0.88 |
-| Qwen3.5-4B base | 52.0% | [48.9, 55.1] | 0.113 | ~$0.05 |
-| Gemini 3.5 Flash-lite (fallback) | 51.1% | [48.0, 54.2] | 0.171 | $0.37 |
-| Claude Sonnet 5.5 | 49.1% | [46.0, 52.2] | 0.662 | $0.36 |
+| Reader | Weights | Exact | 95% CI | CER | Cost, 1,005 lines |
+|---|---|---|---|---|---|
+| **Qwen3.5-4B + our LoRA** | open | **76.5%** | [73.8, 79.0] | 0.036 | ~$0.05 |
+| Gemini 3.6 Flash (the app's reader) | closed | 57.9% | [54.8, 60.9] | 0.119 | $0.88 |
+| Qwen3.5-4B base | open | 52.0% | [48.9, 55.1] | 0.113 | ~$0.05 |
+| Gemini 3.5 Flash-lite (fallback) | closed | 51.1% | [48.0, 54.2] | 0.171 | $0.37 |
+| Claude Sonnet 5.5 | closed | 49.1% | [46.0, 52.2] | 0.662 | $0.36 |
 
-The LoRA: Qwen3.5-4B, rank 16, one epoch over 20,016 lines, trained on Tinker
-for $1.88 in 2 h 9 min. It was trained on the same dataset's conventions, so the
-gap over the hosted models is an upper bound; the direction is not in doubt.
-Full write-up, parameters and every cost: [docs/results.md](docs/results.md).
+The LoRA (rank 16, one epoch over 20,016 lines) cost $1.88 and 2 h 9 min on
+Tinker. It was trained on the same dataset's conventions, so the gap over the
+hosted models is an upper bound; the direction is not in doubt. A second round
+on 36,000 further lines (new HME100K ids, Google's MathWriting, and synthetic
+lines rendered in 28 handwriting fonts) is reported in `docs/results.md`.
 
-Judging evidence (`scripts/accuracy_test.py`, 29 labelled images): step-by-step
+**Judging.** On 29 labelled images (`scripts/accuracy_test.py`), step-by-step
 judging leaves every valid line after a mistake unflagged (18/18) where
-whole-page grading flags all of them (0/18); the SymPy gate removed the one
+whole-page grading flags all of them (0/18), and the SymPy gate removed the one
 false alarm on the synthetic set.
+
+## Training the handwriting reader
+
+`training/` holds the data preparation (HME100K, MathWriting, a synthetic
+generator), the LoRA fine-tune on [Tinker](https://thinkingmachines.ai/tinker/),
+the multi-reader benchmark, and a small sidecar that serves the fine-tuned
+reader to the app. See [`training/README.md`](training/README.md).
 
 ## Tests
 
-    python scripts/test_verify.py          # SymPy gate, offline
-    python scripts/test_page.py            # page behaviour in headless Chrome, model stubbed (server running)
-    python scripts/test_rtsp_source.py     # classroom camera mode on a video file, no camera needed
+```bash
+python scripts/test_verify.py        # the SymPy gate, offline (39 step pairs, 13 whole pages)
+python scripts/test_page.py          # page behaviour in headless Chrome with the model stubbed (needs a running server)
+python scripts/test_teacher.py       # the classroom layer end to end on a spare port
+python scripts/test_rtsp_source.py   # desk-camera mode on a video file, no camera needed
+```
 
-## Deploy to Cloud Run (Home mode)
+## Deploying
 
-    gcloud services enable run.googleapis.com cloudbuild.googleapis.com secretmanager.googleapis.com artifactregistry.googleapis.com
-    printf '%s' "$GEMINI_API_KEY" | gcloud secrets create gemini-key --data-file=-
-    scripts/deploy_cloudrun.sh             # prints the service URL
+The Home product and the classroom dashboard run on Google Cloud Run; the desk
+camera itself stays on the classroom's own server.
 
-The key lives in Secret Manager only; nothing secret is in the image.
-Classroom (RTSP) mode runs on the classroom's own server, not in the cloud.
+```bash
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com secretmanager.googleapis.com artifactregistry.googleapis.com
+printf '%s' "$GEMINI_API_KEY" | gcloud secrets create gemini-key --data-file=-
+TEACHIFY_UI=1 SERVICE=memhir-demo REGION=us-central1 MAX_INSTANCES=1 scripts/deploy_cloudrun.sh
+```
 
-## Layout
+The key is mounted from Secret Manager; nothing secret is in the image. Class
+state is in memory, so run one instance.
 
-`main.py` (FastAPI) and `static/index.html` (vanilla JS) are the app;
-`sources/rtsp_source.py` the desk camera; `training/` the reader fine-tune and
-benchmark; `scripts/` tests and helpers; `docs/results.md` the results.
+## Repository layout
+
+```
+main.py                  FastAPI backend: the engine, the classroom layer, the API
+static/index.html        the student page (vanilla JS, no build step)
+static/teacher.html      the class dashboard
+static/teachify/         stage and desk-node pages, shared stylesheet
+sources/rtsp_source.py   desk camera: newest frame, reconnects, crop
+scripts/                 tests, the deploy script, the phone link, the class simulator, the crop picker
+training/                data preparation, LoRA fine-tune, benchmark, reader sidecar
+docs/results.md          the reader results with every parameter and cost
+test_images/             the labelled typed and synthetic test sets
+```
+
+## Data, models and licence
+
+Handwriting data: HME100K (Yuan et al.,
+2022) and MathWriting (Gervais et al., 2024, CC BY-NC-SA 4.0); synthetic lines
+use Google Fonts handwriting faces (OFL). Models: Gemini (Google), Qwen3.5-4B
+(Alibaba) fine-tuned on Tinker (Thinking Machines).
+
+Code is released under the MIT licence (see `LICENSE`).

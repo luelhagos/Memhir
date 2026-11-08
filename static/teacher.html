@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memhir · Teacher</title>
+  <!-- Look follows the shared Teachify stylesheet; the data is Memhir's. -->
+  <link rel="stylesheet" href="/static/teachify/style.css">
+  <style>
+    body { font-size: 18px; line-height: 1.45; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+    header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    header.top h1 { font: 700 30px/1.1 var(--serif); }
+    header.top h1 .brand { font-size: 30px; }
+    header.top h1 small { font: 600 13px var(--sans); color: #4a1d7a; background: #efe6fb; border-radius: 99px; padding: 3px 10px; margin-left: 8px; vertical-align: middle; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill { font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 4px 12px; color: var(--muted); }
+    .pill.on { color: var(--go); border-color: var(--go); background: var(--go-soft); }
+    .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat b { display: block; font: 700 52px/1 var(--serif); white-space: nowrap; }
+    .stat span { font-size: 16px; color: var(--muted); }
+    .stat.amber { border-color: var(--amber); border-left: 6px solid var(--amber); } .stat.amber b { color: var(--amber); }
+    h2.sec { font: 700 22px/1.2 var(--serif); margin: 0 0 12px; } h2.sec small { font: 15px var(--sans); color: var(--muted); font-weight: normal; }
+    .seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin-bottom: 16px; }
+    .seat { background: #fff; border: 1px solid var(--line); border-radius: 6px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
+    .seat.stuck { background: var(--pen); border-color: var(--pen); color: #fff; }
+    .seat.done { background: var(--go-soft); border-color: var(--go); color: #0a5a42; }
+    .seat.working { color: var(--muted); font-weight: 500; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .tile { border-left: 6px solid var(--line); }
+    .tile.writing { border-left-color: #9aa3ad; } .tile.visit { border-left-color: var(--amber); } .tile.fixed, .tile.ontrack { border-left-color: var(--go); }
+    .tile .num { font: 700 36px/1 var(--serif); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font: 600 13px var(--sans); border-radius: 99px; padding: 3px 10px; }
+    .badge.writing { background: #ece8da; color: var(--muted); } .badge.visit { background: #fff3cd; color: var(--amber); } .badge.fixed, .badge.ontrack { background: var(--go-soft); color: var(--go); }
+    .tile .line { font: 18px var(--mono); overflow-wrap: anywhere; min-height: 1.4em; }
+    .tile .ago { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .grid .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+    .stuck { margin-bottom: 28px; }
+    .stuck .empty { text-align: center; color: var(--muted); font-size: 18px; padding: 12px 0; }
+    .alert { padding: 14px 0; border-top: 1px solid var(--line); }
+    .alert:first-child { border-top: 0; padding-top: 0; }
+    .alert.resolved { opacity: .55; }
+    .alert header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+    .alert h3 { font: 700 20px var(--serif); }
+    .tag { font-size: 13px; font-weight: 700; border-radius: 6px; padding: 2px 8px; background: var(--pen-soft); color: var(--pen); margin-left: 6px; }
+    .tag.sim { background: #ece8da; color: var(--muted); } .tag.hw { background: var(--blue-soft); color: var(--blue); }
+    .tag.since { background: #ece8da; color: var(--muted); font-weight: 600; } .tag.fixed { background: var(--go-soft); color: var(--go); }
+    .prob { font: 15px var(--mono); color: var(--muted); margin-bottom: 6px; }
+    .work { font: 17px/1.5 var(--mono); }
+    .brief { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+    .brief p { margin-bottom: 4px; } .brief b { font-weight: 650; }
+    .brief .local { font-family: "Noto Sans Ethiopic", "Abyssinica SIL", var(--sans); }
+    footer.foot a { color: var(--ink); }
+    .by { font-size: 13px; color: var(--muted); }
+    .acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+    .acts .right { margin-left: auto; display: flex; gap: 6px; }
+    .acts [aria-pressed=true] { background: var(--ink); color: #fff; }
+    .banner { background: var(--high); border: 1px solid var(--ink); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
+    .banner h3 { font: 700 20px/1.25 var(--serif); margin-bottom: 4px; }
+    .slipped ul { list-style: none; padding: 0; margin: 0; }
+    .slipped li { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); font-size: 18px; flex-wrap: wrap; }
+    .slipped li:first-child { border-top: 0; padding-top: 0; }
+    .slipped .p { font: 18px var(--mono); min-width: 220px; }
+    .slipped .kinds { color: var(--muted); } .slipped .kinds b { color: var(--ink); }
+    .slipped .total { margin-left: auto; font-weight: 700; }
+    .slipped .empty { text-align: center; color: var(--muted); padding: 12px 0; }
+    footer.foot { margin-top: 28px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+    footer.foot .demo { display: flex; gap: 8px; align-items: center; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; background: #fff; }
+    footer.foot .demo .btn { font-size: 14px; padding: 5px 10px; }
+    @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat b { font-size: 40px; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><span class="brand">Mem<i>hir</i></span> · Live class <small title="Deployment: a camera on every desk; cues private to the student">Classroom</small></h1>
+    <div class="pills" id="pills"></div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <h2 class="sec">Desks</h2>
+  <section class="seats" id="seats" aria-label="Seating chart" hidden></section>
+  <section class="grid" id="grid"><div class="card empty">No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.</div></section>
+
+  <h2 class="sec">Who's stuck</h2>
+  <div id="clusters"></div>
+  <section class="card stuck" id="alerts" aria-live="polite"><div class="empty">No one is stuck right now.</div></section>
+
+  <h2 class="sec">Where the class slipped <small>confirmed errors by problem and kind of mistake, this lesson</small></h2>
+  <section class="card slipped" id="heat"><div class="empty">No confirmed errors yet.</div></section>
+
+  <footer class="foot">
+    <div>Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.
+      · Export: <a href="/api/export/lesson.csv">this lesson (CSV)</a> · <a href="/api/export/reteach.csv">what to reteach (CSV)</a> · <a href="/api/export/lesson.json">everything (JSON)</a></div>
+    <div class="demo"><span>Demo controls:</span><button class="btn quiet" id="sim">Simulate class</button><button class="btn quiet" id="reset">New lesson</button><span id="simNote"></span></div>
+  </footer>
+</div>
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
+  const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  const ago = s => s < 60 ? Math.round(s) + " s" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h";
+
+  function tileState(x) {
+    if (x.desk_status === "error") return ["visit", "needs a visit"];
+    if (x.desk_status === "fine") return x.fixed ? ["fixed", "fixed it"] : ["ontrack", "on track"];
+    return ["writing", "writing"];
+  }
+  function tileHtml(x, now) {
+    const [cls, label] = tileState(x);
+    return `<div class="card tile ${cls}">
+      <div class="num"><span>${esc(String(x.seat || x.id))}</span><span class="badge ${cls}">${label}</span></div>
+      <div class="line">${esc(x.last_line || x.problem || "")}</div>
+      <div class="ago">${x.last_seen ? ago(now - x.last_seen) + " ago" : "no checks yet"}${x.lines_done ? " · " + x.lines_done + " line" + (x.lines_done === 1 ? "" : "s") : ""}</div>
+    </div>`;
+  }
+  function workHtml(rows) {
+    return '<div class="work">' + rows.map((r, i) => `<div class="${esc(r.status)}"><span class="n">${i + 1}</span>${esc(r.text)}</div>`).join("") + "</div>";
+  }
+  function alertHtml(a, now) {
+    const tags = [];
+    if (a.help_requested) tags.push(`<span class="tag hw">${a.source === "hardware" ? "Desk button" : "Asked for help"}</span>`);
+    if (a.misconception) tags.push(`<span class="tag">${esc(a.label)}</span>`);
+    if (a.status !== "resolved") tags.push(`<span class="tag since">${a.status === "coming" ? "on my way · " : ""}${ago(now - a.created)}</span>`);
+    if (a.simulated) tags.push('<span class="tag sim">Simulated</span>');
+    if (a.status === "resolved" && a.resolved_by === "student") tags.push(`<span class="tag fixed">Fixed it themselves${a.resolved_at ? " · " + ago(a.resolved_at - a.created) : ""}</span>`);
+    else if (a.status === "resolved" && a.resolved_at) tags.push(`<span class="tag since">resolved · ${ago(a.resolved_at - a.created)}</span>`);
+    const acts = a.status === "resolved" ? "" : `
+      <div class="acts">
+        ${a.status === "open" ? `<button class="btn primary" data-act="ack" data-id="${a.id}">On my way</button>` : ""}
+        <button class="btn" data-act="resolve" data-id="${a.id}">Resolved</button>
+        <span class="right">
+          <button class="btn quiet" aria-pressed="${a.feedback === true}" data-act="yes" data-id="${a.id}">Helpful</button>
+          <button class="btn quiet" aria-pressed="${a.feedback === false}" data-act="no" data-id="${a.id}">Off target</button>
+        </span>
+      </div>`;
+    return `<article class="alert ${a.status}">
+      <header><h3>${esc(a.student)}</h3><div>${tags.join("")}</div></header>
+      <div class="prob">${esc(a.problem || "(no problem read yet)")}</div>
+      ${a.rows.length ? workHtml(a.rows) : ""}
+      <div class="brief">
+        <p><b>What happened:</b> ${esc(a.brief.diagnosis)}</p>
+        <p><b>Say to the student:</b> ${esc(a.brief.say)}</p>
+        ${a.brief.say_local ? `<p class="local"><b>In their language:</b> ${esc(a.brief.say_local)}</p>` : ""}
+      </div>${acts}
+    </article>`;
+  }
+  function slippedHtml(hm) {
+    if (!hm.problems.length) return '<div class="empty">No confirmed errors yet.</div>';
+    return "<ul>" + hm.problems.map(row => `<li><span class="p">${esc(row.problem)}</span>` +
+      `<span class="kinds">${hm.kinds.filter(k => row.counts[k]).map(k => `${esc(k)} <b>×${row.counts[k]}</b>`).join(" · ")}</span>` +
+      `<span class="total">${row.total}</span></li>`).join("") + "</ul>";
+  }
+  function render(s) {
+    const open = s.alerts.filter(a => a.status !== "resolved");
+    const online = Object.values(s.devices).filter(d => d.hardware_online).length;
+    $("pills").innerHTML = `<span class="pill on">Gemini: ${esc(s.ai.gemini.model)}</span>` +
+      (s.ai.reader.configured ? `<span class="pill on">Fine-tuned reader: on</span>` : "") +
+      `<span class="pill ${online ? "on" : ""}">Desk nodes online: ${online}</span>`;
+    $("stats").innerHTML =
+      `<div class="card stat ${open.length ? "amber" : ""}"><b>${open.length}</b><span>need attention</span></div>` +
+      `<div class="card stat"><b>${s.students.filter(x => x.desk_status === "fine").length}</b><span>on track</span></div>` +
+      `<div class="card stat"><b>${s.self_corrected}</b><span>fixed it themselves</span></div>` +
+      `<div class="card stat"><b>${s.median_fix_s == null ? "–" : ago(s.median_fix_s)}</b><span>median time to fix</span></div>` +
+      `<div class="card stat"><b>${s.heatmap.checks}</b><span>checks this lesson</span></div>`;
+    $("seats").hidden = s.students.length < 2;
+    $("seats").innerHTML = s.students.map(x => `<div class="seat ${x.status}" title="${esc(x.problem)}">${esc(String(x.seat || x.id))}</div>`).join("");
+    $("grid").innerHTML = s.students.length ? s.students.map(x => tileHtml(x, s.now)).join("")
+      : '<div class="card empty">No desks yet. Open the student page with ?desk=N on each phone, or press Simulate class.</div>';
+    $("clusters").innerHTML = s.clusters.map(c => `<div class="banner"><h3>${c.count} desks have the same issue: ${esc(c.label)}</h3><div>Pause for a 2-minute reteach. ${esc(c.reteach)}</div></div>`).join("");
+    $("alerts").innerHTML = s.alerts.length ? s.alerts.slice(0, 20).map(a => alertHtml(a, s.now)).join("") : '<div class="empty">No one is stuck right now.</div>';
+    $("heat").innerHTML = slippedHtml(s.heatmap);
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const { id, act } = b.dataset;
+    if (act === "ack") post(`/api/alert/${id}/ack`);
+    if (act === "resolve") post(`/api/alert/${id}/resolve`);
+    if (act === "yes") post(`/api/alert/${id}/feedback`, { helpful: true });
+    if (act === "no") post(`/api/alert/${id}/feedback`, { helpful: false });
+  });
+  $("sim").onclick = async () => {
+    const r = await (await post("/api/demo/simulate")).json();
+    $("simNote").textContent = r.students ? `Simulating ${r.students} desks…` : (r.detail || "Nothing to simulate.");
+    setTimeout(() => { $("simNote").textContent = ""; }, 8000);
+  };
+  $("reset").onclick = () => { if (confirm("Start a new lesson? Every desk, alert and the heatmap are cleared.")) post("/api/demo/reset"); };
+
+  // Live updates over server-sent events; plain polling if the stream is unavailable.
+  let polling = null;
+  function startStream() {
+    const es = new EventSource("/api/stream");
+    es.onmessage = e => render(JSON.parse(e.data));
+    es.onerror = () => { es.close(); if (!polling) polling = setInterval(() => fetch("/api/state", { cache: "no-store" }).then(r => r.json()).then(render).catch(() => {}), 2000); };
+  }
+  startStream();
+</script>
+</body>
+</html>

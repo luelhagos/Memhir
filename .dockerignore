@@ -2,7 +2,7 @@
 .venv/
 __pycache__/
 cache/
-test_images/
+logs/
 training/
 docs/
 scripts/
@@ -11,3 +11,8 @@ scripts/
 *.png
 crop_preview*.jpg
 .git/
+# test_images: nothing except the twelve typed demo pages Simulate class uses (232 KB)
+test_images/*
+!test_images/typed/
+test_images/typed/*
+!test_images/typed/*.png

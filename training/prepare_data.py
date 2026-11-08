@@ -192,8 +192,9 @@ def our_crops(server: str) -> list[dict]:
 
 def write(rows: list[dict], path: Path) -> None:
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
-    print(f"  {path.relative_to(HERE)}: {len(rows)} lines "
-          f"({sum(r['source'] == 'ours' for r in rows)} ours, {sum(r['source'] == 'hme100k' for r in rows)} HME100K)")
+    from collections import Counter
+    counts = ", ".join(f"{n} {src}" for src, n in sorted(Counter(r["source"] for r in rows).items()))
+    print(f"  {path.relative_to(HERE)}: {len(rows)} lines ({counts})")
 
 
 def main() -> None:

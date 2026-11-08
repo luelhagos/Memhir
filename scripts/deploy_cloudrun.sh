@@ -3,6 +3,8 @@
 #
 #   scripts/deploy_cloudrun.sh                       # uses the current gcloud project
 #   PROJECT=my-project REGION=us-east1 scripts/deploy_cloudrun.sh
+#   TEACHIFY_UI=1 SERVICE=memhir-demo MAX_INSTANCES=1 scripts/deploy_cloudrun.sh   # with the classroom alerts layer (teachify-ui branch)
+# TEACHIFY_UI is only passed when set, so a Home-only deploy needs nothing new.
 #
 # One-time, before the first deploy (the key never goes into the image or the repo):
 #   gcloud services enable run.googleapis.com cloudbuild.googleapis.com secretmanager.googleapis.com artifactregistry.googleapis.com
@@ -37,12 +39,12 @@ gcloud run deploy "$SERVICE" \
   --memory 1Gi \
   --timeout 300 \
   --set-secrets "GEMINI_API_KEY=gemini-key:latest" \
-  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}"
+  --set-env-vars "MEMHIR_SOURCE=browser,GEMINI_MODEL=${GEMINI_MODEL},GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}${TEACHIFY_UI:+,TEACHIFY_UI=${TEACHIFY_UI}}"
 
 URL=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format 'value(status.url)')
 echo
 echo "deployed: $URL"
-echo "health:   $(curl -s "$URL/healthz")"
+echo "health:   $(curl -s "$URL/health")"       # /healthz is swallowed by Cloud Run's front end; /health reaches the app
 echo "phone:    open $URL on the phone (HTTPS, so the camera works without USB); laptop screen: $URL/?screen"
 echo "note: /latest (the laptop screen) is per-instance state; with more than one instance the screen can"
 echo "      miss checks. For a demo use --max-instances 1 (MAX_INSTANCES=1 re-run) or keep one phone at a time."

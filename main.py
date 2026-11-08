@@ -13,6 +13,8 @@ import io
 import json
 import os
 import re
+import asyncio
+import threading
 import time
 from contextlib import asynccontextmanager
 from functools import lru_cache
@@ -21,7 +23,7 @@ from pathlib import Path
 import sympy
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from google import genai
 from google.genai import types
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -402,6 +404,8 @@ def start_frame_source():
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    main_loop["loop"] = asyncio.get_running_loop()
+    load_verdict_log()
     start_frame_source()
     yield
     if camera:
@@ -415,6 +419,9 @@ class CheckRequest(BaseModel):
     image: str  # base64 JPEG (a "data:...;base64," prefix is tolerated)
     mode: str = "step"  # "step" (the product) or "global" (baseline for the accuracy test)
     hint_lang: str = "en"  # "en" or "ti": the language of the student-facing hint text only
+    desk: str = "1"  # which desk (classroom mode: ?desk=N on the page); "1" at home
+    model: str | None = None  # a closed model from MODEL_CHOICES; None = the server default
+    reader: str = "auto"  # "auto": use the fine-tuned (open) reader when configured; "off": never
 
 
 class AskRequest(BaseModel):
@@ -446,6 +453,7 @@ class StateUpdate(BaseModel):
     said: str | None = None
     steps: list[dict] | None = None
     session: str | None = None
+    desk: str | None = None
 
 
 # Demo insurance: the last good result for each exact image (same bytes, mode
@@ -481,6 +489,285 @@ def recall_result(key: str) -> dict | None:
 
 # The last check, kept in memory for the laptop "second screen" (GET /latest).
 latest: dict = {"at": 0.0, "image": "", "result": None, "state": {}}
+
+# ---------------------------------------------------------------- classroom: desks and the verdict log
+# One record per check per desk: what was read and judged, never the frame. The
+# teacher view (static/teacher.html, GET /class) is read-only aggregation of this.
+# Kept in memory and appended to logs/verdicts.jsonl (local file, not committed).
+
+VERDICT_LOG = Path(__file__).parent / "logs" / "verdicts.jsonl"
+desks: dict[str, dict] = {}        # desk -> {"at", "result", "state", "image"} (image only for the laptop screen)
+verdicts: list[dict] = []          # the log, oldest first
+
+
+def record_verdicts(desk: str, result: dict, simulated: bool = False) -> None:
+    lines = result.get("lines") or []
+    record = {
+        "t": time.time(), "desk": desk, "mode": result.get("mode", "step"), "simulated": simulated,
+        "problem": lines[0]["text"] if lines else "",
+        "lines": [{"index": l["index"], "text": l["text"], "verdict": l["verdict"], "mistake": l.get("mistake", "none"),
+                   "confidence": l.get("confidence", "low")} for l in lines],
+    }
+    verdicts.append(record)
+    try:
+        VERDICT_LOG.parent.mkdir(exist_ok=True)
+        with VERDICT_LOG.open("a") as f:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        print(f"verdict log not written ({exc})")
+
+
+def load_verdict_log() -> None:
+    if VERDICT_LOG.exists():
+        for line in VERDICT_LOG.read_text().splitlines():
+            try:
+                verdicts.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+
+
+def desk_status(desk: str, entry: dict, now: float) -> dict:
+    """What the teacher sees for one desk: fine / error (unresolved, since when) / unclear / idle."""
+    result = entry.get("result") or {}
+    lines = result.get("lines") or []
+    error = next((l for l in lines if l["verdict"] == "error" and l.get("confidence") == "high" and not l.get("superseded") and not l.get("crossed_out")), None)
+    unclear = any(l["verdict"] == "unclear" for l in lines)
+    age = now - entry.get("at", 0)
+    if error:
+        status = "error"   # unresolved: stays visible however long ago the check was
+    elif age > 300:
+        status = "idle"
+    elif unclear:
+        status = "unclear"
+    elif lines:
+        status = "fine"
+    else:
+        status = "idle"
+    since = entry.get("error_since") if status == "error" else None
+    return {"desk": desk, "status": status, "last_seen": entry.get("at", 0), "problem": lines[0]["text"] if lines else "",
+            "lines_done": len(lines), "error_line": error["index"] + 1 if error else None,
+            "error_text": error["text"] if error else "", "mistake": error.get("mistake", "other") if error else "",
+            "error_since": since, "said": (entry.get("state") or {}).get("said", "")}
+
+
+def heatmap(records: list[dict]) -> dict:
+    """problem x mistake category -> count of checks that showed that error, plus per-desk totals."""
+    cells: dict[str, dict[str, int]] = {}
+    per_desk: dict[str, int] = {}
+    seen: set = set()   # one count per (desk, problem, line, kind): a slip that stays on the page across checks is one slip
+    for rec in records:
+        if rec.get("mode") == "global":   # accuracy-test baseline runs are not lessons
+            continue
+        for l in rec["lines"]:
+            if l["verdict"] == "error" and l.get("confidence") == "high":
+                kind = l.get("mistake") or "other"
+                key = (rec["desk"], rec["problem"] or "?", l["index"], kind)
+                if key in seen:
+                    continue
+                seen.add(key)
+                cells.setdefault(rec["problem"] or "?", {}).setdefault(kind, 0)
+                cells[rec["problem"] or "?"][kind] += 1
+                per_desk[rec["desk"]] = per_desk.get(rec["desk"], 0) + 1
+    kinds = sorted({k for row in cells.values() for k in row})
+    return {"problems": [{"problem": p, "counts": row, "total": sum(row.values())} for p, row in sorted(cells.items(), key=lambda kv: -sum(kv[1].values()))],
+            "kinds": kinds, "per_desk": per_desk, "checks": sum(1 for r in records if r.get("mode") != "global")}
+
+
+def note_desk(desk: str, result: dict, jpeg: bytes | None, source: str = "phone", simulated: bool = False) -> None:
+    entry = desks.setdefault(desk, {"at": 0.0, "image": "", "result": None, "state": {}, "error_since": None, "simulated": False, "fixed": 0})
+    now = time.time()
+    status_before = desk_status(desk, entry, now)["status"]
+    entry.update(at=now, result=result, simulated=simulated)
+    if jpeg is not None and not TEACHIFY_UI:   # classroom mode keeps no frame per desk; only lines and verdicts
+        entry["image"] = base64.b64encode(jpeg).decode()
+    status = desk_status(desk, entry, now)
+    if status["status"] == "error" and status_before != "error":
+        entry["error_since"] = now
+    elif status["status"] != "error":
+        entry["error_since"] = None
+    if TEACHIFY_UI:
+        update_alerts(desk, entry, status, source)
+        publish()
+
+
+# ---------------------------------------------------------------- classroom: alerts for the teacher, LEDs for the desk node
+# The same contract as Teachify's API (/api/state, /api/stream, /api/alert/{id}/...,
+# /api/device/{id}), so its desk node page, 3D twin and ESP32 firmware work against
+# this server unchanged. An alert opens when a desk's check shows a confirmed error,
+# moves to "coming" when the teacher taps "On my way", and resolves when the teacher
+# says so or the desk's next check no longer shows the error (counted as fixed by
+# the student). Desks are seat numbers; there is no roster of names.
+
+TEACHIFY_UI = os.environ.get("TEACHIFY_UI", "0").strip().lower() in ("1", "true", "yes", "on")   # the whole layer is off by default
+CLUSTER_MIN = 3                 # open alerts with the same kind of mistake -> a reteach banner
+RESOLVED_GLOW_SECONDS = 4       # the desk light stays green this long after a fix
+HARDWARE_ONLINE_SECONDS = 8     # a node that polled within this is "online"
+
+MISTAKE_INFO = {   # our mistake categories -> label, what to say, and a 2-minute reteach for the class
+    "sign": ("Sign error", "Ask what was done to both sides when the term crossed the equals sign.",
+             "Replace 'move it over' with 'do the same to both sides' and model one line on the board."),
+    "arithmetic": ("Arithmetic slip", "Ask them to redo just that calculation out loud.",
+                   "Have pairs swap work and check each other's arithmetic by substitution."),
+    "distribution": ("Partial distribution", "Ask what the outside number should multiply.",
+                     "Area model: a rectangle split into the two terms, times the outside number; find both areas."),
+    "dropped term": ("Dropped a term", "Ask them to count the terms on each side before and after the step.",
+                     "Rewrite each line with every term, even the ones that did not change."),
+    "one side only": ("Changed one side only", "Ask what was done to the other side.",
+                      "Balance picture: anything done to one pan must be done to the other."),
+    "exponent": ("Exponent error", "Ask what the exponent means written out.",
+                 "Expand x^2 and x^3 as products on the board before the rule."),
+    "fraction": ("Fraction error", "Ask what the whole numerator or denominator is before simplifying.",
+                 "Bracket the whole numerator and denominator before dividing anything."),
+    "copying": ("Copying slip", "Ask them to compare this line with the one above, term by term.",
+                "Read the previous line aloud before writing the next one."),
+    "other": ("Calculation slip", "Ask them to explain what they did between these two lines.",
+              "Have students swap work and check each other's lines by substitution."),
+}
+
+alerts: dict[int, dict] = {}
+alert_seq = {"next": 1}
+devices: dict[str, dict] = {}        # "desk-07" -> {"id", "desk", "led", "resolved_at", "last_seen", "last_source"}
+class_stats = {"self_corrected": 0}
+subscribers: list[asyncio.Queue] = []
+main_loop: dict = {"loop": None}
+
+
+def device_id_for(desk: str) -> str:
+    return f"desk-{int(desk):02d}" if desk.isdigit() else f"desk-{desk}"
+
+
+def device_for(desk: str) -> dict:
+    did = device_id_for(desk)
+    return devices.setdefault(did, {"id": did, "desk": desk, "student_id": desk, "led": "idle", "resolved_at": 0.0, "last_seen": 0.0, "last_source": None})
+
+
+def led_for(device: dict) -> str:
+    if device["led"] == "resolved" and time.time() - device["resolved_at"] > RESOLVED_GLOW_SECONDS:
+        device["led"] = "idle"
+    return device["led"]
+
+
+def set_led(desk: str, value: str) -> None:
+    device = device_for(desk)
+    device["led"] = value
+    if value == "resolved":
+        device["resolved_at"] = time.time()
+
+
+def open_alert_for(desk: str) -> dict | None:
+    return next((a for a in alerts.values() if a["desk"] == desk and a["status"] != "resolved"), None)
+
+
+def rows_for(result: dict | None) -> list[dict]:
+    rows, seen_error = [], False
+    for line in (result or {}).get("lines") or []:
+        if line["verdict"] == "error" and line.get("confidence") == "high" and not line.get("crossed_out") and not line.get("superseded"):
+            status, seen_error = "error", True
+        elif line["verdict"] == "unclear":
+            status = "unread"
+        elif seen_error or line["verdict"] == "consistent":
+            status = "after_error"
+        else:
+            status = "ok"
+        rows.append({"text": line["text"], "status": status})
+    return rows
+
+
+def new_alert(desk: str, entry: dict, status: dict, kind: str, source: str) -> dict:
+    alert = build_alert(desk, entry, status, kind, source, alert_seq["next"])
+    alert_seq["next"] += 1
+    alerts[alert["id"]] = alert
+    return alert
+
+
+def build_alert(desk: str, entry: dict, status: dict, kind: str, source: str, alert_id: int) -> dict:
+    lines = (entry.get("result") or {}).get("lines") or []
+    error = next((l for l in lines if l["index"] + 1 == status.get("error_line")), None) if status.get("error_line") else None
+    local = next((error[k] for k in ("hint2_es", "hint_es", "hint2_ti", "hint_ti") if error and error.get(k)), "") if error else ""
+    kind_key = (error or {}).get("mistake") or "other"
+    label, say, _ = MISTAKE_INFO.get(kind_key, MISTAKE_INFO["other"])
+    hint = (error or {}).get("hint2") or (error or {}).get("hint") or ""
+    alert = {
+        "id": alert_id, "desk": desk, "student_id": desk, "student": f"Desk {desk}", "seat": int(desk) if desk.isdigit() else 0,
+        "kind": kind, "source": source, "help_requested": kind == "help",
+        "course": "Algebra", "problem": status.get("problem", ""), "prompt": "Solve",
+        "rows": rows_for(entry.get("result")), "misconception": kind_key if error else None,
+        "label": label if error else "Asked for help",
+        "brief": {"diagnosis": (error or {}).get("reason") or "Asked for help. No invalid line has been detected yet.",
+                  "say": hint or say, "say_local": local, "practice": None, "provider": "", "latency_ms": None},
+        "status": "open", "created": time.time(), "resolved_at": None, "simulated": bool(entry.get("simulated")), "feedback": None,
+    }
+    return alert
+
+
+def update_alerts(desk: str, entry: dict, status: dict, source: str) -> None:
+    """After a check: open, refresh or resolve this desk's alert; set the desk light."""
+    existing = open_alert_for(desk)
+    if status["status"] == "error":
+        if existing and existing["problem"] == status["problem"]:
+            # the same problem, still wrong: keep the alert's state, refresh what the teacher sees
+            fresh = build_alert(desk, entry, status, "error", existing["source"], existing["id"])
+            fresh.update(status=existing["status"], help_requested=existing["help_requested"], created=existing["created"], feedback=existing["feedback"])
+            alerts[existing["id"]] = fresh
+        else:
+            if existing:
+                existing["status"] = "resolved"
+                existing["resolved_at"] = time.time()
+            new_alert(desk, entry, status, "error", source)
+        if device_for(desk)["led"] not in ("coming",):
+            set_led(desk, "waiting")
+    elif existing and existing["kind"] == "error" and status["status"] in ("fine", "unclear"):
+        existing["status"] = "resolved"
+        existing["resolved_by"] = "student"
+        existing["resolved_at"] = time.time()
+        class_stats["self_corrected"] += 1
+        entry["fixed"] = entry.get("fixed", 0) + 1
+        set_led(desk, "resolved")
+
+
+def clusters() -> list[dict]:
+    from collections import Counter
+    counts = Counter(a["misconception"] for a in alerts.values() if a["status"] != "resolved" and a["misconception"])
+    return [{"misconception": k, "label": MISTAKE_INFO.get(k, MISTAKE_INFO["other"])[0], "count": n,
+             "reteach": MISTAKE_INFO.get(k, MISTAKE_INFO["other"])[2]} for k, n in counts.most_common() if n >= CLUSTER_MIN]
+
+
+def snapshot() -> dict:
+    now = time.time()
+    students = []
+    for desk, entry in sorted(desks.items(), key=lambda kv: (len(kv[0]), kv[0])):
+        st = desk_status(desk, entry, now)
+        lines = (entry.get("result") or {}).get("lines") or []
+        students.append({"id": desk, "name": f"Desk {desk}", "seat": int(desk) if desk.isdigit() else 0,
+                         "status": {"error": "stuck", "fine": "done", "unclear": "working", "idle": "working"}[st["status"]],
+                         "desk_status": st["status"], "problem": st["problem"], "fixed": entry.get("fixed", 0),
+                         "last_line": lines[-1]["text"] if lines else "", "lines_done": len(lines), "last_seen": entry.get("at", 0),
+                         "simulated": bool(entry.get("simulated")), "error_since": st["error_since"]})
+    devs = {k: {**d, "led": led_for(d), "hardware_online": now - d["last_seen"] < HARDWARE_ONLINE_SECONDS} for k, d in devices.items()}
+    ordered = sorted(alerts.values(), key=lambda a: (a["status"] == "resolved", not a["help_requested"], a["simulated"], -a["id"]))
+    fix_times = sorted(a["resolved_at"] - a["created"] for a in alerts.values() if a.get("resolved_at") and a.get("resolved_by") == "student")
+    median_fix = fix_times[len(fix_times) // 2] if fix_times else None
+    return {"now": now, "students": students, "alerts": ordered, "clusters": clusters(),
+            "self_corrected": class_stats["self_corrected"], "median_fix_s": median_fix, "devices": devs, "heatmap": heatmap(verdicts),
+            "unresolved": sum(1 for a in alerts.values() if a["status"] != "resolved"),
+            "ai": {"gemini": {"configured": bool(os.getenv("GEMINI_API_KEY")), "model": MODEL, "last_ok": True},
+                   "reader": {"configured": bool(READER_URL)}}}
+
+
+def publish() -> None:
+    """Push a fresh snapshot to every /api/stream listener (safe from worker threads)."""
+    loop = main_loop["loop"]
+    if not loop or not subscribers:
+        return
+    message = json.dumps(snapshot())
+
+    def push():
+        for queue in list(subscribers):
+            try:
+                queue.put_nowait(message)
+            except asyncio.QueueFull:
+                pass
+    loop.call_soon_threadsafe(push)
 
 # ---------------------------------------------------------------- Gemini
 
@@ -525,11 +812,16 @@ def generate(client: genai.Client, model: str, parts: list, schema: dict) -> dic
     return json.loads(response.text)
 
 
-def generate_with_fallback(parts: list, schema: dict) -> dict:
+MODEL_CHOICES = {"gemini-3.6-flash": "Gemini 3.6 Flash", "gemini-3.5-flash-lite": "Gemini 3.5 Flash-lite"}   # closed; the open reader is the sidecar
+
+
+def generate_with_fallback(parts: list, schema: dict, model: str | None = None) -> dict:
     """Try MODEL (twice if it was refused quickly, as on an overload spike),
-    then FALLBACK_MODEL; 502 if all fail (overload, timeout, bad JSON)."""
+    then FALLBACK_MODEL; 502 if all fail (overload, timeout, bad JSON).
+    `model` (from the page's Model selector) replaces MODEL for this call."""
     client = get_client()
-    attempts = [MODEL, MODEL, FALLBACK_MODEL]
+    first = model if model in MODEL_CHOICES else MODEL
+    attempts = [first, first] + [m for m in (MODEL, FALLBACK_MODEL) if m != first]
     while attempts:
         model = attempts.pop(0)
         started = time.perf_counter()
@@ -801,15 +1093,18 @@ def index() -> FileResponse:
 
 
 @app.get("/healthz")
+@app.get("/health")
 def healthz() -> dict:
-    """Liveness for Cloud Run and load balancers: no model call, no secrets."""
-    return {"ok": True, "source": FRAME_SOURCE, "model": MODEL}
+    """Liveness for Cloud Run and load balancers: no model call, no secrets.
+    Cloud Run's front end answers /healthz itself (404), so use /health there."""
+    return {"ok": True, "source": FRAME_SOURCE, "model": MODEL, "teachify": TEACHIFY_UI}
 
 
 @app.get("/source")
 def frame_source() -> dict:
     """The default frame source and whether a desk camera is configured / sending frames."""
-    return {"source": FRAME_SOURCE, "reader": READER_URL or None,
+    return {"source": FRAME_SOURCE, "reader": READER_URL or None, "teachify": TEACHIFY_UI,
+            "model": MODEL, "models": MODEL_CHOICES,
             "rtsp": {"configured": camera is not None, "connected": bool(camera and camera.frames),
                      "crop": list(camera.crop) if camera and camera.crop else None,
                      "age_s": round(time.time() - camera._ts, 1) if camera and camera.frames else None}}
@@ -829,17 +1124,17 @@ def frame_jpg() -> Response:
 
 
 @app.post("/check")
-def check(req: CheckRequest) -> dict:
+def check(req: CheckRequest, simulated: bool = False) -> dict:
     started = time.perf_counter()
     step_mode = req.mode != "global"
     prompt = prompt_for(CHECK_PROMPT if step_mode else GLOBAL_PROMPT, req.hint_lang)
     jpeg = decode_image(req.image)
     key = cache_key(jpeg, req.mode, req.hint_lang)
     try:
-        raw = generate_with_fallback([types.Part.from_bytes(data=jpeg, mime_type="image/jpeg"), prompt], schema_for(req.hint_lang))
+        raw = generate_with_fallback([types.Part.from_bytes(data=jpeg, mime_type="image/jpeg"), prompt], schema_for(req.hint_lang), model=req.model)
         result = clean_result(raw, second_opinion_on=step_mode, hint_lang=req.hint_lang)
         result["mode"] = "step" if step_mode else "global"
-        if step_mode:
+        if step_mode and req.reader != "off":
             result = second_reading(jpeg, result, req.hint_lang)
         remember_result(key, result)
     except HTTPException as exc:
@@ -849,21 +1144,285 @@ def check(req: CheckRequest) -> dict:
         print(f"every model failed ({exc.detail}); serving the saved result for this image")
         result = dict(result, cached=True)
     result["server_ms"] = round((time.perf_counter() - started) * 1000)
-    latest.update(at=time.time(), image=base64.b64encode(jpeg).decode(), result=result)
+    latest.update(at=time.time(), image=base64.b64encode(jpeg).decode(), result=result, desk=req.desk)
+    note_desk(req.desk, result, jpeg, source="camera" if FRAME_SOURCE == "rtsp" else "phone", simulated=simulated)
+    record_verdicts(req.desk, result, simulated=simulated)
     return result
 
 
 @app.post("/state")
 def state(req: StateUpdate) -> dict:
     """The phone reports what it said or showed; the laptop screen mirrors it."""
-    latest["state"].update(req.model_dump(exclude_none=True))
+    update = req.model_dump(exclude_none=True)
+    desk = update.pop("desk", None) or latest.get("desk") or "1"
+    latest["state"].update(update)
     latest["at"] = time.time()
+    desks.setdefault(desk, {"at": 0.0, "image": "", "result": None, "state": {}, "error_since": None, "simulated": False, "fixed": 0})["state"].update(update)
+    publish()
     return {"ok": True}
 
 
 @app.get("/latest")
-def get_latest() -> dict:
+def get_latest(desk: str | None = None) -> dict:
+    """The laptop screen: the last check overall, or one desk's (?desk=N)."""
+    if desk and desk in desks:
+        entry = desks[desk]
+        return {"at": entry["at"], "image": entry["image"], "result": entry["result"], "state": entry["state"], "desk": desk}
     return latest
+
+
+@app.get("/class")
+def class_view() -> dict:
+    """The teacher view's data: every desk's status now, and the error heatmap from the verdict log. No frames."""
+    now = time.time()
+    rows = [desk_status(d, e, now) for d, e in sorted(desks.items(), key=lambda kv: (len(kv[0]), kv[0]))]
+    return {"now": now, "desks": rows, "heatmap": heatmap(verdicts),
+            "unresolved": sum(r["status"] == "error" for r in rows)}
+
+
+@app.get("/teacher")
+def teacher_page() -> FileResponse:
+    """TEACHIFY_UI=1: the alerts dashboard (Teachify layout). Off: the plain read-only class view."""
+    name = "teacher.html" if TEACHIFY_UI else "class.html"
+    return FileResponse(INDEX_HTML.parent / name, headers={"Cache-Control": "no-store"})
+
+
+@app.get("/stage")
+def stage_page() -> FileResponse:
+    """Three panes for a projector: the student's screen for one desk, the dashboard, the desk node."""
+    require_teachify()
+    return FileResponse(INDEX_HTML.parent / "teachify" / "stage.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/node")
+def node_page() -> FileResponse:
+    require_teachify()
+    return FileResponse(INDEX_HTML.parent / "teachify" / "node.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/static/teachify/{name}")
+def teachify_static(name: str) -> FileResponse:
+    require_teachify()
+    path = (INDEX_HTML.parent / "teachify" / name).resolve()
+    if path.parent != (INDEX_HTML.parent / "teachify").resolve() or not path.exists():
+        raise HTTPException(404)
+    return FileResponse(path, headers={"Cache-Control": "no-store"})
+
+
+def require_teachify() -> None:
+    if not TEACHIFY_UI:
+        raise HTTPException(404, "classroom API is off (set TEACHIFY_UI=1)")
+
+
+class PressBody(BaseModel):
+    source: str = "hardware"
+    problem_id: str | None = None
+
+
+class FeedbackBody(BaseModel):
+    helpful: bool
+
+
+@app.get("/api/state")
+def api_state() -> dict:
+    require_teachify()
+    return snapshot()
+
+
+@app.get("/api/health")
+def api_health() -> dict:
+    require_teachify()
+    return {"ok": True, "ai": snapshot()["ai"]}
+
+
+@app.get("/api/stream")
+async def api_stream():
+    """Server-sent events: a snapshot on connect, on every change, and every 3 s as a heartbeat."""
+    require_teachify()
+    queue: asyncio.Queue = asyncio.Queue(maxsize=20)
+    subscribers.append(queue)
+
+    async def events():
+        try:
+            yield f"data: {json.dumps(snapshot())}\n\n"
+            while True:
+                try:
+                    yield f"data: {await asyncio.wait_for(queue.get(), timeout=3)}\n\n"
+                except asyncio.TimeoutError:
+                    yield f"data: {json.dumps(snapshot())}\n\n"
+        finally:
+            subscribers.remove(queue)
+    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+def get_alert(alert_id: int) -> dict:
+    if alert_id not in alerts:
+        raise HTTPException(404, "Unknown alert")
+    return alerts[alert_id]
+
+
+@app.post("/api/alert/{alert_id}/ack")
+def api_ack(alert_id: int) -> dict:
+    require_teachify()
+    alert = get_alert(alert_id)
+    alert["status"] = "coming"
+    set_led(alert["desk"], "coming")
+    publish()
+    return {"ok": True}
+
+
+@app.post("/api/alert/{alert_id}/resolve")
+def api_resolve(alert_id: int) -> dict:
+    require_teachify()
+    alert = get_alert(alert_id)
+    alert["status"] = "resolved"
+    alert["resolved_by"] = "teacher"
+    alert["resolved_at"] = time.time()
+    set_led(alert["desk"], "resolved")
+    publish()
+    return {"ok": True}
+
+
+@app.post("/api/alert/{alert_id}/feedback")
+def api_feedback(alert_id: int, body: FeedbackBody) -> dict:
+    require_teachify()
+    get_alert(alert_id)["feedback"] = body.helpful
+    publish()
+    return {"ok": True}
+
+
+@app.post("/api/device/{device_id}/press")
+def api_press(device_id: str, body: PressBody) -> dict:
+    """The desk button (hardware) or the student's "I'm stuck" (virtual): asks the teacher over."""
+    require_teachify()
+    desk = device_id.split("-", 1)[-1].lstrip("0") or "0"
+    device = device_for(desk)
+    source = "hardware" if body.source == "hardware" else "virtual"
+    device["last_source"] = source
+    if source == "hardware":
+        device["last_seen"] = time.time()
+    entry = desks.setdefault(desk, {"at": time.time(), "image": "", "result": None, "state": {}, "error_since": None, "simulated": False, "fixed": 0})
+    alert = open_alert_for(desk)
+    if alert:
+        alert["help_requested"] = True
+        alert["source"] = source
+    else:
+        new_alert(desk, entry, desk_status(desk, entry, time.time()), "help", source)
+    if device["led"] != "coming":
+        device["led"] = "waiting"
+    publish()
+    return {"led": device["led"]}
+
+
+@app.get("/api/device/{device_id}")
+def api_device(device_id: str, poll: bool = False) -> dict:
+    require_teachify()
+    desk = device_id.split("-", 1)[-1].lstrip("0") or "0"
+    device = device_for(desk)
+    if poll:
+        was_online = time.time() - device["last_seen"] < HARDWARE_ONLINE_SECONDS
+        device["last_seen"] = time.time()
+        if not was_online:
+            publish()
+    return {"led": led_for(device)}
+
+
+def lesson_rows() -> list[dict]:
+    """One row per slip episode (an alert), for the teacher's export. Desk numbers, never names."""
+    rows = []
+    for a in sorted(alerts.values(), key=lambda a: a["id"]):
+        err = next((r for r in a["rows"] if r["status"] == "error"), None)
+        rows.append({
+            "time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(a["created"])), "desk": a["desk"], "problem": a["problem"],
+            "error_line": (a["rows"].index(err) + 1) if err else "", "error_text": err["text"] if err else "",
+            "mistake": a.get("misconception") or "", "label": a["label"], "status": a["status"], "resolved_by": a.get("resolved_by", ""),
+            "time_to_fix_s": round(a["resolved_at"] - a["created"]) if a.get("resolved_at") else "",
+            "help_requested": a["help_requested"], "teacher_rating": {True: "helpful", False: "off target"}.get(a["feedback"], ""),
+            "simulated": a["simulated"],
+        })
+    return rows
+
+
+def reteach_rows() -> list[dict]:
+    hm = heatmap(verdicts)
+    rows = []
+    for p in hm["problems"]:
+        for kind, n in sorted(p["counts"].items(), key=lambda kv: -kv[1]):
+            label, _, reteach = MISTAKE_INFO.get(kind, MISTAKE_INFO["other"])
+            rows.append({"problem": p["problem"], "mistake": kind, "label": label, "desks": n, "reteach": reteach})
+    return rows
+
+
+def csv_response(rows: list[dict], name: str) -> Response:
+    import csv
+    import io
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=list(rows[0].keys()) if rows else ["empty"])
+    writer.writeheader()
+    writer.writerows(rows)
+    return Response(out.getvalue(), media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+
+@app.get("/api/export/lesson.csv")
+def export_lesson_csv() -> Response:
+    require_teachify()
+    return csv_response(lesson_rows(), time.strftime("memhir-lesson-%Y%m%d-%H%M.csv"))
+
+
+@app.get("/api/export/reteach.csv")
+def export_reteach_csv() -> Response:
+    require_teachify()
+    return csv_response(reteach_rows(), time.strftime("memhir-reteach-%Y%m%d-%H%M.csv"))
+
+
+@app.get("/api/export/lesson.json")
+def export_lesson_json() -> dict:
+    require_teachify()
+    snap = snapshot()
+    return {"exported": time.strftime("%Y-%m-%d %H:%M:%S"), "desks": snap["students"], "slips": lesson_rows(), "reteach": reteach_rows(),
+            "self_corrected": snap["self_corrected"], "median_fix_s": snap["median_fix_s"], "checks": snap["heatmap"]["checks"]}
+
+
+@app.post("/api/demo/simulate")
+def api_simulate(desks_n: int = 5) -> dict:
+    """Run labelled test pages through the real pipeline as desks 2..N+1, in the background."""
+    require_teachify()
+    pages = sorted((Path(__file__).parent / "test_images" / "typed").glob("typed_*.png"))
+    pages += sorted((Path(__file__).parent / "test_images" / "New_test_images").glob("*.jpeg"))
+    pages = [p for p in pages if p.exists()][:desks_n]
+    if not pages:
+        return {"ok": False, "students": 0, "detail": "no demo pages on this server (test_images/typed is missing)"}
+
+    def run():
+        for i, page in enumerate(pages):
+            try:
+                req = CheckRequest(image=base64.b64encode(page.read_bytes()).decode(), desk=str(i + 2))
+                check(req, simulated=True)
+            except Exception as exc:
+                print(f"simulate desk {i + 2}: {exc}")
+            time.sleep(0.5)
+    threading.Thread(target=run, daemon=True).start()
+    return {"ok": True, "students": len(pages)}
+
+
+@app.post("/api/demo/reset")
+def api_reset() -> dict:
+    require_teachify()
+    return class_reset()
+
+
+@app.post("/class/reset")
+def class_reset() -> dict:
+    """New lesson: forget every desk and start the heatmap afresh (the log file keeps the history)."""
+    desks.clear()
+    verdicts.clear()
+    alerts.clear()
+    devices.clear()
+    class_stats["self_corrected"] = 0
+    if VERDICT_LOG.exists():   # keep the history under a dated name; a restart then starts clean
+        VERDICT_LOG.rename(VERDICT_LOG.with_name(time.strftime("verdicts-%Y%m%d-%H%M%S.jsonl")))
+    publish()
+    return {"ok": True}
 
 
 @app.post("/clear")
@@ -887,6 +1446,9 @@ def rejudge(req: RejudgeRequest) -> dict:
         for old, new in zip(latest["result"]["lines"], result["lines"]):
             new["bbox"] = old["bbox"]
         latest.update(at=time.time(), result=result)
+        desk = latest.get("desk") or "1"
+        note_desk(desk, result, None)
+        record_verdicts(desk, result)
     return result
 
 

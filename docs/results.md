@@ -52,7 +52,7 @@ All on [Tinker](https://thinkingmachines.ai/tinker/) with the
 | Method | LoRA, rank 16 |
 | Renderer | `qwen3_5_disable_thinking` (no thinking tokens; the answer is the text) |
 | Prompt | "Read this handwritten math line and write it as plain keyboard text, exactly as written. Reply with the text only." |
-| Image size | longest side 640 px (≈ 90 image tokens per line; prompt total 101–133 tokens, mean 111) |
+| Image size | longest side 640 px (≈ 90 image tokens per line; prompt total 101 to 133 tokens, mean 111) |
 | Epochs | 1 (every training line seen once) |
 | Batch size | 8 lines |
 | Steps | 2,502 |

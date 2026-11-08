@@ -1,0 +1,22 @@
+# What `gcloud run deploy --source .` uploads to Cloud Build: only what the image needs.
+# (.git is never uploaded; .env never leaves the laptop; the key comes from Secret Manager.)
+.gcloudignore
+.git/
+.env
+.venv/
+__pycache__/
+cache/
+logs/
+training/
+docs/
+scripts/
+*.md
+*.jpeg
+*.jpg
+*.png
+crop_preview*.jpg
+# test_images: nothing except the twelve typed demo pages Simulate class uses (232 KB)
+test_images/*
+!test_images/typed/
+test_images/typed/*
+!test_images/typed/*.png

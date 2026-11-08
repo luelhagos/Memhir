@@ -5,128 +5,145 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Memhir</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 1rem auto; padding: 0 1rem; color: #111; }
-    h1 { font-size: 1.3rem; margin: 0; }
-    #tagline { margin: 0 0 0.5rem; color: #555; font-size: 0.95rem; }
-    #modeBadge { display: inline-block; margin-left: 0.6rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8rem; vertical-align: middle; background: #e8eef7; color: #1f3a5f; }
-    #modeBadge.classroom { background: #f3e8ff; color: #4a1d7a; }
-    #modeNote { margin: 0 0 0.5rem; font-size: 0.9rem; color: #4a1d7a; }
-    body.screen #tagline { font-size: 1.2rem; }
-    h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+    /* Look shared with the teacher page and the desk-node page (shared stylesheet, inlined: this page must work in Home mode alone). */
+    :root { color-scheme: light; --paper: #f7f4ea; --card: #fffdf6; --ink: #1b2430; --muted: #5d6673; --line: #d9d3c1; --grid: #e7e2d2;
+            --pen: #c9321f; --pen-soft: #fbe6df; --high: #ffe45c; --go: #0f7a5a; --go-soft: #dcf2e8; --blue: #2257c7; --blue-soft: #e2eafb; --amber: #b76a00;
+            --accent: var(--blue); --accent-soft: var(--blue-soft);
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --serif: Charter, "Iowan Old Style", Georgia, serif; }
+    body.classroom { --accent: #6b21a8; --accent-soft: #f3e8ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px 12px 24px; color: var(--ink); font: 16px/1.4 var(--sans); background-color: var(--paper);
+           background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
     [hidden] { display: none !important; }
-
-    .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
-    button, .upload { font: inherit; padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid #999; background: #fff; cursor: pointer; }
+    header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    h1 { font: 700 26px/1.1 var(--serif); margin: 0; } .brand i { color: var(--pen); font-style: italic; }
+    #modeBadge { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font: 600 12px var(--sans); vertical-align: middle; background: var(--accent-soft); color: var(--accent); }
+    #tagline { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+    #modeNote { margin: 4px 0 0; font-size: 14px; color: var(--accent); }
+    .langPick { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    h2 { font: 700 18px/1.2 var(--serif); margin: 0 0 8px; }
+    .card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+    .card.primary { box-shadow: 3px 3px 0 var(--accent); border-color: var(--accent); }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row.sub { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--muted); }
+    button, .upload, select, input[type=number], #question { font: inherit; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 8px; padding: 9px 13px; cursor: pointer; }
+    select, input[type=number] { padding: 6px 8px; } input[type=number] { width: 4.2rem; }
+    .row.sub select { font-size: 14px; } #lang { font-size: 14px; padding: 4px 6px; }
     button:disabled { opacity: 0.5; cursor: wait; }
-    #check, #askBtn, #next, #start { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
-    #voiceState { color: #555; font-size: 0.85rem; }
-    button.on { background: #16a34a; border-color: #16a34a; color: #fff; }
-
-    #tuning { color: #555; font-size: 0.85rem; }
-    #tuning input { width: 3.5rem; font: inherit; padding: 0.1rem 0.25rem; }
-    #tuning select { font: inherit; padding: 0.1rem 0.25rem; }
-    body.screen #flash { display: none; }
-    #mode { font: inherit; padding: 0.45rem 0.6rem; border-radius: 6px; border: 1px solid #999; background: #fff; }
-    #status { margin: 0.5rem 0; min-height: 1.4em; }
+    #check, #askBtn, #next, #start { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+    button.on { background: var(--go); border-color: var(--go); color: #fff; }
+    #stuck { background: var(--high); font-weight: 700; }
+    body.classroom #stuck { order: -1; } body.classroom #voiceState, body.classroom #tagline { display: none; }
+    #voiceState { color: var(--muted); font-size: 13px; }
+    #cues, #cues label { color: var(--muted); font-size: 14px; }
+    details.card summary { cursor: pointer; font-weight: 600; color: var(--muted); font-size: 14px; }
+    #tuning { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    #status { margin: 6px 2px; min-height: 1.4em; color: var(--muted); font-size: 15px; }
     /* What the tutor last said, so it can be read as well as heard. */
-    #said { margin: 0.5rem 0; padding: 0.6rem 0.8rem; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 1.2rem; line-height: 1.35;
-            font-family: "Noto Sans Ethiopic", "Abyssinica SIL", system-ui, sans-serif; }
-    #voiceNote { margin: -0.25rem 0 0.5rem; color: #777; font-size: 0.85rem; }
+    #said { margin: 0 0 10px; padding: 12px 14px; background: var(--high); border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); font-size: 1.2rem; line-height: 1.35;
+            font-family: "Noto Sans Ethiopic", "Abyssinica SIL", var(--sans); }
+    #voiceNote { margin: -4px 0 8px; color: var(--muted); font-size: 13px; }
     /* Error cue for the eyes: a red edge glow pulsed for 300 ms. */
-    #flash { position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 14px rgba(220, 38, 38, 0.9); opacity: 0; transition: opacity 0.15s; z-index: 9; }
-    #flash.on { opacity: 1; }
-    #flash.good { box-shadow: inset 0 0 0 14px rgba(22, 163, 74, 0.9); }
-    #policy { font: inherit; padding: 0.45rem 0.6rem; border-radius: 6px; border: 1px solid #999; background: #fff; }
-    #cues, #cues label { color: #555; font-size: 0.9rem; }
+    #flash { position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 14px rgba(201, 50, 31, 0.9); opacity: 0; transition: opacity 0.15s; z-index: 9; }
+    #flash.on { opacity: 1; } #flash.good { box-shadow: inset 0 0 0 14px rgba(15, 122, 90, 0.9); }
+    body.screen #flash { display: none; }
 
     /* Picture on the left, results list beside it (below it on a narrow screen). */
-    #main { display: flex; gap: 0.75rem; align-items: flex-start; flex-wrap: wrap; }
+    #main { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 10px; }
     @media (min-width: 700px) { #main { flex-wrap: nowrap; } }
-    /* The stage shrink-wraps the picture, capped so the page still fits a phone. */
-    #stage { position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%; background: #111; border-radius: 8px; overflow: hidden; }
+    #stage { position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%; background: #111; border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
     #stage video, #stage img { display: block; max-width: 100%; max-height: 58vh; width: auto; height: auto; }
     #overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .errorLabel { position: absolute; right: 0; max-width: 45%; background: #dc2626; color: #fff;
-                  font-size: 12px; line-height: 1.25; padding: 2px 6px; border-radius: 4px 0 0 4px; }
-
+    .errorLabel { position: absolute; right: 0; max-width: 45%; background: var(--pen); color: #fff; font-size: 12px; line-height: 1.25; padding: 2px 6px; border-radius: 4px 0 0 4px; }
     #side { flex: 1 0 240px; min-width: 0; }
-    /* The frame that was checked, with the mistake circled: it stays right when the phone moves. */
-    #snapshot, #crop { display: block; width: 100%; max-width: 360px; border-radius: 6px; margin-bottom: 0.5rem; }
+    #side:empty { display: none; }
+    #snapshot, #crop { display: block; width: 100%; max-width: 360px; border: 1.5px solid var(--ink); border-radius: 8px; margin-bottom: 8px; background: #fff; }
+    #results { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+    #results:not(:empty) { background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; padding: 10px 12px; }
+    #results li { margin: 0 0 6px; line-height: 1.3; }
+    #results .num { display: inline-block; min-width: 1.4em; text-align: center; color: #fff; border-radius: 4px; font-weight: 600; }
+    #results .read { font-family: var(--mono); }
+    #results .reject { font-size: 12px; padding: 2px 8px; float: right; margin-left: 8px; }
+    section { margin: 0 0 10px; padding: 12px 14px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; }
+    #steps, #practice { margin: 0 0 8px; padding-left: 1.4rem; } #steps li, #practice li { margin: 0 0 8px; }
+    .write { font-family: var(--mono); font-size: 1.1rem; font-weight: 600; } .why { color: var(--muted); font-size: 14px; }
+    #question { flex: 1 1 12rem; cursor: text; }
+    #chat p { margin: 4px 0; } #chat .student { color: var(--muted); }
+    #session { color: var(--muted); font-size: 14px; margin: 6px 2px; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; white-space: pre-wrap; font-size: 0.8rem; }
+
     /* ?screen: the laptop "second screen". Big picture, big words, nothing to tap. */
     body.screen .phone { display: none !important; }
     body.screen #main { flex-direction: column; }
     body.screen #side { width: 100%; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
     body.screen #crop { flex: 1 1 480px; max-width: 100%; max-height: 45vh; width: auto; }
     body.screen #snapshot { flex: 0 0 auto; max-height: 45vh; width: auto; }
-    /* No error to zoom into: the whole frame is the picture, so show it large. */
     body.screen #crop[hidden] + #snapshot { max-height: 70vh; }
     body.screen #results { flex: 1 1 100%; }
-    body.screen #said { font-size: 1.5rem; }
+    body.screen #said { font-size: 1.5rem; } body.screen #tagline { font-size: 1.1rem; }
     body.screen #status, body.screen #results, body.screen #session { font-size: 1.15rem; }
-    body.screen h1::after { content: " - live"; color: #777; font-weight: normal; }
-    #results { margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
-    #results li { margin: 0 0 0.4rem; line-height: 1.3; }
-    #results .num { display: inline-block; min-width: 1.4em; text-align: center; color: #fff; border-radius: 4px; font-weight: 600; }
-    #results .read { font-family: ui-monospace, monospace; }
-    #results .reject { font-size: 0.8rem; padding: 0.1rem 0.5rem; float: right; margin-left: 0.5rem; }
-
-    section { margin: 0.75rem 0; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; }
-    #steps, #practice { margin: 0 0 0.5rem; padding-left: 1.4rem; }
-    #steps li, #practice li { margin: 0 0 0.5rem; }
-    .write { font-family: ui-monospace, monospace; font-size: 1.1rem; font-weight: 600; }
-    .why { color: #555; font-size: 0.9rem; }
-
-    #question { flex: 1 1 12rem; font: inherit; padding: 0.45rem 0.6rem; border: 1px solid #999; border-radius: 6px; }
-    #chat p { margin: 0.3rem 0; }
-    #chat .student { color: #555; }
-    #session { color: #555; font-size: 0.9rem; }
-    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; white-space: pre-wrap; font-size: 0.8rem; }
+    body.screen h1::after { content: " · live"; color: var(--muted); font-weight: normal; }
   </style>
 </head>
 <body>
   <div id="flash"></div>
-  <h1>Memhir <span id="modeBadge" title="Deployment: Home (phone over the notebook) or Classroom (desk camera)">Home</span></h1>
-  <p id="tagline">Your mentor, beside you as you work.</p>
-  <p id="modeNote" hidden>Classroom mode: cues are private; no voice.</p>
-
-  <div class="row phone">
-    <label><span data-t="language">Language</span> <select id="lang">
+  <div class="wrap">
+  <header class="top">
+    <div>
+      <h1><span class="brand">Mem<i>hir</i></span> <span id="modeBadge" title="Deployment: Home (phone over the notebook) or Classroom (desk camera)">Home</span></h1>
+      <p id="tagline">Your mentor, beside you as you work.</p>
+      <p id="modeNote" hidden>Classroom mode: cues are private; no voice.</p>
+    </div>
+    <label class="langPick phone"><span data-t="language">Language</span> <select id="lang">
       <option value="en">English</option><option value="es">Español</option><option value="ti">Tigrinya (ትግርኛ)</option>
     </select></label>
-    <button id="start">Start session</button>
-    <button id="end" hidden>End session</button>
-    <select id="mode" title="How to check">
-      <option value="step">Line by line</option>
-      <option value="final">Final answer only</option>
-    </select>
-    <button id="check">Check</button>
-    <button id="auto">Auto-check: off</button>
-    <button id="voice" class="on">Voice: on</button>
-    <button id="mic">Ask by voice</button>
-    <select id="policy" title="When to speak a hint">
-      <option value="now">Hints: right away</option>
-      <option value="ask">Hints: only when I ask</option>
-    </select>
-    <span id="cues"><span data-t="cues">Cues:</span>
-      <label><input type="checkbox" id="buzz" checked> <span data-t="buzz">Buzz</span></label>
-      <label><input type="checkbox" id="screenFlash" checked> <span data-t="screenFlash">Screen flash</span></label>
-      <label id="torchLabel" hidden><input type="checkbox" id="torch" checked> <span data-t="torch">Torch</span></label>
-    </span>
-    <button id="clear">Clear</button>
-    <span id="voiceState">Quiet mode: speaks only when a step is wrong</span>
+  </header>
+
+  <div class="card primary phone">
+    <div class="row">
+      <button id="start">Start session</button>
+      <button id="end" hidden>End session</button>
+      <button id="check">Check</button>
+      <button id="auto">Auto-check: off</button>
+      <button id="voice" class="on">Voice: on</button>
+      <button id="mic">Ask by voice</button>
+      <button id="stuck" hidden>✋ I'm stuck</button>
+      <button id="clear">Clear</button>
+    </div>
+    <div class="row sub">
+      <select id="mode" title="How to check">
+        <option value="step">Line by line</option>
+        <option value="final">Final answer only</option>
+      </select>
+      <select id="policy" title="When to speak a hint">
+        <option value="now">Hints: right away</option>
+        <option value="ask">Hints: only when I ask</option>
+      </select>
+      <label id="camLabel" hidden><span data-t="camera">Camera</span> <select id="camSource" title="Which camera watches the page">
+        <option value="phone">Phone</option><option value="desk">Desk</option>
+      </select></label>
+      <span id="cues"><span data-t="cues">Cues:</span>
+        <label><input type="checkbox" id="buzz" checked> <span data-t="buzz">Buzz</span></label>
+        <label><input type="checkbox" id="screenFlash" checked> <span data-t="screenFlash">Screen flash</span></label>
+        <label id="torchLabel" hidden><input type="checkbox" id="torch" checked> <span data-t="torch">Torch</span></label>
+      </span>
+      <span id="voiceState">Quiet mode: speaks only when a step is wrong</span>
+    </div>
   </div>
 
-  <div class="row phone" id="tuning">
-    <label><span data-t="settle">Settle %</span> <input type="number" id="settle" value="4" min="0.5" step="0.5"></label>
-    <label><span data-t="change">Change %</span> <input type="number" id="change" value="8" min="1" step="1"></label>
-    <label id="camLabel" hidden><span data-t="camera">Camera</span> <select id="camSource" title="Which camera watches the page">
-      <option value="phone">Phone</option><option value="desk">Desk</option>
-    </select></label>
-    <label><span data-t="atMost">Check at most every</span> <select id="interval">
-      <option value="8000">8 s</option><option value="20000">20 s</option><option value="60000">1 min</option><option value="300000">5 min</option>
-    </select></label>
-    <span id="readout"></span>
-  </div>
+  <details class="card phone" id="settings">
+    <summary>Settings</summary>
+    <div class="row" id="tuning">
+      <label><span data-t="settle">Settle %</span> <input type="number" id="settle" value="4" min="0.5" step="0.5"></label>
+      <label><span data-t="change">Change %</span> <input type="number" id="change" value="8" min="1" step="1"></label>
+      <label><span data-t="atMost">Check at most every</span> <select id="interval">
+        <option value="4000">4 s</option><option value="8000">8 s</option><option value="20000">20 s</option><option value="60000">1 min</option><option value="300000">5 min</option>
+      </select></label>
+      <label id="modelLabel" hidden>Model <select id="modelPick" title="Which model reads and judges"></select></label>
+      <span id="readout"></span>
+    </div>
+  </details>
 
   <p id="status">Starting camera...</p>
   <p id="said" hidden></p>
@@ -146,7 +163,7 @@
     </div>
   </div>
 
-  <div class="row phone" id="actions" hidden>
+  <div class="row phone card" id="actions" hidden>
     <button id="hint">Hint</button>
     <button id="together" disabled title="after you've tried a hint or two">Let's do it together (after a hint or two)</button>
     <button id="practiceBtn">Similar questions</button>
@@ -167,7 +184,7 @@
     <ol id="practice"></ol>
   </section>
 
-  <form class="row phone" id="askForm">
+  <form class="row phone card" id="askForm">
     <input id="question" placeholder="Ask about your work..." autocomplete="off">
     <button id="askBtn">Ask</button>
   </form>
@@ -182,6 +199,7 @@
     <summary>Raw response (?debug)</summary>
     <pre id="raw">Nothing checked yet.</pre>
   </details>
+  </div>
 
   <script>
     const MAX_SIDE = 1600;  // px; frames are downscaled to this before upload
@@ -200,7 +218,7 @@
     const SAMPLE_MS = 1000;         // how often to look at the frame
     const SETTLE_SECONDS = 2;       // calm samples in a row that count as settled
     const MAX_WAIT_MS = 10000;      // changed but never settles: check anyway after this
-    const HINT_DELAY_MS = 3000;     // buzz, show what was read, then speak the hint after this
+    const HINT_DELAY_MS = 2000;     // buzz, show what was read, then speak the hint after this
     const HINT_COOLDOWN_MS = 45000; // after a hint, no second hint about the same line for this long
     const STUCK_MS = 60000;         // nothing new after a mistake for this long -> offer help once
     const THUMB_W = 96;             // px; width of the small greyscale copy we compare
@@ -211,6 +229,7 @@
     const labelsEl = $("labels"), resultsEl = $("results"), statusEl = $("status"), snapshot = $("snapshot"), crop = $("crop");
     const SCREEN = new URLSearchParams(location.search).has("screen");   // laptop second screen, fed by /latest
     const DISPLAY_ONLY = new URLSearchParams(location.search).has("display");   // rtsp mode: no phone camera, frames from /frame.jpg
+    const DESK = new URLSearchParams(location.search).get("desk") || "1";       // classroom: which desk this phone sits on
     const FRAME_POLL_MS = 500;      // rtsp mode: how often the page fetches the desk camera's newest frame
     const modeSelect = $("mode"), policySelect = $("policy"), flashEl = $("flash"), torchBox = $("torch"), torchLabel = $("torchLabel");
     const buzzBox = $("buzz"), screenFlashBox = $("screenFlash");
@@ -220,6 +239,7 @@
     const startBtn = $("start"), endBtn = $("end");
     const cameraBtn = $("camera"), fileInput = $("file"), camSelect = $("camSource"), camLabel = $("camLabel");
     const modeBadge = $("modeBadge"), modeNote = $("modeNote");
+    const modelPick = $("modelPick"), modelLabel = $("modelLabel");
     const settleInput = $("settle"), changeInput = $("change"), intervalSelect = $("interval"), langSelect = $("lang");
     const voiceNote = $("voiceNote");
     const actionsEl = $("actions"), togetherBtn = $("together"), practiceBtn = $("practiceBtn");
@@ -338,6 +358,7 @@
 
     async function startStream() {
       setStatus("Waiting for the desk camera...");
+      photo.hidden = true;   // nothing to show until the first frame arrives
       let gotFrame = false;
       async function pull() {
         if (pulling || camSelect.value !== "desk") return;
@@ -354,7 +375,7 @@
           await new Promise(done => { photo.onload = done; photo.onerror = done; photo.src = url; });
           if (streamUrl) URL.revokeObjectURL(streamUrl);
           streamUrl = url;
-          if (!gotFrame) { gotFrame = true; setStatus("Desk camera connected. Press Start session."); }
+          if (!gotFrame) { gotFrame = true; photo.hidden = false; setStatus("Desk camera connected. Press Start session."); }
         } catch (err) {
           if (!gotFrame) setStatus("Waiting for the desk camera... (" + err.message + ")");
         } finally {
@@ -368,10 +389,30 @@
     // One engine, two deployments. Home: a phone over the notebook, voice on by default.
     // Classroom: a desk camera; cues stay private to the student, so voice defaults to
     // off (the Voice button still turns it on). Only labels and defaults change here.
+    // Classroom: "I'm stuck" asks the teacher over (the desk light goes amber; blue when they're coming).
+    const stuckBtn = $("stuck");
+    let ledTimer = null, TEACHIFY = false;   // the classroom alerts layer: only when the server runs with TEACHIFY_UI=1
+    async function askTeacher() {
+      stuckBtn.disabled = true;
+      try { await postJson("/api/device/desk-" + DESK + "/press", { source: "virtual" }); } catch (err) { stuckBtn.textContent = "Could not send. Try again."; }
+      stuckBtn.disabled = false;
+    }
+    async function followLed() {
+      try {
+        const { led } = await (await fetch("/api/device/desk-" + DESK, { cache: "no-store" })).json();
+        stuckBtn.textContent = led === "coming" ? "✋ Your teacher is on the way" : led === "waiting" ? "✋ Your teacher has been told" : "✋ I'm stuck";
+      } catch (err) { /* server away: keep the label */ }
+    }
+    stuckBtn.addEventListener("click", askTeacher);
+
     function showDeployment(kind) {
       const classroom = kind === "desk";
-      modeBadge.textContent = classroom ? "Classroom" : "Home";
+      stuckBtn.hidden = !(classroom && TEACHIFY);
+      clearInterval(ledTimer);
+      ledTimer = classroom && TEACHIFY ? setInterval(followLed, 3000) : null;
+      modeBadge.textContent = classroom ? "Classroom · Desk " + DESK : "Home";
       modeBadge.classList.toggle("classroom", classroom);
+      document.body.classList.toggle("classroom", classroom);
       modeNote.hidden = !classroom;
       if (voiceOn === classroom) toggleVoice();   // default: Home on, Classroom off
     }
@@ -391,6 +432,29 @@
       if (kind === "desk") await startStream(); else await startCamera();
     }
 
+    // Model selector (Settings): the closed Gemini models, plus the open fine-tuned reader
+    // when its sidecar is configured. Sent with every check; remembered on this phone.
+    function modelChoice() {
+      const v = modelPick.value || "";
+      if (v.endsWith("+reader")) return { model: v.replace("+reader", ""), reader: "auto" };
+      return { model: v || null, reader: "off" };
+    }
+    function fillModels(info) {
+      const choices = info.models || {};
+      const opts = [];
+      for (const [id, name] of Object.entries(choices)) {
+        opts.push(`<option value="${id}">${name} (closed)</option>`);
+        if (info.reader) opts.push(`<option value="${id}+reader">${name} + Memhir fine-tuned reader (open)</option>`);
+      }
+      modelPick.innerHTML = opts.join("");
+      modelLabel.hidden = !opts.length;
+      let saved = null;
+      try { saved = localStorage.getItem("memhir-model"); } catch (err) { /* storage unavailable */ }
+      const preferred = saved || ((info.model || "") + (info.reader ? "+reader" : ""));
+      modelPick.value = [...modelPick.options].some(o => o.value === preferred) ? preferred : (info.model || "");
+      modelPick.addEventListener("change", () => { try { localStorage.setItem("memhir-model", modelPick.value); } catch (err) { /* ignore */ } });
+    }
+
     // Ask the server what is available: the Camera selector appears only when a desk
     // camera is configured. The choice is remembered on this phone; ?display=1 forces desk.
     async function chooseSource() {
@@ -401,6 +465,8 @@
         console.warn("/source unavailable; using the phone camera:", err);
       }
       const desk = Boolean(info.rtsp && info.rtsp.configured);
+      TEACHIFY = Boolean(info.teachify);
+      fillModels(info);
       camLabel.hidden = !desk;
       let kind = "phone";
       if (desk) {
@@ -1443,7 +1509,7 @@
       const mine = generation;
       try {
         const finalOnly = modeSelect.value === "final";
-        const data = await postJson("/check", { image, mode: finalOnly ? "global" : "step", hint_lang: langSelect.value });
+        const data = await postJson("/check", { image, mode: finalOnly ? "global" : "step", hint_lang: langSelect.value, desk: DESK, ...modelChoice() });
         if (mine !== generation) return;   // Clear was tapped while this check was running: say nothing
         rawEl.textContent = JSON.stringify(data, null, 2);
         checkedThumb = sentThumb;
@@ -1460,6 +1526,7 @@
         showResults(data.lines);
         showSnapshot(image, data.lines);
         const unverifiable = data.lines.length > 1 && data.lines.every(line => line.sympy === "unchecked" || line.sympy === undefined);
+        if (data.model) readout.title = "answered by " + data.model + (data.reader && data.reader.status === "ok" ? " + fine-tuned reader" : "");
         setStatus((data.cached ? "The model is unavailable right now; this is the saved result for this photo. " : "")
           + (unverifiable && !finalOnly ? "The math engine could not check this page, so these are the model's readings only. " : "") + data.summary);
         actionsEl.hidden = !data.lines.length;
@@ -1553,13 +1620,13 @@
     // The phone tells the server what it said or showed (fire and forget).
     function report(partial) {
       if (SCREEN) return;
-      fetch("/state", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(partial) }).catch(() => {});
+      fetch("/state", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...partial, desk: DESK }) }).catch(() => {});
     }
 
     let shownAt = 0;
     async function pollLatest() {
       try {
-        const data = await (await fetch("/latest", { cache: "no-store" })).json();
+        const data = await (await fetch("/latest" + (new URLSearchParams(location.search).get("desk") ? "?desk=" + DESK : ""), { cache: "no-store" })).json();
         if (data.at === shownAt) return;
         shownAt = data.at;
         if (!data.result) { clearView(); setStatus("Waiting for the first check from the phone..."); return; }
@@ -1591,7 +1658,7 @@
     if (SCREEN) {
       document.body.classList.add("screen");
       fetch("/source", { cache: "no-store" }).then(r => r.json())
-        .then(info => { const c = info.source === "rtsp"; modeBadge.textContent = c ? "Classroom" : "Home"; modeBadge.classList.toggle("classroom", c); })
+        .then(info => { const c = info.source === "rtsp"; modeBadge.textContent = c ? "Classroom" : "Home"; modeBadge.classList.toggle("classroom", c); document.body.classList.toggle("classroom", c); })
         .catch(() => {});
       setStatus("Waiting for the first check from the phone...");
       pollLatest();

@@ -7,6 +7,8 @@ target instead of a class label, and the non-thinking Qwen3.5 renderer.
     export TINKER_API_KEY=...
     python train_lora.py --model Qwen/Qwen3.5-4B --rank 16 --epochs 1 --lr 1e-4 --batch 8
     python train_lora.py --smoke            # 2 steps on a few lines, to prove the pipeline end to end
+    python train_lora.py --train data/train2.jsonl --resume-from tinker://<run>/weights/final --run-name more-data
+                                             # continue from an earlier run's weights on new lines only
 
 Checkpoints: sampler weights every --save-every steps and at the end, under
 log_path (printed), as tinker://<run_id>/sampler_weights/<name>.
@@ -99,6 +101,7 @@ def main() -> None:
     ap.add_argument("--run-name", default=None, help="log folder name; default: a timestamp (a fresh run never resumes an old one)")
     ap.add_argument("--limit", type=int, default=None, help="train on the first N lines of train.jsonl only")
     ap.add_argument("--smoke", action="store_true", help="2 steps on 8 lines: proves the pipeline, trains nothing useful")
+    ap.add_argument("--resume-from", default=None, help="tinker://<run>/weights/<name>: start from these LoRA weights (fresh optimiser) instead of the base model")
     args = ap.parse_args()
 
     builder = LineDatasetBuilder(model_name=args.model, train_path=args.train, test_path=args.test,
@@ -109,6 +112,7 @@ def main() -> None:
     config = train.Config(
         log_path=str(HERE / "logs" / run_name),
         model_name=args.model,
+        load_checkpoint_path=args.resume_from,
         recipe_name="memhir-handwriting",
         renderer_name=RENDERER,
         dataset_builder=builder,
