@@ -1,8 +1,8 @@
-# Memhir
+# Teachify
 
-**Your mentor, beside you as you work.** *Memhir* (መምህር) means "teacher".
+**Catch the exact line where a student goes off course.**
 
-Memhir watches a student's handwritten math through a camera, stays quiet while
+Teachify watches a student's handwritten math through a camera, stays quiet while
 the work is right, and at the first wrong step points at that line and gives a
 short hint. It never gives the answer. One engine serves two settings: a phone
 propped over a notebook at home, and a fixed camera on every desk at school
@@ -73,8 +73,8 @@ Helpful / Off-target rating), a student "I'm stuck" button and a desk light,
 problem and kind of mistake, time to fix, and lesson exports. An alert closes
 itself when the desk's next check no longer shows the slip.
 
-Memhir is the product and the engine; the classroom layer follows the
-Teachify design and keeps its API contract.
+The engine was developed under the working name Memhir, which still appears
+in environment variable names (`MEMHIR_*`) and the repository layout.
 
 Deliberately out of scope: giving answers, cheating or attention detection,
 and gamification (points, streaks, timers on students).
@@ -108,7 +108,7 @@ All settings are environment variables (a `.env` file is read).
 | `MEMHIR_SOURCE` | `browser` | default camera: `browser` (phone) or `rtsp` (desk camera) |
 | `MEMHIR_RTSP_URL` | unset | `rtsp://USER:PASS@CAMERA_IP:554/stream1`; when set, the page offers the camera switch |
 | `MEMHIR_CROP` | unset | `x,y,w,h` in pixels of the camera frame: the sheet of paper (`scripts/pick_crop.py` helps) |
-| `MEMHIR_READER_URL` | unset | the fine-tuned handwriting reader's sidecar (`training/serve_reader.py`); when set, every check is re-read by it |
+| `MEMHIR_READER_URL` | unset | the fine-tuned handwriting reader's sidecar (`training/serve_reader.py`, or `scripts/deploy_reader.sh` on Cloud Run); when set, every check can be re-read by the custom Qwen3.5-4B reader |
 
 ## Pages and API
 

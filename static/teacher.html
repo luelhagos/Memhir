@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Memhir · Teacher</title>
-  <!-- Look follows the shared Teachify stylesheet; the data is Memhir's. -->
+  <title>Teachify · Teacher</title>
+  <!-- Look follows the shared Teachify stylesheet. -->
   <link rel="stylesheet" href="/static/teachify/style.css">
   <style>
     body { font-size: 18px; line-height: 1.45; }
@@ -77,7 +77,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><span class="brand">Mem<i>hir</i></span> · <span data-t="Live class">Live class</span> <small title="Deployment: a camera on every desk; cues private to the student">Classroom</small></h1>
+    <h1><span class="brand">Teach<i>ify</i></span> · <span data-t="Live class">Live class</span> <small title="Deployment: a camera on every desk; cues private to the student">Classroom</small></h1>
     <div class="pills" id="pills"></div>
     <div class="pills" id="classControls">
       <label class="pill"><span data-t="Language">Language</span> <select id="teacherLang"><option value="en">English</option><option value="es">Español</option><option value="ti">ትግርኛ</option></select></label>
@@ -118,7 +118,7 @@
           "Asked for help": "Pidió ayuda", "Desk button": "Botón de la mesa", "Simulated": "Simulado", "Fixed it themselves": "Lo arreglaron solos", "resolved": "resuelto", "on my way": "voy",
           "desks have the same issue": "mesas tienen el mismo problema", "Pause for a 2-minute reteach.": "Pausa para reexplicar 2 minutos.",
           "Demo controls:": "Controles de demo:", "Simulate class": "Simular clase", "New lesson": "Nueva clase", "Language": "Idioma", "Model": "Modelo", "Desk": "Mesa", "default": "predeterminado",
-          "closed": "cerrado", "open": "abierto", "Memhir fine-tuned reader": "lector afinado de Memhir", "Fine-tuned reader": "Lector afinado", "connected": "conectado", "not on this server": "no está en este servidor", "Desk nodes online": "Nodos de mesa en línea",
+          "custom": "personalizado", "Desk nodes online": "Nodos de mesa en línea",
           "line": "línea", "lines": "líneas", "ago": "hace", "no checks yet": "sin revisiones aún", "Export": "Exportar", "this lesson (CSV)": "esta clase (CSV)", "what to reteach (CSV)": "qué reexplicar (CSV)", "everything (JSON)": "todo (JSON)",
           "Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.": "Hecho con las líneas transcritas y los veredictos, nunca con fotos. Los registros ayudan a calificar; el profesor decide." },
     ti: { "Live class": "ህያው ክፍሊ", "need attention": "ቆላሕታ የድልዮም", "on track": "ጽቡቕ ይኸዱ", "fixed it themselves": "ባዕሎም ኣዐርዮሞ",
@@ -131,7 +131,7 @@
           "Asked for help": "ሓገዝ ሓቲቱ", "Desk button": "መልጎም ጠረጴዛ", "Simulated": "ዝተመሰለ", "Fixed it themselves": "ባዕሎም ኣዐርዮሞ", "resolved": "ተፈቲሑ", "on my way": "ይመጽእ ኣለኹ",
           "desks have the same issue": "ጠረጴዛታት ተመሳሳሊ ጸገም ኣለወን", "Pause for a 2-minute reteach.": "ን2 ደቒቕ ደው ኢልካ ደጊምካ ምሃር።",
           "Demo controls:": "መቆጻጸሪ ዴሞ:", "Simulate class": "ክፍሊ ኣምስል", "New lesson": "ሓድሽ ትምህርቲ", "Language": "ቋንቋ", "Model": "ሞዴል", "Desk": "ጠረጴዛ", "default": "ነባሪ",
-          "closed": "ዕጹው", "open": "ክፉት", "Memhir fine-tuned reader": "ዝተመሓየሸ ኣንባቢ Memhir", "Fine-tuned reader": "ዝተመሓየሸ ኣንባቢ", "connected": "ተራኺቡ", "not on this server": "ኣብዚ ሰርቨር የለን", "Desk nodes online": "ዝተራኸቡ ጠረጴዛታት",
+          "custom": "ብሕታዊ", "Desk nodes online": "ዝተራኸቡ ጠረጴዛታት",
           "line": "መስመር", "lines": "መስመራት", "ago": "ይገብር", "no checks yet": "ገና ምርመራ የለን", "Export": "ኣውጽእ", "this lesson (CSV)": "እዚ ትምህርቲ (CSV)", "what to reteach (CSV)": "እንታይ ደጊምካ ክትምህር (CSV)", "everything (JSON)": "ኩሉ (JSON)",
           "Built from transcribed lines and verdicts, never photos. Step records assist grading; the teacher decides.": "ካብ ዝተጻሕፉ መስመራትን ፍርድታትን ዝተሰርሐ፣ ብስእሊ ኣይኮነን። መዛግብቲ ንምዕራይ ይሕግዙ፤ መምህር ይውስን።" },
   };
@@ -205,7 +205,7 @@
     if (s.settings && s.settings.lang !== LANG) applyLang(s.settings.lang);
     const sel = $("classModel");
     const want = Object.entries(s.models || {}).map(([id, name]) =>
-      `<option value="${id}">${esc(name)} (${t("closed")})</option><option value="${id}+reader">${esc(name)} + ${t("Memhir fine-tuned reader")} (${t("open")})</option>`).join("") +
+      `<option value="${id}">${esc(name)}</option><option value="${id}+reader">${esc(name)} + Qwen3.5-4B (${t("custom")})</option>`).join("") +
       `<option value="">${esc(t("default"))}</option>`;
     if (sel.innerHTML !== want) sel.innerHTML = want;
     const current = ((s.settings && s.settings.model) || "") + (s.settings && s.settings.reader ? "+reader" : "");
@@ -221,9 +221,7 @@
     syncSettings(s);
     const open = s.alerts.filter(a => a.status !== "resolved");
     const online = Object.values(s.devices).filter(d => d.hardware_online).length;
-    $("pills").innerHTML =
-      (s.ai.reader.wanted ? `<span class="pill ${s.ai.reader.configured ? "on" : ""}">${t("Fine-tuned reader")}: ${s.ai.reader.configured ? t("connected") : t("not on this server")}</span>` : "") +
-      `<span class="pill ${online ? "on" : ""}">${t("Desk nodes online")}: ${online}</span>`;
+    $("pills").innerHTML = `<span class="pill ${online ? "on" : ""}">${t("Desk nodes online")}: ${online}</span>`;
     $("stats").innerHTML =
       `<div class="card stat ${open.length ? "amber" : ""}"><b>${open.length}</b><span>${t("need attention")}</span></div>` +
       `<div class="card stat"><b>${s.students.filter(x => x.desk_status === "fine").length}</b><span>${t("on track")}</span></div>` +

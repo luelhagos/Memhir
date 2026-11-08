@@ -453,7 +453,7 @@ async def lifespan(_app: FastAPI):
         camera.stop()
 
 
-app = FastAPI(title="Study Companion", lifespan=lifespan)
+app = FastAPI(title="Teachify", lifespan=lifespan)
 
 
 class CheckRequest(BaseModel):

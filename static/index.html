@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Memhir</title>
+  <title>Teachify</title>
   <style>
     /* Look shared with the teacher page and the desk-node page (shared stylesheet, inlined: this page must work in Home mode alone). */
     :root { color-scheme: light; --paper: #f7f4ea; --card: #fffdf6; --ink: #1b2430; --muted: #5d6673; --line: #d9d3c1; --grid: #e7e2d2;
@@ -91,7 +91,7 @@
   <div class="wrap">
   <header class="top">
     <div>
-      <h1><span class="brand">Mem<i>hir</i></span> <span id="modeBadge" title="Deployment: Home (phone over the notebook) or Classroom (desk camera)">Home</span></h1>
+      <h1><span class="brand">Teach<i>ify</i></span> <span id="modeBadge" title="Deployment: Home (phone over the notebook) or Classroom (desk camera)">Home</span></h1>
       <p id="tagline">Your mentor, beside you as you work.</p>
       <p id="modeNote" hidden>Classroom mode: cues are private; no voice.</p>
     </div>
@@ -444,8 +444,8 @@
       const choices = info.models || {};
       const opts = [];
       for (const [id, name] of Object.entries(choices)) {
-        opts.push(`<option value="${id}">${name} (closed)</option>`);
-        opts.push(`<option value="${id}+reader">${name} + Memhir fine-tuned reader (open${info.reader ? "" : ", not connected here"})</option>`);
+        opts.push(`<option value="${id}">${name}</option>`);
+        opts.push(`<option value="${id}+reader">${name} + Qwen3.5-4B (custom${info.reader ? "" : ", not connected here"})</option>`);
       }
       modelPick.innerHTML = opts.join("");
       modelLabel.hidden = !opts.length;
@@ -1300,7 +1300,7 @@
     // ---------- save / share ----------
 
     function sessionText() {
-      const out = ["Memhir session - " + new Date().toLocaleString(), ""];
+      const out = ["Teachify session - " + new Date().toLocaleString(), ""];
       if (lastLines.length) {
         out.push("Problem: " + lastLines[0].text, "", "Your work:");
         for (const line of lastLines) out.push(`${line.index + 1}. [${line.verdict}] ${line.text} - ${line.reason}`);
@@ -1327,7 +1327,7 @@
       const file = new File([sessionText()], "memhir-session.txt", { type: "text/plain" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({ files: [file], title: "Memhir session" });
+          await navigator.share({ files: [file], title: "Teachify session" });
           return;
         } catch (err) {
           if (err.name === "AbortError") return;  // the student closed the share sheet
