@@ -1,0 +1,10 @@
+.gcloudignore
+.venv/
+data/
+logs/
+results/
+adapter/
+__pycache__/
+*.jsonl
+*.md
+*.log

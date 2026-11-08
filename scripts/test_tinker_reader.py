@@ -25,8 +25,12 @@ rows = [json.loads(l) for l in (ROOT / "training" / "data" / "test.jsonl").read_
 rows = [r for r in rows if r["source"] == "ours"][:5] or rows[:5]
 crops = [(ROOT / "training" / r["image"]).read_bytes() for r in rows]
 t = time.perf_counter()
+import urllib.error
 try:
     texts = main.read_with_tinker(crops)
+except urllib.error.HTTPError as exc:
+    body = exc.read().decode(errors="ignore")[:600]
+    sys.exit(f"endpoint refused: HTTP {exc.code} at {main.TINKER_BASE_URL}\n{body}")
 except Exception as exc:
     sys.exit(f"endpoint refused: {exc}")
 print(f"{len(texts)} lines in {round(time.perf_counter() - t, 1)} s")

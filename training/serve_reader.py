@@ -97,7 +97,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-path", default=os.environ.get("MEMHIR_READER_PATH", ""), help="tinker://.../sampler_weights/final; omit for the base model")
     ap.add_argument("--base-model", default="Qwen/Qwen3.5-4B")
-    ap.add_argument("--port", type=int, default=8001)
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8001")))
+    ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"), help="0.0.0.0 inside a container")
     args = ap.parse_args()
     from dotenv import load_dotenv
     load_dotenv(HERE / ".env")
@@ -107,8 +108,8 @@ def main() -> None:
     model_path = args.model_path or None
     state["read"] = asyncio.run_coroutine_threadsafe(make_reader(model_path, args.base_model), loop).result(timeout=120)
     state["model_path"] = model_path or f"base:{args.base_model}"
-    print(f"reader ready: {state['model_path']} on http://127.0.0.1:{args.port}  (set MEMHIR_READER_URL=http://127.0.0.1:{args.port} in the app's .env)", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
+    print(f"reader ready: {state['model_path']} on http://{args.host}:{args.port}  (set MEMHIR_READER_URL=http://127.0.0.1:{args.port} in the app's .env)", flush=True)
+    ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
 
 
 if __name__ == "__main__":
