@@ -131,14 +131,15 @@ adapter in `training/adapter/round2-002100/` (139 MB).
 | Test set (n = 1,000 each) | Gemini 3.6 Flash | Round 1 LoRA | Round 2 LoRA |
 |---|---|---|---|
 | HME100K held-out (in domain for both LoRAs) | 57.9% | 76.5% | **78.3%** [75.6, 80.7] |
-| MathWriting (stylus ink; round 1 never saw it) | 58.5% | 49.2% [46.1, 52.3] | **78.4%** [74.9, 81.5] on the first 587 of the 1,000 lines |
-| Synthetic, 28 handwriting fonts | 88.8% | not scored | not scored |
+| MathWriting (stylus ink; round 1 never saw it) | 58.5% | 49.2% [46.1, 52.3] | **79.6%** [77.0, 82.0] |
+| Synthetic, 28 handwriting fonts | 88.8% | 85.1% [82.8, 87.2] | **98.8%** [97.9, 99.3] |
 
 The MathWriting row is the one that answers "it only wins on its own data":
 round 1, which never saw stylus ink, reads it worse than Gemini (49% vs 58%);
 round 2, which trained on 21,000 MathWriting lines (different images, held-out
-test), reads it at 78%, twenty points above Gemini (first 587 lines of the set;
-the interval already excludes Gemini's). The synthetic rows were not scored.
+test), reads it at 80%, twenty-one points above Gemini. On the synthetic set
+(whose fonts round 2 trained on) it reads 99%; round 1, which never saw a
+rendered font, still reads 85%, close to Gemini's 89%.
 
 ### Time and cost
 
@@ -151,7 +152,7 @@ the interval already excludes Gemini's). The synthetic rows were not scored.
 | Batch-size benchmark (20 steps) | 2 min | $0.03 |
 | Round 2 training: 36,000 lines, 2,101 steps at batch 16 | 2 h 12 min (04:04 to 06:16, 8 Nov) | $3.13 |
 | Gemini baseline on the two new test sets | ~35 min | $1.74 |
-| Round 2 comparison: both LoRAs on HME100K and MathWriting | ~1 h 30 min | ~$0.20 |
+| Round 2 comparison: both LoRAs on three test sets (two terminals in parallel) | ~1 h 45 min | ~$0.25 |
 | **Total** | **~7 h 30 min of machine time** | **~$8.75** |
 
 Checkpoint housekeeping: Tinker's free tier holds a limited number of
