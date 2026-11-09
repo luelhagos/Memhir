@@ -73,6 +73,8 @@ Return one entry per line, top to bottom:
   (e.g. "2x + 4 = 10" or "∫ x^2 dx = x^3/3 + C"). No LaTeX and no backslashes:
   write fractions with "/", powers with "^", and symbols like ∫ π √ directly.
 - "reason": one short sentence (15 words or fewer) explaining the verdict.
+  For "correct": "" (empty), except the markers below ("New problem:",
+  "Crossed out:"); a right step needs no commentary.
   For "error": it is shown on screen, so it must not reveal the correct value.
   For "consistent": say what you expected and what you read, for example
   "From 2x = 8 + 3 I expect 2x = 11; this follows from line 2's slip."
@@ -122,7 +124,8 @@ Rules:
   "Crossed out:" and give no hint. Judge the next line against the nearest line
   above that is not crossed out. If a crossed-out line cannot be read at all,
   use "unclear" with the reason "Crossed out: unreadable".
-- "summary": one short, encouraging sentence for the student. No answers.
+- "summary": one short, encouraging sentence for the student (15 words or
+  fewer). No answers.
 - If there is no handwritten math in the photo, return "lines": [] and say so
   in "summary".
 
@@ -151,7 +154,7 @@ correct intermediate values. Then read the handwritten lines top to bottom and
 return one entry per line with the same fields as below:
 
 - "index", "text" (plain keyboard text, transcribed exactly, no LaTeX),
-  "reason" (one short sentence), "bbox" ([ymin, xmin, ymax, xmax], 0-1000).
+  "reason" (one short sentence; "" for "correct"), "bbox" ([ymin, xmin, ymax, xmax], 0-1000).
 - "verdict": "correct" if the line is a true statement consistent with the
   correct solution; "error" if it is false or inconsistent with the correct
   solution (a line that carries an earlier mistake forward is also "error");

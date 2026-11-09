@@ -688,7 +688,8 @@
         if (line.read_by === "reader") read.title = "re-read by the fine-tuned reader; the model read: " + line.model_text;
         const row = document.createElement("li");
         if (line.verdict !== "unclear" && !SCREEN) row.append(rejectButton(line, lines));
-        row.append(num, " ", verdict, " ", read, document.createElement("br"), line.reason);
+        row.append(num, " ", verdict, " ", read);
+        if (line.reason && line.verdict !== "correct") row.append(document.createElement("br"), line.reason);   // right steps need no commentary
         if (line.read_by === "reader") {
           const tag = document.createElement("small");
           tag.textContent = " (re-read: model saw \u201c" + line.model_text + "\u201d)";
@@ -1337,7 +1338,7 @@
       const out = ["Teachify session - " + new Date().toLocaleString(), ""];
       if (lastLines.length) {
         out.push("Problem: " + lastLines[0].text, "", "Your work:");
-        for (const line of lastLines) out.push(`${line.index + 1}. [${line.verdict}] ${line.text} - ${line.reason}`);
+        for (const line of lastLines) out.push(`${line.index + 1}. [${line.verdict}] ${line.text}` + (line.reason ? ` - ${line.reason}` : ""));
       }
       if (walkthrough) {
         out.push("", "Worked through together:");
