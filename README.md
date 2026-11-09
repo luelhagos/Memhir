@@ -156,7 +156,10 @@ hosted models is an upper bound. A second round on 36,000 further lines (new
 HME100K ids, Google's MathWriting, synthetic lines in 28 handwriting fonts)
 reached 78.3% on HME100K, **79.6% on MathWriting** (held-out stylus ink, where
 Gemini 3.6 Flash scores 58.5% and round 1 only 49.2%) and 98.8% on the
-synthetic set (Gemini 88.8%). Details, every parameter and cost: `docs/results.md`.
+synthetic set (Gemini 88.8%). A third round over the remaining 49,000 lines
+reached 78.7%, **83.0%** and 99.2%. The adapter is on the Hugging Face Hub as
+`luel/memhir-handwriting-qwen3.5-4b-lora`. Details, every parameter and cost:
+`docs/results.md`.
 
 **Judging.** On 29 labelled images (`scripts/accuracy_test.py`), step-by-step
 judging leaves every valid line after a mistake unflagged (18/18) where

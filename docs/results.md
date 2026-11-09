@@ -141,6 +141,33 @@ test), reads it at 80%, twenty-one points above Gemini. On the synthetic set
 (whose fonts round 2 trained on) it reads 99%; round 1, which never saw a
 rendered font, still reads 85%, close to Gemini's 89%.
 
+## Round 3: the rest of the data
+
+Round 3 continued from round 2's `002100` weights over the 49,000 lines of
+`train2.jsonl` that round 2 had not reached (23,000 HME100K, 17,000
+MathWriting, 8,600 synthetic; same rank, batch and schedule). The laptop lost
+its network at step 1,741 of 3,063 and Tinker closed the session after three
+minutes without a heartbeat; the run resumed from the step-1,500 checkpoint on
+exactly the 25,000 lines it had not seen (the shuffle is seeded), at the
+learning rate the schedule had reached (5e-5), and finished. Every line in the
+85,000-line file has now been seen once. Held-out loss: 0.078 NLL (round 2:
+0.082). The final adapter is `tinker://751d1c95-a557-5c62-9c03-c516bf55aa2d:train:0/sampler_weights/final`,
+kept in `training/adapter/round3-final/` and on the Hugging Face Hub
+(`luel/memhir-handwriting-qwen3.5-4b-lora`, round 2 on the `round2` branch).
+
+| Test set (n = 1,000 each) | Gemini 3.6 Flash | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|---|
+| HME100K held-out | 57.9% | 76.5% | 78.3% | **78.7%** [76.1, 81.1] |
+| MathWriting (stylus ink) | 58.5% | 49.2% | 79.6% | **83.0%** [80.5, 85.2] |
+| Synthetic, 28 fonts | 88.8% | 85.1% | 98.8% | **99.2%** [98.4, 99.6] |
+
+Doubling the volume of the same three sources moved MathWriting by 3.4 points
+and HME100K by 0.4; the intervals of rounds 2 and 3 overlap on every row. The
+large gains came from adding a new kind of handwriting (round 2), not from more
+of the same, so training stopped here. Round 3 cost $4.92 for 3 h 55 min of
+training (two sessions) and about $0.15 for the three-set evaluation, which
+now samples 16 lines at a time and takes ten minutes.
+
 ### Time and cost
 
 | Step | Wall-clock | Cost |
@@ -153,11 +180,13 @@ rendered font, still reads 85%, close to Gemini's 89%.
 | Round 2 training: 36,000 lines, 2,101 steps at batch 16 | 2 h 12 min (04:04 to 06:16, 8 Nov) | $3.13 |
 | Gemini baseline on the two new test sets | ~35 min | $1.74 |
 | Round 2 comparison: both LoRAs on three test sets (two terminals in parallel) | ~1 h 45 min | ~$0.25 |
-| **Total** | **~7 h 30 min of machine time** | **~$8.75** |
+| Round 3 training: 49,000 lines in two sessions (network drop at step 1,741; resumed from step 1,500) | 1 h 51 min + 2 h 04 min (8 to 9 Nov) | $4.92 |
+| Round 3 evaluation: three test sets, 16 reads at a time | 10 min | ~$0.15 |
+| **Total** | **~11 h 35 min of machine time** | **~$13.80** |
 
 Checkpoint housekeeping: Tinker's free tier holds a limited number of
 checkpoints; the per-100-step saves of both runs (96 files) were deleted
-afterwards, keeping round 1 `final` and round 2 `002100`.
+afterwards, keeping round 1 `final`, round 2 `002100` and round 3 `final`.
 
 ## How to read the numbers
 

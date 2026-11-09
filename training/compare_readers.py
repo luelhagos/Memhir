@@ -36,6 +36,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
+CONCURRENCY = 16   # Tinker reads sampled at once (base and lora readers)
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from eval import PROMPT, cer, load_jsonl, squash  # noqa: E402
@@ -280,6 +281,23 @@ async def run_reader(spec: str, rows: list[dict], base_model: str, pause: float)
         else:
             read = {"gemini": gemini_reader, "claude": claude_reader, "openai": openai_reader}[kind](arg)
         with out.open("a") as f:
+            if kind in readers:
+                # Tinker samples many prompts at once; read in chunks of CONCURRENCY. Token counts are
+                # recorded per chunk and split evenly across its rows, so the saved totals stay exact.
+                for start in range(0, len(todo), CONCURRENCY):
+                    chunk = todo[start:start + CONCURRENCY]
+                    before = dict(USAGE)
+                    guesses = await asyncio.gather(*(read(HERE / row["image"]) for row in chunk))
+                    inp, outp = (USAGE["input"] - before["input"]) / len(chunk), (USAGE["output"] - before["output"]) / len(chunk)
+                    for row, guess in zip(chunk, guesses):
+                        done[row["image"]] = guess
+                        f.write(json.dumps({"image": row["image"], "truth": row["text"], "guess": guess, "source": row["source"],
+                                            "in": round(inp), "out": round(outp)}, ensure_ascii=False) + "\n")
+                    f.flush()
+                    n = start + len(chunk)
+                    if n % 100 < CONCURRENCY or n == len(todo):
+                        print(f"   {n}/{len(todo)}  (last: {chunk[-1]['text'][:24]!r} -> {guesses[-1][:24]!r})", flush=True)
+                return [done.get(r["image"], "") for r in rows]
             for n, row in enumerate(todo, 1):
                 before = dict(USAGE)
                 guess = await read(HERE / row["image"])
