@@ -39,7 +39,7 @@ RESULTS = HERE / "results"
 CONCURRENCY = 16   # Tinker reads sampled at once (base and lora readers)
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-from eval import PROMPT, cer, load_jsonl, squash  # noqa: E402
+from eval import PROMPT, cer, load_jsonl, renderer_name, squash  # noqa: E402
 
 # ------------------------------------------------------------------ usage (tokens reported by each API, for the cost line)
 
@@ -83,7 +83,7 @@ async def base_reader(base_model: str):
     from tinker_cookbook.image_processing_utils import get_image_processor, resize_image
     from tinker_cookbook.renderers import ImagePart, Message, TextPart, get_renderer, get_text_content
     from tinker_cookbook.tokenizer_utils import get_tokenizer
-    renderer = get_renderer(name="qwen3_5_disable_thinking", tokenizer=get_tokenizer(base_model), image_processor=get_image_processor(base_model))
+    renderer = get_renderer(name=renderer_name(base_model), tokenizer=get_tokenizer(base_model), image_processor=get_image_processor(base_model))
     sampling = await tinker.ServiceClient().create_sampling_client(base_model=base_model)
     params = types.SamplingParams(max_tokens=64, temperature=0.0, stop=renderer.get_stop_sequences())
 

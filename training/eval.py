@@ -76,6 +76,11 @@ def gemini_read(server: str, image: Path) -> str:
     return ""   # counts as a wrong reading
 
 
+def renderer_name(base_model: str) -> str:
+    """The cookbook renderer for a base model, thinking off: Qwen3.5 or Nemotron 3."""
+    return "nemotron3_disable_thinking" if "nemotron" in base_model.lower() else "qwen3_5_disable_thinking"
+
+
 async def tinker_reader(model_path: str, base_model: str):
     """A reader backed by a Tinker sampling client, prompting exactly as training did."""
     import tinker
@@ -84,7 +89,7 @@ async def tinker_reader(model_path: str, base_model: str):
     from tinker_cookbook.image_processing_utils import get_image_processor, resize_image
     from tinker_cookbook.renderers import ImagePart, Message, TextPart, get_renderer, get_text_content
     from tinker_cookbook.tokenizer_utils import get_tokenizer
-    renderer = get_renderer(name="qwen3_5_disable_thinking", tokenizer=get_tokenizer(base_model), image_processor=get_image_processor(base_model))
+    renderer = get_renderer(name=renderer_name(base_model), tokenizer=get_tokenizer(base_model), image_processor=get_image_processor(base_model))
     sampling = await tinker.ServiceClient().create_sampling_client(model_path=model_path)
     params = types.SamplingParams(max_tokens=64, temperature=0.0, stop=renderer.get_stop_sequences())
 

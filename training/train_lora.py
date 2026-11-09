@@ -33,7 +33,7 @@ from tinker_cookbook.tokenizer_utils import get_tokenizer
 
 HERE = Path(__file__).resolve().parent
 PROMPT = "Read this handwritten math line and write it as plain keyboard text, exactly as written. Reply with the text only."
-RENDERER = "qwen3_5_disable_thinking"
+RENDERER = "qwen3_5_disable_thinking"   # default; --renderer or the model name (Nemotron) can change it
 MAX_IMAGE_SIDE = 640
 
 
@@ -44,12 +44,12 @@ def load_jsonl(path: Path) -> list[dict]:
 class LineDataset(SupervisedDataset):
     """One handwritten line crop in, its plain text out."""
 
-    def __init__(self, rows: list[dict], model_name: str, batch_size: int, max_length: int = 2048, seed: int = 0):
+    def __init__(self, rows: list[dict], model_name: str, batch_size: int, max_length: int = 2048, seed: int = 0, renderer: str = RENDERER):
         self.rows = rows
         self.batch_size = batch_size
         self.max_length = max_length
         tokenizer = get_tokenizer(model_name)
-        self.renderer = get_renderer(name=RENDERER, tokenizer=tokenizer, image_processor=get_image_processor(model_name))
+        self.renderer = get_renderer(name=renderer, tokenizer=tokenizer, image_processor=get_image_processor(model_name))
         self.set_epoch(seed)
 
     def example(self, row: dict) -> tinker.Datum:
@@ -80,12 +80,13 @@ class LineDatasetBuilder(SupervisedDatasetBuilder):
     test_path: str
     batch_size: int = 8
     limit: int | None = None
+    renderer: str = RENDERER
 
     def __call__(self) -> tuple[SupervisedDataset, SupervisedDataset | None]:
         train_rows = load_jsonl(HERE / self.train_path)[: self.limit]
         test_rows = load_jsonl(HERE / self.test_path)[: self.limit]
-        return (LineDataset(train_rows, self.model_name, self.batch_size),
-                LineDataset(test_rows, self.model_name, self.batch_size) if test_rows else None)
+        return (LineDataset(train_rows, self.model_name, self.batch_size, renderer=self.renderer),
+                LineDataset(test_rows, self.model_name, self.batch_size, renderer=self.renderer) if test_rows else None)
 
 
 def main() -> None:
@@ -101,11 +102,13 @@ def main() -> None:
     ap.add_argument("--run-name", default=None, help="log folder name; default: a timestamp (a fresh run never resumes an old one)")
     ap.add_argument("--limit", type=int, default=None, help="train on the first N lines of train.jsonl only")
     ap.add_argument("--smoke", action="store_true", help="2 steps on 8 lines: proves the pipeline, trains nothing useful")
+    ap.add_argument("--renderer", default=None, help="cookbook renderer; default by model: qwen3_5_disable_thinking, or nemotron3_disable_thinking for Nemotron")
     ap.add_argument("--resume-from", default=None, help="tinker://<run>/weights/<name>: start from these LoRA weights (fresh optimiser) instead of the base model")
     args = ap.parse_args()
+    renderer = args.renderer or ("nemotron3_disable_thinking" if "nemotron" in args.model.lower() else RENDERER)
 
     builder = LineDatasetBuilder(model_name=args.model, train_path=args.train, test_path=args.test,
-                                 batch_size=4 if args.smoke else args.batch, limit=8 if args.smoke else args.limit)
+                                 batch_size=4 if args.smoke else args.batch, limit=8 if args.smoke else args.limit, renderer=renderer)
     import time
     run_name = args.run_name or ("smoke-" if args.smoke else "run-") + time.strftime("%Y%m%d-%H%M%S")
     print(f"log folder: logs/{run_name}  (training lines: {len(load_jsonl(HERE / args.train))}, limit: {args.limit})")
@@ -114,7 +117,7 @@ def main() -> None:
         model_name=args.model,
         load_checkpoint_path=args.resume_from,
         recipe_name="memhir-handwriting",
-        renderer_name=RENDERER,
+        renderer_name=renderer,
         dataset_builder=builder,
         learning_rate=args.lr,
         lora_rank=args.rank,

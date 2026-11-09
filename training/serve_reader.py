@@ -25,7 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from eval import PROMPT  # noqa: E402
+from eval import PROMPT, renderer_name  # noqa: E402
 
 loop = asyncio.new_event_loop()
 state = {"read": None, "model_path": "", "reads": 0}
@@ -39,7 +39,7 @@ async def make_reader(model_path: str | None, base_model: str):
     from tinker_cookbook.image_processing_utils import get_image_processor, resize_image
     from tinker_cookbook.renderers import ImagePart, Message, TextPart, get_renderer, get_text_content
     from tinker_cookbook.tokenizer_utils import get_tokenizer
-    renderer = get_renderer(name="qwen3_5_disable_thinking", tokenizer=get_tokenizer(base_model), image_processor=get_image_processor(base_model))
+    renderer = get_renderer(name=renderer_name(base_model), tokenizer=get_tokenizer(base_model), image_processor=get_image_processor(base_model))
     service = tinker.ServiceClient()
     sampling = await (service.create_sampling_client(model_path=model_path) if model_path else service.create_sampling_client(base_model=base_model))
     params = types.SamplingParams(max_tokens=64, temperature=0.0, stop=renderer.get_stop_sequences())
