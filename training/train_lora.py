@@ -32,9 +32,12 @@ from tinker_cookbook.supervised.types import SupervisedDataset, SupervisedDatase
 from tinker_cookbook.tokenizer_utils import get_tokenizer
 
 HERE = Path(__file__).resolve().parent
+import sys  # noqa: E402
+sys.path.insert(0, str(HERE))
+from eval import fit_line  # noqa: E402
 PROMPT = "Read this handwritten math line and write it as plain keyboard text, exactly as written. Reply with the text only."
 RENDERER = "qwen3_5_disable_thinking"   # default; --renderer or the model name (Nemotron) can change it
-MAX_IMAGE_SIDE = 640
+MAX_IMAGE_SIDE = 640   # default; --image-side changes it (evaluate and serve with the same value)
 
 
 def load_jsonl(path: Path) -> list[dict]:
@@ -44,16 +47,18 @@ def load_jsonl(path: Path) -> list[dict]:
 class LineDataset(SupervisedDataset):
     """One handwritten line crop in, its plain text out."""
 
-    def __init__(self, rows: list[dict], model_name: str, batch_size: int, max_length: int = 2048, seed: int = 0, renderer: str = RENDERER):
+    def __init__(self, rows: list[dict], model_name: str, batch_size: int, max_length: int = 2048, seed: int = 0, renderer: str = RENDERER, image_side: int = MAX_IMAGE_SIDE, line_height: int = 0):
         self.rows = rows
         self.batch_size = batch_size
+        self.image_side = image_side
+        self.line_height = line_height
         self.max_length = max_length
         tokenizer = get_tokenizer(model_name)
         self.renderer = get_renderer(name=renderer, tokenizer=tokenizer, image_processor=get_image_processor(model_name))
         self.set_epoch(seed)
 
     def example(self, row: dict) -> tinker.Datum:
-        image = resize_image(ImageOps.exif_transpose(Image.open(HERE / row["image"])).convert("RGB"), max_size=MAX_IMAGE_SIDE)
+        image = fit_line(ImageOps.exif_transpose(Image.open(HERE / row["image"])).convert("RGB"), self.line_height, self.image_side)
         messages = [
             Message(role="user", content=[ImagePart(type="image", image=image), TextPart(type="text", text=PROMPT)]),
             Message(role="assistant", content=[TextPart(type="text", text=row["text"] + "\n")]),
@@ -81,12 +86,14 @@ class LineDatasetBuilder(SupervisedDatasetBuilder):
     batch_size: int = 8
     limit: int | None = None
     renderer: str = RENDERER
+    image_side: int = MAX_IMAGE_SIDE
+    line_height: int = 0
 
     def __call__(self) -> tuple[SupervisedDataset, SupervisedDataset | None]:
         train_rows = load_jsonl(HERE / self.train_path)[: self.limit]
         test_rows = load_jsonl(HERE / self.test_path)[: self.limit]
-        return (LineDataset(train_rows, self.model_name, self.batch_size, renderer=self.renderer),
-                LineDataset(test_rows, self.model_name, self.batch_size, renderer=self.renderer) if test_rows else None)
+        return (LineDataset(train_rows, self.model_name, self.batch_size, renderer=self.renderer, image_side=self.image_side, line_height=self.line_height),
+                LineDataset(test_rows, self.model_name, self.batch_size, renderer=self.renderer, image_side=self.image_side, line_height=self.line_height) if test_rows else None)
 
 
 def main() -> None:
@@ -102,16 +109,18 @@ def main() -> None:
     ap.add_argument("--run-name", default=None, help="log folder name; default: a timestamp (a fresh run never resumes an old one)")
     ap.add_argument("--limit", type=int, default=None, help="train on the first N lines of train.jsonl only")
     ap.add_argument("--smoke", action="store_true", help="2 steps on 8 lines: proves the pipeline, trains nothing useful")
+    ap.add_argument("--image-side", type=int, default=MAX_IMAGE_SIDE, help="crops are shrunk to this many px on the long side (640 so far); evaluate and serve with the same value")
+    ap.add_argument("--line-height", type=int, default=0, help="scale every crop to this height in px before training (0 = native size; the app's crops are about 180 px tall, HME100K's 55)")
     ap.add_argument("--renderer", default=None, help="cookbook renderer; default by model: qwen3_5_disable_thinking, or nemotron3_disable_thinking for Nemotron")
     ap.add_argument("--resume-from", default=None, help="tinker://<run>/weights/<name>: start from these LoRA weights (fresh optimiser) instead of the base model")
     args = ap.parse_args()
     renderer = args.renderer or ("nemotron3_disable_thinking" if "nemotron" in args.model.lower() else RENDERER)
 
     builder = LineDatasetBuilder(model_name=args.model, train_path=args.train, test_path=args.test,
-                                 batch_size=4 if args.smoke else args.batch, limit=8 if args.smoke else args.limit, renderer=renderer)
+                                 batch_size=4 if args.smoke else args.batch, limit=8 if args.smoke else args.limit, renderer=renderer, image_side=args.image_side, line_height=args.line_height)
     import time
     run_name = args.run_name or ("smoke-" if args.smoke else "run-") + time.strftime("%Y%m%d-%H%M%S")
-    print(f"log folder: logs/{run_name}  (training lines: {len(load_jsonl(HERE / args.train))}, limit: {args.limit})")
+    print(f"log folder: logs/{run_name}  (training lines: {len(load_jsonl(HERE / args.train))}, limit: {args.limit}, image side: {args.image_side} px, line height: {args.line_height or "native"})")
     config = train.Config(
         log_path=str(HERE / "logs" / run_name),
         model_name=args.model,

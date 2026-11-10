@@ -31,7 +31,7 @@ loop = asyncio.new_event_loop()
 state = {"read": None, "model_path": "", "reads": 0}
 
 
-async def make_reader(model_path: str | None, base_model: str):
+async def make_reader(model_path: str | None, base_model: str, image_side: int = 640):
     """A read(jpeg) -> text coroutine backed by a Tinker sampling client, prompting exactly as training did."""
     import tinker
     from tinker import types
@@ -45,7 +45,7 @@ async def make_reader(model_path: str | None, base_model: str):
     params = types.SamplingParams(max_tokens=64, temperature=0.0, stop=renderer.get_stop_sequences())
 
     async def read(jpeg: bytes) -> str:
-        pil = resize_image(ImageOps.exif_transpose(Image.open(io.BytesIO(jpeg))).convert("RGB"), max_size=640)
+        pil = resize_image(ImageOps.exif_transpose(Image.open(io.BytesIO(jpeg))).convert("RGB"), max_size=image_side)
         prompt = renderer.build_generation_prompt([Message(role="user", content=[ImagePart(type="image", image=pil), TextPart(type="text", text=PROMPT)])])
         result = await sampling.sample(prompt=prompt, num_samples=1, sampling_params=params)
         message, _ = renderer.parse_response(result.sequences[0].tokens)
@@ -97,7 +97,8 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-path", default=os.environ.get("MEMHIR_READER_PATH", ""), help="tinker://.../sampler_weights/final; omit for the base model")
-    ap.add_argument("--base-model", default="Qwen/Qwen3.5-4B")
+    ap.add_argument("--base-model", default=os.environ.get("MEMHIR_READER_BASE", "Qwen/Qwen3.5-4B"))
+    ap.add_argument("--image-side", type=int, default=int(os.environ.get("MEMHIR_READER_IMAGE_SIDE", "640")), help="the crop size the adapter was trained with")
     ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8001")))
     ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"), help="0.0.0.0 inside a container")
     args = ap.parse_args()
@@ -107,7 +108,7 @@ def main() -> None:
     import threading
     threading.Thread(target=loop.run_forever, daemon=True).start()
     model_path = args.model_path or None
-    state["read"] = asyncio.run_coroutine_threadsafe(make_reader(model_path, args.base_model), loop).result(timeout=120)
+    state["read"] = asyncio.run_coroutine_threadsafe(make_reader(model_path, args.base_model, args.image_side), loop).result(timeout=120)
     state["model_path"] = model_path or f"base:{args.base_model}"
     print(f"reader ready: {state['model_path']} on http://{args.host}:{args.port}  (set MEMHIR_READER_URL=http://127.0.0.1:{args.port} in the app's .env)", flush=True)
     ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()

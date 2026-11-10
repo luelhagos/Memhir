@@ -76,7 +76,7 @@ def usage_line(spec: str) -> str:
 # ------------------------------------------------------------------ readers
 
 
-async def base_reader(base_model: str):
+async def base_reader(base_model: str, image_side: int = 640):
     import tinker
     from tinker import types
     from PIL import Image, ImageOps
@@ -88,7 +88,7 @@ async def base_reader(base_model: str):
     params = types.SamplingParams(max_tokens=64, temperature=0.0, stop=renderer.get_stop_sequences())
 
     async def read(image: Path) -> str:
-        pil = resize_image(ImageOps.exif_transpose(Image.open(image)).convert("RGB"), max_size=640)
+        pil = resize_image(ImageOps.exif_transpose(Image.open(image)).convert("RGB"), max_size=image_side)
         prompt = renderer.build_generation_prompt([Message(role="user", content=[ImagePart(type="image", image=pil), TextPart(type="text", text=PROMPT)])])
         result = await sampling.sample(prompt=prompt, num_samples=1, sampling_params=params)
         note_usage(prompt.length, len(result.sequences[0].tokens))
@@ -96,9 +96,9 @@ async def base_reader(base_model: str):
     return read
 
 
-async def lora_reader(model_path: str, base_model: str):
+async def lora_reader(model_path: str, base_model: str, image_side: int = 640):
     from eval import tinker_reader
-    return await tinker_reader(model_path, base_model)
+    return await tinker_reader(model_path, base_model, image_side)
 
 
 def gemini_reader(model: str):
@@ -264,7 +264,7 @@ def reader_file(spec: str) -> Path:
     return RESULTS / (re.sub(r"[^a-zA-Z0-9.-]+", "_", spec) + ".jsonl")
 
 
-async def run_reader(spec: str, rows: list[dict], base_model: str, pause: float) -> list[str]:
+async def run_reader(spec: str, rows: list[dict], base_model: str, pause: float, image_side: int = 640) -> list[str]:
     out = reader_file(spec)
     done = {}
     if out.exists():
@@ -275,7 +275,7 @@ async def run_reader(spec: str, rows: list[dict], base_model: str, pause: float)
     print(f"== {spec}: {len(done)} already saved, {len(todo)} to read")
     if todo:
         kind, _, arg = spec.partition(":")
-        readers = {"base": lambda: base_reader(base_model), "lora": lambda: lora_reader(arg, base_model)}
+        readers = {"base": lambda: base_reader(base_model, image_side), "lora": lambda: lora_reader(arg, base_model, image_side)}
         if kind in readers:
             read = await readers[kind]()
         else:
@@ -315,6 +315,7 @@ async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--reader", action="append", default=[], help="base | lora:<tinker path> | gemini:<model>")
     ap.add_argument("--base-model", default="Qwen/Qwen3.5-4B")
+    ap.add_argument("--image-side", type=int, default=640, help="crop size for the Tinker readers; use what the adapter was trained with")
     ap.add_argument("--test", default="data/test.jsonl")
     ap.add_argument("--limit", type=int, default=1000, help="HME100K lines to use (all of our crops are always used)")
     ap.add_argument("--pause", type=float, default=1.0, help="seconds between Gemini calls")
@@ -336,7 +337,7 @@ async def main() -> None:
                     note_usage(r["in"], r["out"])
             guesses = [saved.get(r["image"], "") for r in rows]
         else:
-            guesses = await run_reader(spec, rows, args.base_model, args.pause)
+            guesses = await run_reader(spec, rows, args.base_model, args.pause, args.image_side)
         score(rows, guesses, spec if len(spec) < 34 else spec[:14] + "..." + spec[-16:])
         line = usage_line(spec)
         if line:

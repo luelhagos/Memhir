@@ -76,12 +76,23 @@ def gemini_read(server: str, image: Path) -> str:
     return ""   # counts as a wrong reading
 
 
+def fit_line(image, line_height: int = 0, max_side: int = 640):
+    """Scale a line crop to a fixed height (0 = keep its native size), then cap the long side.
+    Training crops are 55 to 130 px tall; the app's phone crops are about 180 px: one scale for both."""
+    from PIL import Image
+    from tinker_cookbook.image_processing_utils import resize_image
+    if line_height and image.size[1] != line_height:
+        w, h = image.size
+        image = image.resize((max(1, round(w * line_height / h)), line_height), Image.Resampling.LANCZOS)
+    return resize_image(image, max_size=max_side)
+
+
 def renderer_name(base_model: str) -> str:
     """The cookbook renderer for a base model, thinking off: Qwen3.5 or Nemotron 3."""
     return "nemotron3_disable_thinking" if "nemotron" in base_model.lower() else "qwen3_5_disable_thinking"
 
 
-async def tinker_reader(model_path: str, base_model: str):
+async def tinker_reader(model_path: str, base_model: str, image_side: int = 640, line_height: int = 0):
     """A reader backed by a Tinker sampling client, prompting exactly as training did."""
     import tinker
     from tinker import types
@@ -94,7 +105,7 @@ async def tinker_reader(model_path: str, base_model: str):
     params = types.SamplingParams(max_tokens=64, temperature=0.0, stop=renderer.get_stop_sequences())
 
     async def read(image: Path) -> str:
-        pil = resize_image(ImageOps.exif_transpose(Image.open(image)).convert("RGB"), max_size=640)
+        pil = fit_line(ImageOps.exif_transpose(Image.open(image)).convert("RGB"), line_height, image_side)
         prompt = renderer.build_generation_prompt([Message(role="user", content=[ImagePart(type="image", image=pil), TextPart(type="text", text=PROMPT)])])
         result = await sampling.sample(prompt=prompt, num_samples=1, sampling_params=params)
         try:
@@ -121,6 +132,8 @@ async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-path", help="tinker://.../sampler_weights/<name>")
     ap.add_argument("--base-model", default="Qwen/Qwen3.5-4B")
+    ap.add_argument("--image-side", type=int, default=640, help="the crop size the adapter was trained with")
+    ap.add_argument("--line-height", type=int, default=0, help="scale crops to this height first (what the adapter was trained with; 0 = native)")
     ap.add_argument("--gemini", action="store_true", help="baseline through the Memhir server instead")
     ap.add_argument("--server", default="http://127.0.0.1:8000")
     ap.add_argument("--test", default="data/test.jsonl")
@@ -135,7 +148,7 @@ async def main() -> None:
     reader = "Gemini via " + args.server if args.gemini else args.model_path
     print(f"evaluating {len(rows)} lines ({len(ours)} ours, {len(rest)} HME100K) with {reader}", flush=True)
     guesses = []
-    read = None if args.gemini else await tinker_reader(args.model_path, args.base_model)
+    read = None if args.gemini else await tinker_reader(args.model_path, args.base_model, args.image_side, args.line_height)
     right = 0
     for n, row in enumerate(rows, 1):
         guess = gemini_read(args.server, HERE / row["image"]) if args.gemini else await read(HERE / row["image"])
