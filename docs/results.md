@@ -168,6 +168,29 @@ of the same, so training stopped here. Round 3 cost $4.92 for 3 h 55 min of
 training (two sessions) and about $0.15 for the three-set evaluation, which
 now samples 16 lines at a time and takes ten minutes.
 
+## Round 4: a bigger base model
+
+The same recipe on Qwen3.5-9B, from the base model, over every line once
+(105,016 lines: `train_all.jsonl`, batch 32, lr 1e-4 linear, rank 16, one
+pass). It ran 6 h 20 min without interruption and cost $19.44 (Tinker's 9B
+training rate is $1.463 per million tokens, double the 4B's). Held-out loss at
+the end: 0.067 NLL (4B round 3: 0.078). Adapter:
+`tinker://b9636761-dd66-5b77-b62d-f5cb6f7ebd23:train:0/sampler_weights/final`,
+kept in `training/adapter/round4-9b/` (181 MB).
+
+| Test set (n = 1,000 each) | Gemini 3.6 Flash | 4B round 3 | 9B round 4 |
+|---|---|---|---|
+| HME100K held-out | 57.9% | 78.7% [76.1, 81.1] | **80.9%** [78.3, 83.2] |
+| MathWriting (stylus ink) | 58.5% | 83.0% [80.5, 85.2] | **85.3%** [83.0, 87.4] |
+| Synthetic, 28 fonts | 88.8% | 99.2% [98.4, 99.6] | **99.6%** [99.0, 99.8] |
+
+Two to three points on every set, at four times the training cost of round 3
+and a model twice the size to serve. The remaining misses are the same kinds
+as before (digits, fraction bars and brackets, and HME100K lines whose ground
+truth is itself odd), so the next gains are more likely to come from higher
+input resolution and from the user's own handwriting than from size. The 9B
+evaluation took ten minutes and about $0.40 at 16 reads at a time.
+
 ### Time and cost
 
 | Step | Wall-clock | Cost |
@@ -182,11 +205,13 @@ now samples 16 lines at a time and takes ten minutes.
 | Round 2 comparison: both LoRAs on three test sets (two terminals in parallel) | ~1 h 45 min | ~$0.25 |
 | Round 3 training: 49,000 lines in two sessions (network drop at step 1,741; resumed from step 1,500) | 1 h 51 min + 2 h 04 min (8 to 9 Nov) | $4.92 |
 | Round 3 evaluation: three test sets, 16 reads at a time | 10 min | ~$0.15 |
-| **Total** | **~11 h 35 min of machine time** | **~$13.80** |
+| Round 4 training: Qwen3.5-9B, all 105,016 lines, batch 32 | 6 h 20 min (18:56 9 Nov to 01:16 10 Nov) | $19.44 |
+| Round 4 evaluation: three test sets | 10 min | ~$0.40 |
+| **Total** | **~18 h 05 min of machine time** | **~$33.65** |
 
 Checkpoint housekeeping: Tinker's free tier holds a limited number of
 checkpoints; the per-100-step saves of both runs (96 files) were deleted
-afterwards, keeping round 1 `final`, round 2 `002100` and round 3 `final`.
+afterwards, keeping round 1 `final`, round 2 `002100`, round 3 `final` and round 4 `final`.
 
 ## How to read the numbers
 
