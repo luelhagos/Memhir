@@ -647,9 +647,9 @@ def note_desk(desk: str, result: dict, jpeg: bytes | None, source: str = "phone"
 
 
 # ---------------------------------------------------------------- classroom: alerts for the teacher, LEDs for the desk node
-# The same contract as Teachify's API (/api/state, /api/stream, /api/alert/{id}/...,
-# /api/device/{id}), so its desk node page, 3D twin and ESP32 firmware work against
-# this server unchanged. An alert opens when a desk's check shows a confirmed error,
+# The classroom API (/api/state, /api/stream, /api/alert/{id}/..., /api/device/{id}):
+# the dashboard and the desk-node page talk to it, and a hardware desk node can use
+# the same /api/device calls. An alert opens when a desk's check shows a confirmed error,
 # moves to "coming" when the teacher taps "On my way", and resolves when the teacher
 # says so or the desk's next check no longer shows the error (counted as fixed by
 # the student). Desks are seat numbers; there is no roster of names.
