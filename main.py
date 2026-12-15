@@ -355,7 +355,7 @@ def read_with_tinker(crops: list[bytes | None]) -> list[str | None]:
         }).encode()
         request = urllib.request.Request(TINKER_BASE_URL + "/chat/completions", data=body,
                                          headers={"Content-Type": "application/json", "Authorization": f"Bearer {TINKER_API_KEY}",
-                                                  "User-Agent": "memhir/1.0 (+https://github.com/luelhagos/memhr)", "Accept": "application/json"})
+                                                  "User-Agent": "memhir/1.0 (+https://github.com/luelhagos/Memhir)", "Accept": "application/json"})
         with urllib.request.urlopen(request, timeout=READER_TIMEOUT_S) as response:
             text = json.load(response)["choices"][0]["message"]["content"] or ""
         return text.strip().splitlines()[0] if text.strip() else ""
