@@ -4,9 +4,10 @@
 
 Teachify watches a student's handwritten math through a camera, stays quiet while
 the work is right, and at the first wrong step points at that line and gives a
-short hint. It never gives the answer. One engine serves two settings: a phone
-propped over a notebook at home, and a fixed camera on every desk at school
-with a live dashboard for the teacher.
+short hint. The hint never gives the answer; a worked solution, one step at a
+time, is shown only when the student asks to do it together. One engine serves
+two settings: a phone propped over a notebook at home, and a fixed camera on
+every desk at school with a live dashboard for the teacher.
 
 ![The student view: the camera frame with the first wrong line boxed and explained, and a zoomed crop of that line](docs/screenshots/home.jpg)
 
@@ -21,9 +22,11 @@ with a live dashboard for the teacher.
    keeps the same solutions. A hint is given only when the model and SymPy
    agree; otherwise the student sees "not sure, take another look" and can
    correct a misread line with one tap.
-4. **Hints, never answers.** Hints escalate on repeated attempts at the same
-   line: a nudge, a specific pointer, then an offer to work through it
-   together. They are written in English, Spanish or Tigrinya.
+4. **Hints first.** Hints never give the answer and escalate on repeated
+   attempts at the same line: a nudge, a specific pointer, then an offer to
+   work through it together. The full solution is shown only in that
+   walkthrough, one step at a time, when the student asks. Hints are written in
+   English, Spanish or Tigrinya.
 
 ## Two deployments
 
