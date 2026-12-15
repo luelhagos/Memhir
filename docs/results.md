@@ -144,7 +144,7 @@ seeded), at the learning rate the schedule had reached (5e-5). Every line in the
 85,000-line file has now been seen once. Held-out loss: 0.078 NLL (round 2:
 0.082). The final adapter is `tinker://751d1c95-a557-5c62-9c03-c516bf55aa2d:train:0/sampler_weights/final`,
 kept in `training/adapter/round3-final/` and on the Hugging Face Hub
-(`luel/memhir-handwriting-qwen3.5-4b-lora`).
+([`luel/memhir-handwriting-qwen3.5-4b-lora`](https://huggingface.co/luel/memhir-handwriting-qwen3.5-4b-lora)).
 
 | Test set (n = 1,000 each) | Gemini 3.6 Flash | Round 1 | Round 2 | Round 3 |
 |---|---|---|---|---|
