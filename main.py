@@ -512,7 +512,7 @@ class StateUpdate(BaseModel):
     desk: str | None = None
 
 
-# Demo insurance: the last good result for each exact image (same bytes, mode
+# Result cache: the last good result for each exact image (same bytes, mode
 # and language), kept in memory and on disk. If every model is refusing
 # requests, a photo that was checked before gets its saved result instead of a
 # failure. Live camera frames never repeat byte for byte, so they never hit it.

@@ -3,7 +3,7 @@
 #
 #   scripts/deploy_cloudrun.sh                       # uses the current gcloud project
 #   PROJECT=my-project REGION=us-east1 scripts/deploy_cloudrun.sh
-#   TEACHIFY_UI=1 SERVICE=memhir-demo MAX_INSTANCES=1 scripts/deploy_cloudrun.sh   # with the classroom alerts layer (teachify-ui branch)
+#   TEACHIFY_UI=1 SERVICE=memhir-demo MAX_INSTANCES=1 scripts/deploy_cloudrun.sh   # with the classroom alerts layer
 # TEACHIFY_UI is only passed when set, so a Home-only deploy needs nothing new.
 #
 # One-time, before the first deploy (the key never goes into the image or the repo):

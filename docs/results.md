@@ -1,6 +1,6 @@
 # Results: the handwriting reader
 
-Date: 2026-11-07. What was trained, on what, what it cost, and how it compares
+What was trained, on what, what it cost, and how it compares
 to the hosted models the app can use. All numbers below are measured from the
 logs and result files in `training/` unless marked *estimate*.
 
@@ -38,12 +38,6 @@ comparing, so they are not penalised for it.
 All on [Tinker](https://thinkingmachines.ai/tinker/) with the
 `tinker-cookbook` supervised loop (`training/train_lora.py`).
 
-| Run | Purpose | Lines | Steps | Cost |
-|---|---|---|---|---|
-| `smoke-*` | prove the pipeline end to end | 8 | 2 | cents |
-| `run-20261107-141351` | first real attempt; data prep was still running, so it saw 16 lines | 16 | 2 | cents |
-| **`full-20k`** | **the model** | **20,016** | **2,502** | **$1.88** |
-
 ### The model: `full-20k`
 
 | Parameter | Value |
@@ -59,10 +53,10 @@ All on [Tinker](https://thinkingmachines.ai/tinker/) with the
 | Learning rate | 1e-4, linear decay |
 | Optimiser | Adam, β1 0.9, β2 0.95, ε 1e-8 |
 | Tokens trained | 2,549,811 |
-| Train loss (mean NLL per target token) | 0.27 over the first 50 steps → 0.087 over the last 50 |
+| Train loss (mean NLL per target token) | 0.27 over the first 50 steps, 0.087 over the last 50 |
 | Held-out loss at the end | 0.082 NLL (0.091 bits per byte), evaluated every 50 steps on the test set |
 | Checkpoints | every 100 steps + final; `tinker://99e96671-ed98-565e-8488-4d2552d03191:train:0/sampler_weights/final` |
-| Wall-clock | 2 h 9 min (14:46 → 16:55) |
+| Wall-clock | 2 h 9 min |
 | **Cost** | **$1.88** = 2.55 M trained tokens × $0.737 / M (Tinker's rate for this model; read from the run's `cost/cumulative_usd`) |
 
 The loss curve is monotone: no sign of over-fitting within one epoch, and the
@@ -72,7 +66,7 @@ held-out loss tracks the training loss. A second epoch was not run.
 
 Six readers on the same 1,005 held-out lines (`training/compare_readers.py`).
 Exact match after normalisation (spaces, case, `²`/`^2`, `×`/`*`, `√`/`sqrt`,
-brackets round single tokens, LaTeX → plain); "equiv" adds lines SymPy finds
+brackets round single tokens, LaTeX converted to plain); "equiv" adds lines SymPy finds
 mathematically equal; CER is character error rate; intervals are Wilson 95%.
 
 | Reader | Weights | HME100K exact (n=1000) | 95% CI | Equiv | CER | Our crops (n=5) |
@@ -113,19 +107,19 @@ tokens are the same handful everywhere.
 | | |
 |---|---|
 | Data preparation | $0 (local) |
-| Training: smoke + partial runs | < $0.05 |
+| Training: short test runs | < $0.05 |
 | Training: `full-20k` | $1.88 |
 | Reader comparison, five rows | $1.71 (with 3.6 Flash at the later list price; $2.59 at the launch price) |
 | Earlier spot evaluations (295 base lines, 45 Gemini lines, …) | < $0.20 |
-| **Everything in this document** | **≈ $3.9** (≈ $4.7 at the launch price) |
+| **Round 1 in total** | **≈ $3.9** (≈ $4.7 at the launch price) |
 
-## Round 2 and the time it all took
+## Round 2: new kinds of handwriting
 
 Round 2 continued from round 1's weights on 36,000 new lines (8,500 unused
 HME100K lines, 21,000 MathWriting, 6,500 synthetic; the same LoRA rank 16,
-lr 1e-4 linear, batch 16, one pass). Tinker's free checkpoint storage filled
-at step 2,101 of 2,250 and closed the run; the learning rate was already at
-6.6e-6, so checkpoint `002100` is the round-2 model. It is kept as a PEFT
+lr 1e-4 linear, batch 16, one pass). The run ended at step 2,101 of 2,250
+when checkpoint storage ran out; the learning rate was already at 6.6e-6, so
+checkpoint `002100` is the round-2 model. It is kept as a PEFT
 adapter in `training/adapter/round2-002100/` (139 MB).
 
 | Test set (n = 1,000 each) | Gemini 3.6 Flash | Round 1 LoRA | Round 2 LoRA |
@@ -145,11 +139,10 @@ rendered font, still reads 85%, close to Gemini's 89%.
 
 Round 3 continued from round 2's `002100` weights over the 49,000 lines of
 `train2.jsonl` that round 2 had not reached (23,000 HME100K, 17,000
-MathWriting, 8,600 synthetic; same rank, batch and schedule). The laptop lost
-its network at step 1,741 of 3,063 and Tinker closed the session after three
-minutes without a heartbeat; the run resumed from the step-1,500 checkpoint on
-exactly the 25,000 lines it had not seen (the shuffle is seeded), at the
-learning rate the schedule had reached (5e-5), and finished. Every line in the
+MathWriting, 8,600 synthetic; same rank, batch and schedule). It ran in two
+sessions: interrupted at step 1,741 of 3,063, it resumed from the step-1,500
+checkpoint on exactly the 25,000 lines it had not seen (the shuffle is
+seeded), at the learning rate the schedule had reached (5e-5). Every line in the
 85,000-line file has now been seen once. Held-out loss: 0.078 NLL (round 2:
 0.082). The final adapter is `tinker://751d1c95-a557-5c62-9c03-c516bf55aa2d:train:0/sampler_weights/final`,
 kept in `training/adapter/round3-final/` and on the Hugging Face Hub
@@ -196,22 +189,18 @@ evaluation took ten minutes and about $0.40 at 16 reads at a time.
 | Step | Wall-clock | Cost |
 |---|---|---|
 | Round 1 data: download the HF copy of HME100K, convert 21,000 lines, crop our photos | ~15 min | $0 |
-| Round 1 training: 20,016 lines, 2,502 steps | 2 h 08 min (14:46 to 16:55, 7 Nov) | $1.88 |
+| Round 1 training: 20,016 lines, 2,502 steps | 2 h 9 min | $1.88 |
 | Round 1 comparison: 5 readers x 1,005 lines (the three hosted rows in parallel) | ~1 h 10 min | $1.71 |
-| Round 2 data: 21,000 synthetic lines rendered, MathWriting downloaded (1.2 GB), 85,000-line train2 assembled | ~25 min (03:30 to 03:55, 8 Nov) | $0 |
+| Round 2 data: 21,000 synthetic lines rendered, MathWriting downloaded (1.2 GB), 85,000-line train2 assembled | ~25 min | $0 |
 | Batch-size benchmark (20 steps) | 2 min | $0.03 |
-| Round 2 training: 36,000 lines, 2,101 steps at batch 16 | 2 h 12 min (04:04 to 06:16, 8 Nov) | $3.13 |
+| Round 2 training: 36,000 lines, 2,101 steps at batch 16 | 2 h 12 min | $3.13 |
 | Gemini baseline on the two new test sets | ~35 min | $1.74 |
-| Round 2 comparison: both LoRAs on three test sets (two terminals in parallel) | ~1 h 45 min | ~$0.25 |
-| Round 3 training: 49,000 lines in two sessions (network drop at step 1,741; resumed from step 1,500) | 1 h 51 min + 2 h 04 min (8 to 9 Nov) | $4.92 |
+| Round 2 comparison: both LoRAs on three test sets (run in parallel) | ~1 h 45 min | ~$0.25 |
+| Round 3 training: 49,000 lines in two sessions | 3 h 55 min | $4.92 |
 | Round 3 evaluation: three test sets, 16 reads at a time | 10 min | ~$0.15 |
-| Round 4 training: Qwen3.5-9B, all 105,016 lines, batch 32 | 6 h 20 min (18:56 9 Nov to 01:16 10 Nov) | $19.44 |
+| Round 4 training: Qwen3.5-9B, all 105,016 lines, batch 32 | 6 h 20 min | $19.44 |
 | Round 4 evaluation: three test sets | 10 min | ~$0.40 |
-| **Total** | **~18 h 05 min of machine time** | **~$33.65** |
-
-Checkpoint housekeeping: Tinker's free tier holds a limited number of
-checkpoints; the per-100-step saves of both runs (96 files) were deleted
-afterwards, keeping round 1 `final`, round 2 `002100`, round 3 `final` and round 4 `final`.
+| **Total** | **~19 h of machine time** | **~$33.65** |
 
 ## How to read the numbers
 
@@ -240,5 +229,6 @@ afterwards, keeping round 1 `final`, round 2 `002100`, round 3 `final` and round
         --reader claude:claude-sonnet-5-5 --limit 1000
     python compare_readers.py --score-only     # tables, cost lines and the total, from results/
 
-Per-line outputs for every reader are in `training/results/*.jsonl`
-(image, truth, guess, source, and token usage where the API reported it).
+`compare_readers.py` saves per-line outputs for every reader in
+`training/results/*.jsonl` (image, truth, guess, source, and token usage where
+the API reported it).
