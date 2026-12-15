@@ -33,8 +33,8 @@ from sympy.parsing.sympy_parser import (convert_xor, implicit_multiplication_app
 
 load_dotenv()
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.6-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 MAX_SIDE = 1600  # px; longer photos are downscaled before sending
 THINKING_BUDGET = int(os.getenv("THINKING_BUDGET", "1024"))  # tokens; 0 = fastest, higher = more careful judging
 # One access code for the class. When set, every call that spends model credits (/check, /rejudge,

@@ -8,9 +8,6 @@ short hint. It never gives the answer. One engine serves two settings: a phone
 propped over a notebook at home, and a fixed camera on every desk at school
 with a live dashboard for the teacher.
 
-**Live demo:** https://memhir-demo-piscgxlfuq-uc.a.run.app
-(open `/?desk=1` on a phone; `/teacher` or `/stage?desk=1` on a laptop)
-
 ## Contents
 
 1. [How it works](#how-it-works)
@@ -204,19 +201,21 @@ state is in memory, so run one instance.
 main.py                  FastAPI backend: the engine, the classroom layer, the API
 static/index.html        the student page (vanilla JS, no build step)
 static/teacher.html      the class dashboard
+static/class.html        the plain class view, served at /teacher when TEACHIFY_UI is off
 static/teachify/         stage and desk-node pages, shared stylesheet
 sources/rtsp_source.py   desk camera: newest frame, reconnects, crop
 scripts/                 tests, the deploy script, the phone link, the class simulator, the crop picker
 training/                data preparation, LoRA fine-tune, benchmark, reader sidecar
+training/judge/          synthetic step data with planted mistakes, judge fine-tune and scoring
 docs/results.md          the reader results with every parameter and cost
 test_images/             the labelled typed and synthetic test sets
 ```
 
 ## Data, models and licence
 
-Handwriting data: HME100K (Yuan et al.,
-2022) and MathWriting (Gervais et al., 2024, CC BY-NC-SA 4.0); synthetic lines
-use Google Fonts handwriting faces (OFL). Models: Gemini (Google), Qwen3.5-4B
-(Alibaba) fine-tuned on Tinker (Thinking Machines).
+Handwriting data: HME100K (Yuan et al., 2022) and MathWriting (Gervais et al.,
+2024, CC BY-NC-SA 4.0); synthetic lines use Google Fonts handwriting faces
+(OFL). Models: Gemini (Google), Qwen3.5-4B and Qwen3.5-9B (Alibaba) fine-tuned
+on Tinker (Thinking Machines).
 
 Code is released under the MIT licence (see `LICENSE`).
