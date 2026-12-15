@@ -132,4 +132,6 @@ Handwriting data: HME100K (Yuan et al., 2022) and MathWriting (Gervais et al.,
 (OFL). Models: Gemini (Google), Qwen3.5-4B and Qwen3.5-9B (Alibaba) fine-tuned
 on Tinker (Thinking Machines).
 
-Code is released under the MIT licence (see `LICENSE`).
+Code is released under the MIT licence (see `LICENSE`). The reader adapters
+on the Hugging Face Hub are released under CC BY-NC-SA 4.0, following their
+training data.
