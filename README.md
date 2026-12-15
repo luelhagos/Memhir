@@ -92,9 +92,10 @@ held-out HME100K lines (exact match, Wilson 95% intervals).
 
 The LoRA learned this dataset's conventions, so the gap is an upper bound. With
 more data and a 9B base the reader reaches 80.9% on HME100K and 85.3% on
-MathWriting stylus ink, where Gemini 3.6 Flash scores 58.5%. The adapters are
-on the Hugging Face Hub as `luel/memhir-handwriting-qwen3.5-4b-lora` and
-`luel/memhir-handwriting-qwen3.5-9b-lora`. Data, parameters and costs are in
+MathWriting stylus ink, where Gemini 3.6 Flash scores 58.5%. The adapters
+from the later rounds are on the Hugging Face Hub:
+`luel/memhir-handwriting-qwen3.5-4b-lora` (4B on all the data, 78.7% on
+HME100K) and `luel/memhir-handwriting-qwen3.5-9b-lora`. Data, parameters and costs are in
 [`docs/results.md`](docs/results.md); the training code is in
 [`training/`](training/README.md).
 

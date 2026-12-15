@@ -113,8 +113,8 @@ tokens are the same handful everywhere.
 
 ## Round 2: new kinds of handwriting
 
-Round 2 continued from round 1's weights on 36,000 new lines (8,500 unused
-HME100K lines, 21,000 MathWriting, 6,500 synthetic; the same LoRA rank 16,
+Round 2 continued from round 1's weights on 36,000 new lines (16,800
+HME100K, 12,800 MathWriting, 6,400 synthetic; the same LoRA rank 16,
 lr 1e-4 linear, batch 16, one pass). The run ended at step 2,101 of 2,250
 when checkpoint storage ran out; the learning rate was already at 6.6e-6, so
 checkpoint `002100` is the round-2 model. It is kept as a PEFT
@@ -128,7 +128,7 @@ adapter in `training/adapter/round2-002100/` (139 MB).
 
 The MathWriting row is the one that answers "it only wins on its own data":
 round 1, which never saw stylus ink, reads it worse than Gemini (49% vs 58%);
-round 2, which trained on 21,000 MathWriting lines (different images, held-out
+round 2, which trained on 12,800 MathWriting lines (different images, held-out
 test), reads it at 80%, twenty-one points above Gemini. On the synthetic set
 (whose fonts round 2 trained on) it reads 99%; round 1, which never saw a
 rendered font, still reads 85%, close to Gemini's 89%.
@@ -144,7 +144,7 @@ seeded), at the learning rate the schedule had reached (5e-5). Every line in the
 85,000-line file has now been seen once. Held-out loss: 0.078 NLL (round 2:
 0.082). The final adapter is `tinker://751d1c95-a557-5c62-9c03-c516bf55aa2d:train:0/sampler_weights/final`,
 kept in `training/adapter/round3-final/` and on the Hugging Face Hub
-(`luel/memhir-handwriting-qwen3.5-4b-lora`, round 2 on the `round2` branch).
+(`luel/memhir-handwriting-qwen3.5-4b-lora`).
 
 | Test set (n = 1,000 each) | Gemini 3.6 Flash | Round 1 | Round 2 | Round 3 |
 |---|---|---|---|---|
