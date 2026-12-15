@@ -49,9 +49,9 @@ TEACHIFY_UI=1 uvicorn main:app --reload
 ```
 
 Open http://127.0.0.1:8000 for the student page and `/teacher` for the class
-dashboard. A phone camera needs HTTPS, or over USB `scripts/phone_link.sh` and
-`http://localhost:8000` on the phone. All pages and endpoints are listed in
-[`docs/api.md`](docs/api.md).
+dashboard. A phone camera needs HTTPS; over USB, run `scripts/phone_link.sh`
+and open `http://localhost:8000` on the phone. All pages and endpoints are
+listed in [`docs/api.md`](docs/api.md).
 
 ## Configuration
 
@@ -69,13 +69,14 @@ Settings are environment variables; a `.env` file is read.
 | `MEMHIR_CROP` | unset | `x,y,w,h` of the sheet in the camera frame (`scripts/pick_crop.py` helps) |
 | `MEMHIR_READER_URL` | unset | address of the fine-tuned reader (`training/serve_reader.py`) |
 
-Memhir is the engine's working name; it remains in the variable names.
+Memhir is the engine's working name; it remains in variable names, code
+comments and the model names.
 
 ## Results
 
-**Handwriting reader.** An open 4B vision model, fine-tuned with LoRA for
-$1.88, against the hosted models the app can use, on 1,000 held-out HME100K
-lines (exact match, Wilson 95% intervals).
+**Handwriting reader.** We fine-tuned an open 4B vision model with LoRA for
+$1.88 and compared it with the hosted models the app can use, on 1,000
+held-out HME100K lines (exact match, Wilson 95% intervals).
 
 | Reader | Weights | Exact | 95% CI | CER |
 |---|---|---|---|---|
@@ -93,9 +94,10 @@ on the Hugging Face Hub as `luel/memhir-handwriting-qwen3.5-4b-lora` and
 [`docs/results.md`](docs/results.md); the training code is in
 [`training/`](training/README.md).
 
-**Judging.** On 29 labelled images (`scripts/accuracy_test.py`), step by step
-judging leaves every valid line after a mistake unflagged (18 of 18), where
-whole-page grading flags all of them.
+**Judging.** On 29 labelled pages (`scripts/accuracy_test.py`; the 24
+synthetic ones are in `test_images/`, the handwritten photos are not
+published), step by step judging leaves every valid line after a mistake
+unflagged (18 of 18), where whole-page grading flags all of them.
 
 ## Tests
 

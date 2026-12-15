@@ -5,7 +5,7 @@
 #   READER_PATH=tinker://<run>/sampler_weights/<step> scripts/deploy_reader.sh
 #
 # Afterwards the app service gets MEMHIR_READER_URL=<reader url>; the dashboard's reader
-# pill then says "connected" and "+ Memhir fine-tuned reader (open)" really re-reads lines.
+# pill then says "connected" and "+ Qwen3.5-4B (custom)" really re-reads lines.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SERVICE=${SERVICE:-memhir-reader}

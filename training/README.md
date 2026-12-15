@@ -59,4 +59,15 @@ image in `results/` and resumed, so readers can run in separate terminals.
 
 With `MEMHIR_READER_URL=http://127.0.0.1:8001` the app re-reads every line's box
 with the fine-tuned reader and, where its reading differs, re-judges from that
-text. The page's Model selector then offers "+ Memhir fine-tuned reader (open)".
+text. The page's Model selector then offers "+ Qwen3.5-4B (custom)".
+
+## The step judge
+
+`judge/` holds a text-only companion: a generator of step-by-step solutions
+with planted mistakes (checked with SymPy), a LoRA fine-tune that turns the
+lines of a page into verdicts, and a scorer.
+
+    python judge/gen_judge_data.py --n 20000 --out data/judge_train.jsonl --seed 1
+    python judge/gen_judge_data.py --n 1000  --out data/judge_test.jsonl  --seed 2
+    python judge/train_judge.py --train data/judge_train.jsonl --test data/judge_test.jsonl --model Qwen/Qwen3.5-9B --batch 16 --run-name judge-9b
+    python judge/eval_judge.py --model-path tinker://<run>/sampler_weights/final --base-model Qwen/Qwen3.5-9B --limit 500

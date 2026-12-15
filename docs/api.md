@@ -17,6 +17,13 @@
 | `POST /rejudge` `{lines}` | re-judge from corrected text, no photo |
 | `POST /ask`, `/solve`, `/practice` | a question about the work; the step-by-step walkthrough; similar questions |
 | `GET /source`, `GET /health` | what the server offers; liveness |
+| `GET /access` | checks a class code without a model call |
+| `GET /warmup` | one tiny model call, so the first real check is not the slow one |
+| `GET /frame.jpg` | the newest cropped desk-camera frame (RTSP mode) |
+| `POST /state`, `GET /latest` | the phone reports what it said; the laptop mirror reads the last check (`?desk=N`) |
+| `POST /clear` | new session: forget the last check |
+| `GET /class`, `POST /class/reset` | the plain class view's data (desk status, error heatmap); new lesson |
+| `GET /api/class/settings`, `POST /api/class/settings` | the teacher's language and the class model |
 | `GET /api/state`, `GET /api/stream` | the class snapshot; the same over server-sent events |
 | `POST /api/alert/{id}/ack` · `/resolve` · `/feedback` | the teacher's actions on an alert |
 | `GET /api/device/{id}`, `POST /api/device/{id}/press` | the desk light; the desk button or "I'm stuck" |

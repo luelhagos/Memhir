@@ -2,7 +2,7 @@
 
 What was trained, on what, what it cost, and how it compares
 to the hosted models the app can use. All numbers below are measured from the
-logs and result files in `training/` unless marked *estimate*.
+training logs and result files unless marked *estimate*.
 
 ## The task
 
@@ -28,17 +28,15 @@ comparing, so they are not penalised for it.
   of it kept as 21,000 re-encoded JPEGs). Lines were sampled at random
   (seed 7) after dropping chemistry-style labels and LaTeX the converter could
   not express in plain text (`training/prepare_data.py`).
-- Our own crops: 21 lines cut from the labelled photos in `test_images/` by
-  the bounding boxes the app returned, paired with the **label** text, not
+- Our own crops: 21 lines cut from our labelled phone photos (not included
+  in this repository) by the bounding boxes the app returned, paired with the **label** text, not
   the model's reading. A quarter of them are held out.
 - Train and test never share an image.
 
-## Models trained
+## Round 1: the `full-20k` model
 
-All on [Tinker](https://thinkingmachines.ai/tinker/) with the
+Trained on [Tinker](https://thinkingmachines.ai/tinker/) with the
 `tinker-cookbook` supervised loop (`training/train_lora.py`).
-
-### The model: `full-20k`
 
 | Parameter | Value |
 |---|---|
@@ -64,7 +62,7 @@ held-out loss tracks the training loss. A second epoch was not run.
 
 ## Reader comparison
 
-Six readers on the same 1,005 held-out lines (`training/compare_readers.py`).
+Five readers on the same 1,005 held-out lines (`training/compare_readers.py`).
 Exact match after normalisation (spaces, case, `²`/`^2`, `×`/`*`, `√`/`sqrt`,
 brackets round single tokens, LaTeX converted to plain); "equiv" adds lines SymPy finds
 mathematically equal; CER is character error rate; intervals are Wilson 95%.
@@ -102,7 +100,7 @@ charges about **1,100 image tokens** for one of these small crops (fixed
 tiling), Claude about **80**, and Qwen's image processor about **90**. Output
 tokens are the same handful everywhere.
 
-### Total spend
+### Round 1 spend
 
 | | |
 |---|---|
@@ -184,7 +182,7 @@ truth is itself odd), so the next gains are more likely to come from higher
 input resolution and from the user's own handwriting than from size. The 9B
 evaluation took ten minutes and about $0.40 at 16 reads at a time.
 
-### Time and cost
+## Time and cost, all rounds
 
 | Step | Wall-clock | Cost |
 |---|---|---|
