@@ -140,3 +140,8 @@ on Tinker (Thinking Machines).
 Code is released under the MIT licence (see `LICENSE`). The reader adapters
 on the Hugging Face Hub are released under CC BY-NC-SA 4.0, following their
 training data.
+
+## Hackathon
+
+Teachify was developed at the Triangle AI Hackathon 2026. Project page:
+[devpost.com/software/teachify](https://devpost.com/software/teachify)
