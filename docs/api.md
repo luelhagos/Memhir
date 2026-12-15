@@ -45,5 +45,6 @@ scripts/                 tests, the deploy scripts, the phone link, the class si
 training/                data preparation, LoRA fine-tune, benchmark, reader sidecar
 training/judge/          synthetic step data with planted mistakes, judge fine-tune and scoring
 docs/results.md          the reader results with every parameter and cost
+docs/screenshots/        the pictures used in the README
 test_images/             the labelled typed and synthetic test sets
 ```

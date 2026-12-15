@@ -8,6 +8,8 @@ short hint. It never gives the answer. One engine serves two settings: a phone
 propped over a notebook at home, and a fixed camera on every desk at school
 with a live dashboard for the teacher.
 
+![The student view: the camera frame with the first wrong line boxed and explained, and a zoomed crop of that line](docs/screenshots/home.jpg)
+
 ## How it works
 
 1. **Settle detection.** A frame is checked only after the page has changed and
@@ -35,6 +37,8 @@ with a live dashboard for the teacher.
 With `TEACHIFY_UI=1` the classroom layer adds per-desk alerts the teacher works
 through, an "I'm stuck" button and a desk light, reteach banners when several
 desks share a slip, a heatmap by problem and kind of mistake, and lesson exports.
+
+![The teacher dashboard: which desks need a visit and, for each alert, the student's lines, what happened and what to say](docs/screenshots/teacher-dashboard.png)
 
 Deliberately out of scope: giving answers, cheating or attention detection,
 and gamification.
